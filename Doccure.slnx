@@ -1,5 +1,12 @@
 <Solution>
-  <Folder Name="/Services/">
-    <Project Path="Doccure.BranchService/Doccure.BranchService.csproj" />
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Branch/">
+    <Project Path="Services/Branch/Doccure.BranchService/Doccure.BranchService.csproj" />
+  </Folder>
+  <Folder Name="/Services/Doctor/">
+    <Project Path="Services/Doctor/Doccure.DoctorService/Doccure.DoctorService.csproj" Id="c19e7b42-1215-4899-a607-53de74712cf4" />
+  </Folder>
+  <Folder Name="/Services/Review/">
+    <Project Path="Services/Review/Doccure.ReviewService/Doccure.ReviewService.csproj" Id="16aaa567-0ffa-4d44-8bcf-b9f6baf77bb5" />
   </Folder>
 </Solution>
