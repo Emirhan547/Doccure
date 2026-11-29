@@ -15,7 +15,6 @@ namespace Doccure.DoctorService.Controllers
             _doctorService = doctorService;
         }
 
-        //[Authorize(Roles = "Admin")]
         [HttpGet]
         public async Task<IActionResult> GetAllDoctors()
         {

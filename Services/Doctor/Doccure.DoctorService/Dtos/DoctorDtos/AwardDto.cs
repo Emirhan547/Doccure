@@ -1,9 +1,3 @@
-﻿namespace Doccure.DoctorService.Dtos.DoctorDtos
-{
-    public class AwardDto
-    {
-        public string Title { get; set; }
-        public string Year { get; set; }
-        public string Description { get; set; }
-    }
-}
+﻿namespace Doccure.DoctorService.Dtos.DoctorDtos;
+
+public sealed record AwardDto(string Title, string Year, string Description);

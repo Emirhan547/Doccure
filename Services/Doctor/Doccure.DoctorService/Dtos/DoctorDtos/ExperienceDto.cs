@@ -1,8 +1,3 @@
-﻿namespace Doccure.DoctorService.Dtos.DoctorDtos
-{
-    public class ExperienceDto
-    {
-        public string ClinicName { get; set; }
-        public string YearRange { get; set; }
-    }
-}
+﻿namespace Doccure.DoctorService.Dtos.DoctorDtos;
+
+public sealed record ExperienceDto(string ClinicName, string YearRange);

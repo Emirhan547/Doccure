@@ -1,10 +1,16 @@
 <Solution>
   <Folder Name="/Services/" />
+  <Folder Name="/Services/Appointment/">
+    <Project Path="Services/Appointment/Doccure.AppointmentService/Doccure.AppointmentService.csproj" Id="ae747b2a-ba30-48b2-b69b-ae10438162c0" />
+  </Folder>
   <Folder Name="/Services/Branch/">
     <Project Path="Services/Branch/Doccure.BranchService/Doccure.BranchService.csproj" />
   </Folder>
   <Folder Name="/Services/Doctor/">
     <Project Path="Services/Doctor/Doccure.DoctorService/Doccure.DoctorService.csproj" Id="c19e7b42-1215-4899-a607-53de74712cf4" />
+  </Folder>
+  <Folder Name="/Services/Identity/">
+    <Project Path="Services/Identity/Doccure.IdentityService/Doccure.IdentityService.csproj" Id="f52abed8-d6a6-4f33-bf44-d1fc5509480e" />
   </Folder>
   <Folder Name="/Services/Review/">
     <Project Path="Services/Review/Doccure.ReviewService/Doccure.ReviewService.csproj" Id="16aaa567-0ffa-4d44-8bcf-b9f6baf77bb5" />
