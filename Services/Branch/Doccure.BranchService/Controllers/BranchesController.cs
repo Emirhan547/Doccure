@@ -1,41 +1,49 @@
 ﻿using Doccure.BranchService.Dtos;
 using Doccure.BranchService.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Doccure.BranchService.Controllers;
 
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
-public class BranchesController(IBranchService service) : ControllerBase
+public class BranchesController(IBranchService _branchService) : ControllerBase
 {
+    [Authorize(Roles = "Admin")]
     [HttpGet]
-    public async Task<IActionResult> GetAll()
+    public async Task<IActionResult> BrachList()
     {
-        var result = await service.GetAllAsync();
-        return Ok(result);
+        var values = await _branchService.GetAllAsync();
+        return Ok(values);
     }
-    [HttpGet("{id}")]
-    public async Task<IActionResult> GetById(string id)
-    {
-        var result = await service.GetByIdAsync(id);
-        return Ok(result);
-    }
+
+    [Authorize(Roles = "Admin")]
     [HttpPost]
-    public async Task<IActionResult> Create(CreateBranchDto dto)
+    public async Task<IActionResult> CreateBranch(CreateBranchDto createBranchDto)
     {
-        await service.CreateAsync(dto);
-        return Created();
+        await _branchService.CreateAsync(createBranchDto);
+        return Ok("Ekleme başarılı");
     }
+
+    [HttpDelete]
+    public async Task<IActionResult> DeleteBranch(string id)
+    {
+        await _branchService.DeleteAsync(id);
+        return Ok("Silme başarılı");
+    }
+
     [HttpPut]
-    public async Task<IActionResult> Update(UpdateBranchDto dto)
+    public async Task<IActionResult> UpdateBranch(UpdateBranchDto updateBranchDto)
     {
-        await service.UpdateAsync(dto);
-        return Ok();
+        await _branchService.UpdateAsync(updateBranchDto);
+        return Ok("Güncelleme başarılı");
     }
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(string id)
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetBranch(string id)
     {
-        await service.DeleteAsync(id);
-        return Ok();
+        var value = await _branchService.GetByIdAsync(id);
+        return Ok(value);
     }
 }

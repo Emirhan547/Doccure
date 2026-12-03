@@ -1,6 +1,7 @@
 using Doccure.IdentityService.Context;
 using Doccure.IdentityService.Entities;
 using Doccure.IdentityService.Services.AuthServices;
+using Doccure.IdentityService.Services.RoleServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,6 +16,7 @@ builder.Services.AddDbContext<DoccureContext>(options =>
 builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<DoccureContext>().AddDefaultTokenProviders();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

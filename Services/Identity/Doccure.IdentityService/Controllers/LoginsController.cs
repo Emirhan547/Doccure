@@ -23,7 +23,7 @@ namespace Doccure.IdentityService.Controllers
             if (token == null)
                 return Unauthorized("Email veya şifre hatalı");
 
-            return Ok(); 
+            return Ok(new { token }); // 💥 burada token dönüyor
         }
     }
 }
