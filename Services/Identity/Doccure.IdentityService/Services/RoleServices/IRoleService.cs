@@ -5,5 +5,6 @@ namespace Doccure.IdentityService.Services.RoleServices
     public interface IRoleService
     {
         Task<bool> CreateRoleAsync(CreateRoleDto dto);
+        Task<bool> AssignRoleToUserAsync(AssignRoleDto dto);
     }
 }

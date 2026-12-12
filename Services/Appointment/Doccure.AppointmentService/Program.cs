@@ -1,24 +1,21 @@
-using Doccure.AppointmentService.Context;
-using Doccure.AppointmentService.Services.AppointmentServices;
-using Microsoft.EntityFrameworkCore;
+using Doccure.AppointmentService.Extensions;
+using Doccure.Shared.Errors;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
 builder.Services.AddControllers();
-builder.Services.AddDbContext<AppointmentContext>(options =>options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServer")));
-builder.Services.AddScoped<IAppointmentService, AppointmentService>();
-builder.Services.AddAutoMapper(typeof(Program));
+
+// CQRS is validated inside the MediatR pipeline, so the MVC action filter is disabled here
+// to avoid validating the same request twice.
+builder.Services.AddDoccureApiDefaults(registerFluentValidationActionFilter: false);
+builder.Services.AddAppointmentService(builder.Configuration);
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
+app.UseDoccureExceptionHandling();
 app.UseHttpsRedirection();
-
+app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
 
 app.Run();

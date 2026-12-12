@@ -1,26 +1,21 @@
-using Doccure.DoctorService.Services.DoctorServices;
-using Doccure.DoctorService.Settings;
-using Microsoft.Extensions.Options;
+using Doccure.Shared.Errors;
+using Doccure.DoctorService.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDoccureApiDefaults();
+
 // Add services to the container.
-
+builder.Services.AddDoctorServiceExt(builder.Configuration);
 builder.Services.AddControllers();
-builder.Services.AddHttpClient();
-builder.Services.AddScoped<IDoctorService, DoctorService>();
 
-builder.Services.AddAutoMapper(typeof(Program));
-
-builder.Services.Configure<DatabaseSettings>(builder.Configuration.GetSection("DatabaseSettingsKey"));
-
-builder.Services.AddSingleton<IDatabaseSettings>(sp =>
-    sp.GetRequiredService<IOptions<DatabaseSettings>>().Value);
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
+app.UseDoccureExceptionHandling();
 app.UseHttpsRedirection();
+app.UseAuthentication();
 
 app.UseAuthorization();
 

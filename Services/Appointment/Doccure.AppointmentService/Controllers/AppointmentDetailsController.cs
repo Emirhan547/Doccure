@@ -1,39 +1,41 @@
-﻿using Doccure.AppointmentService.Dtos.AppointmentDetailDtos;
-using Doccure.AppointmentService.Services.AppointmentDetailServices;
-using Microsoft.AspNetCore.Http;
+﻿using Doccure.Appointment.Application.Features.AppointmentDetails.Commands.CreateAppointmentDetail;
+using Doccure.Appointment.Application.Features.AppointmentDetails.Commands.UpdateAppointmentDetail;
+using Doccure.Appointment.Application.Features.AppointmentDetails.Queries.GetAppointmentDetail;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Doccure.AppointmentService.Controllers
+namespace Doccure.AppointmentService.Controllers;
+
+[Authorize(Policy = "AdminOrDoctor")]
+[Route("api/[controller]")]
+[ApiController]
+public sealed class AppointmentDetailsController(ISender sender) : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class AppointmentDetailsController : ControllerBase
+    [HttpPost]
+    public async Task<IActionResult> CreateAppointmentDetail(
+        [FromBody] CreateAppointmentDetailCommand command,
+        CancellationToken cancellationToken)
     {
-        private readonly IAppointmentDetailService _appointmentDetailService;
-        public AppointmentDetailsController(IAppointmentDetailService appointmentDetailService)
-        {
-            _appointmentDetailService = appointmentDetailService;
-        }
-        [HttpPost]
-        public async Task<IActionResult> CreateAppointmentDetail(CreateAppointmentDetailDto createAppointmentDetailDto)
-        {
-            await _appointmentDetailService.CreateAsync(createAppointmentDetailDto);
-            return Ok("Ekleme başarılı");
-        }
+        await sender.Send(command, cancellationToken);
+        return Ok("Ekleme başarılı");
+    }
 
-        [HttpGet]
-        public async Task<IActionResult> GetAppointmentDetail(int id)
-        {
-            var value = await _appointmentDetailService.GetByAppointmentIdAsync(id);
-            return Ok(value);
-        }
+    [HttpGet]
+    public async Task<IActionResult> GetAppointmentDetail(
+        [FromQuery] int id,
+        CancellationToken cancellationToken)
+    {
+        var detail = await sender.Send(new GetAppointmentDetailQuery(id), cancellationToken);
+        return detail is null ? NotFound() : Ok(detail);
+    }
 
-        [HttpPut]
-        public async Task<IActionResult> UpdateAppointmentDetail(UpdateAppointmentDetailDto updateAppointmentDetailDto)
-        {
-            await _appointmentDetailService.UpdateAsync(updateAppointmentDetailDto);
-            return Ok("Güncelleme başarılı");
-        }
-
+    [HttpPut]
+    public async Task<IActionResult> UpdateAppointmentDetail(
+        [FromBody] UpdateAppointmentDetailCommand command,
+        CancellationToken cancellationToken)
+    {
+        await sender.Send(command, cancellationToken);
+        return Ok("Güncelleme başarılı");
     }
 }

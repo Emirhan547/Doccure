@@ -1,29 +1,60 @@
 ﻿using Doccure.IdentityService.Dtos;
 using Doccure.IdentityService.Services.AuthServices;
-using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Doccure.IdentityService.Controllers
+namespace Doccure.IdentityService.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+[ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+public class LoginsController(IAuthService authService) : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class LoginsController : ControllerBase
+    [AllowAnonymous]
+    [HttpPost]
+    public async Task<IActionResult> UserLogin(LoginDto dto)
     {
-        private readonly IAuthService _authService;
-        public LoginsController(IAuthService authService)
+        var tokenPair = await authService.LoginAsync(dto, HttpContext.RequestAborted);
+        if (tokenPair is null)
         {
-            _authService = authService;
+            return Problem(
+                title: "Invalid credentials",
+                detail: "The email address or password is incorrect.",
+                statusCode: StatusCodes.Status401Unauthorized);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> UserLogin(LoginDto dto)
+        return Ok(tokenPair);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("refresh")]
+    public async Task<IActionResult> RefreshToken(RefreshTokenRequestDto dto)
+    {
+        var tokenPair = await authService.RefreshTokenAsync(dto.RefreshToken, HttpContext.RequestAborted);
+        if (tokenPair is null)
         {
-            var token = await _authService.LoginAsync(dto);
-
-            if (token == null)
-                return Unauthorized("Email veya şifre hatalı");
-
-            return Ok(new { token }); // 💥 burada token dönüyor
+            return Problem(
+                title: "Invalid refresh token",
+                detail: "The refresh token is invalid, expired, revoked, or already used.",
+                statusCode: StatusCodes.Status401Unauthorized);
         }
+
+        return Ok(tokenPair);
+    }
+
+    [AllowAnonymous]
+    [HttpPost("revoke")]
+    public async Task<IActionResult> RevokeRefreshToken(RefreshTokenRequestDto dto)
+    {
+        var revoked = await authService.RevokeRefreshTokenAsync(dto.RefreshToken, HttpContext.RequestAborted);
+        if (!revoked)
+        {
+            return Problem(
+                title: "Invalid refresh token",
+                detail: "The refresh token could not be revoked because it is invalid or no longer active.",
+                statusCode: StatusCodes.Status400BadRequest);
+        }
+
+        return NoContent();
     }
 }

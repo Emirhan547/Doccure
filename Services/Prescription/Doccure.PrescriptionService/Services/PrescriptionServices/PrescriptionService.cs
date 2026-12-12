@@ -4,56 +4,47 @@ using Doccure.PrescriptionService.Entities;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 
-namespace Doccure.PrescriptionService.Services.PrescriptionServices
+namespace Doccure.PrescriptionService.Services.PrescriptionServices;
+
+public class PrescriptionService(PrescriptionContext context) : IPrescriptionService
 {
-    public class PrescriptionService(PrescriptionContext context) : IPrescriptionService
+    public async Task CreateAsync(CreatePrescriptionDto dto)
     {
-        public async Task CreateAsync(CreatePrescriptionDto dto)
+        var entity = new Prescription
         {
-            var entity = new Prescription
+            AppointmentId = dto.AppointmentId,
+            DoctorId = dto.DoctorId,
+            PatientId = dto.PatientId,
+            CreatedDate = DateTime.UtcNow,
+
+            PrescriptionItems = dto.PrescriptionItems.Select(x => new PrescriptionItem
             {
-                AppointmentId = dto.AppointmentId,
-                DoctorId = dto.DoctorId,
-                PatientId = dto.PatientId,
-                CreatedDate = DateTime.UtcNow,
+                MedicineName = x.MedicineName,
+                Usage = x.Usage,
+                Duration = x.Duration
+            }).ToList()
+        };
 
-                PrescriptionItems = dto.PrescriptionItems.Select(x => new PrescriptionItem
-                {
-                    MedicineName = x.MedicineName,
-                    Usage = x.Usage,
-                    Duration = x.Duration
-                }).ToList()
-            };
+        await context.Prescriptions.AddAsync(entity);
+        await context.SaveChangesAsync();
+    }
 
-            await context.Prescriptions.AddAsync(entity);
-            await context.SaveChangesAsync();
-        }
+    public async Task<ResultPrescriptionDto> GetByAppointmentIdAsync(int appointmentId)
+    {
+        var value = await context.Prescriptions.Include(x => x.PrescriptionItems).FirstOrDefaultAsync(x => x.AppointmentId == appointmentId);
+        return value.Adapt<ResultPrescriptionDto>();
+    }
 
-        public async Task<ResultPrescriptionDto> GetByAppointmentIdAsync(int appointmentId)
-        {
-            var value = await context.Prescriptions
-                .Include(x => x.PrescriptionItems)
-                .FirstOrDefaultAsync(x => x.AppointmentId == appointmentId);
+    public async Task<ResultPrescriptionDto> GetByIdAsync(int id)
+    {
+        var value = await context.Prescriptions.Include(x => x.PrescriptionItems).FirstOrDefaultAsync(x => x.PrescriptionId == id);
+        return value.Adapt<ResultPrescriptionDto>();
+    }
 
-            return value.Adapt<ResultPrescriptionDto>();
-        }
+    public async Task<List<ResultPrescriptionDto>> GetByPatientIdAsync(string patientId)
+    {
+        var values = await context.Prescriptions.Include(x => x.PrescriptionItems).Where(x => x.PatientId == patientId).ToListAsync();
+        return values.Adapt<List<ResultPrescriptionDto>>();
 
-        public async Task<ResultPrescriptionDto> GetByIdAsync(int id)
-        {
-            var value = await context.Prescriptions
-              .Include(x => x.PrescriptionItems)
-              .FirstOrDefaultAsync(x => x.PrescriptionId == id);
-            return value.Adapt<ResultPrescriptionDto>();
-        }
-
-        public async Task<List<ResultPrescriptionDto>> GetByPatientIdAsync(string patientId)
-        {
-            var values = await context.Prescriptions
-                .Include(x => x.PrescriptionItems)
-                .Where(x => x.PatientId == patientId)
-                .ToListAsync();
-            return values.Adapt<List<ResultPrescriptionDto>>();
-
-        }
     }
 }

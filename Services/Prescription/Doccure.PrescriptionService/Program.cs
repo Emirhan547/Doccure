@@ -1,19 +1,24 @@
-using Doccure.PrescriptionService.Context;
-using Doccure.PrescriptionService.Services.PrescriptionServices;
-using Microsoft.EntityFrameworkCore;
+using Doccure.Shared.Errors;
+
+
+using Doccure.PrescriptionService.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDoccureApiDefaults();
+
+builder.Services.AddPrescriptionServiceExt(builder.Configuration);
+
 // Add services to the container.
 builder.Services.AddControllers();
-builder.Services.AddDbContext<PrescriptionContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServer")));
-builder.Services.AddScoped<IPrescriptionService, PrescriptionService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
+app.UseDoccureExceptionHandling();
 app.UseHttpsRedirection();
+app.UseAuthentication();
 
 app.UseAuthorization();
 

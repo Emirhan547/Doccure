@@ -1,0 +1,777 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+@await Component.InvokeAsync("_ElasticHeadComponentPartial")
+
+<body>
+
+    <!-- ============================================================
+         BREADCRUMB
+         ============================================================ -->
+    <div class="page-breadcrumb">
+        <div class="container">
+            <h1 class="font-head">Find Doctors</h1>
+            <div class="crumb">
+                <a href="#">Home</a>
+                <span class="sep">/</span>
+                Find Doctors
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================================
+         SEARCH HERO
+         ============================================================ -->
+    <section class="search-hero">
+        <div class="container">
+
+            <h2 class="font-head">
+                Find the right doctor for your needs
+            </h2>
+
+            <p class="sub">
+                Search doctors, specialties, branches and locations.
+            </p>
+
+            <div class="search-shell">
+
+                <div class="search-box">
+
+                    <span class="lead">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input id="searchInput"
+                           type="text"
+                           autocomplete="off"
+                           placeholder="Search doctor, specialty, branch or location...">
+
+                    <button class="btn-go"
+                            id="searchBtn">
+
+                        <i class="bi bi-search"></i>
+                        Search
+
+                    </button>
+
+                </div>
+
+                <div class="autocomplete"
+                     id="autocomplete">
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ============================================================
+         CATEGORY TABS
+         ============================================================ -->
+    <div class="cat-tabs-wrap">
+
+        <div class="container">
+
+            <div class="cat-tabs"
+                 id="catTabs">
+
+                <button class="cat-tab active"
+                        data-tab="doctors">
+
+                    <i class="bi bi-person-badge"></i>
+                    Doctors
+
+                </button>
+
+                <button class="cat-tab"
+                        data-tab="specialties">
+
+                    <i class="bi bi-heart-pulse"></i>
+                    Specialties
+
+                </button>
+
+                <button class="cat-tab"
+                        data-tab="branches">
+
+                    <i class="bi bi-hospital"></i>
+                    Branches
+
+                </button>
+
+                <button class="cat-tab"
+                        data-tab="locations">
+
+                    <i class="bi bi-geo-alt"></i>
+                    Locations
+
+                </button>
+
+                <button class="cat-tab"
+                        data-tab="treatments">
+
+                    <i class="bi bi-clipboard2-pulse"></i>
+                    Treatments
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         QUICK DISCOVERY
+         ============================================================ -->
+    <div class="discovery">
+
+        <div class="container">
+
+            <div class="chip-row"
+                 id="specChips">
+
+                <span class="d-label">
+                    Popular searches
+                </span>
+
+            </div>
+
+            <div class="chip-row"
+                 id="locChips">
+
+                <span class="d-label">
+                    Popular locations
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         MAIN
+         ============================================================ -->
+    <div class="main-wrap">
+
+        <div class="container">
+
+
+            <!-- ====================================================
+                 INSIGHT STRIP
+                 ==================================================== -->
+            <div class="insight-strip"
+                 id="insightStrip">
+
+                <div class="ins">
+
+                    <i class="bi bi-activity"></i>
+
+                    Most searched this week:
+
+                    <b class="hot">
+                        Cardiology · Dermatology · Pediatrics
+                    </b>
+
+                </div>
+
+                <div class="ins">
+
+                    <i class="bi bi-geo-alt-fill"></i>
+
+                    Top locations:
+
+                    <b class="hot">
+                        Istanbul · Ankara · Izmir
+                    </b>
+
+                </div>
+
+            </div>
+
+
+            <div class="row g-4">
+
+
+                <!-- =================================================
+                     FILTER PANEL
+                     ================================================= -->
+                <div class="col-lg-3 filter-col"
+                     id="filterCol">
+
+                    <div class="filter-card">
+
+
+                        <div class="filter-head">
+
+                            <h3 class="font-head">
+
+                                <i class="bi bi-sliders"></i>
+                                Filter Doctors
+
+                            </h3>
+
+                            <button class="btn-clear"
+                                    id="clearBtn">
+
+                                <i class="bi bi-arrow-counterclockwise"></i>
+                                Clear Filters
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- CITY -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Location
+                            </div>
+
+                            <select class="form-select"
+                                    id="fLocation">
+
+                                <option value="">
+                                    All locations
+                                </option>
+
+                                <option value="Istanbul">
+                                    Istanbul
+                                </option>
+
+                                <option value="Ankara">
+                                    Ankara
+                                </option>
+
+                                <option value="Izmir">
+                                    Izmir
+                                </option>
+
+                                <option value="Bursa">
+                                    Bursa
+                                </option>
+
+                                <option value="Antalya">
+                                    Antalya
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- SPECIALTY -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Specialty
+                            </div>
+
+                            <div id="specFilterList">
+                            </div>
+
+                            <button class="show-more"
+                                    id="specShowMore">
+
+                                Show more
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- BRANCH - FUTURE BACKEND FILTER -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Branch
+                            </div>
+
+                            <select class="form-select"
+                                    id="fBranch"
+                                    disabled>
+
+                                <option value="">
+                                    All branches
+                                </option>
+
+                                <option>
+                                    Doccure Ataşehir
+                                </option>
+
+                                <option>
+                                    Doccure Kadıköy
+                                </option>
+
+                                <option>
+                                    Doccure Beşiktaş
+                                </option>
+
+                                <option>
+                                    Doccure Çankaya
+                                </option>
+
+                                <option>
+                                    Doccure Bornova
+                                </option>
+
+                                <option>
+                                    Doccure Nilüfer
+                                </option>
+
+                                <option>
+                                    Doccure Lara
+                                </option>
+
+                            </select>
+
+                            <div class="future-note">
+                                Branch filtering will be available soon.
+                            </div>
+
+                        </div>
+
+
+                        <!-- MINIMUM RATING -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Minimum Rating
+                            </div>
+
+                            <div class="rating-opts">
+
+                                <label class="rating-opt">
+
+                                    <input type="radio"
+                                           name="rating"
+                                           value=""
+                                           checked>
+
+                                    Any rating
+
+                                </label>
+
+                                <label class="rating-opt">
+
+                                    <input type="radio"
+                                           name="rating"
+                                           value="4.5">
+
+                                    <span class="stars">
+                                        ★★★★★
+                                    </span>
+
+                                    4.5+
+
+                                </label>
+
+                                <label class="rating-opt">
+
+                                    <input type="radio"
+                                           name="rating"
+                                           value="4.0">
+
+                                    <span class="stars">
+                                        ★★★★
+                                    </span>
+
+                                    4.0+
+
+                                </label>
+
+                                <label class="rating-opt">
+
+                                    <input type="radio"
+                                           name="rating"
+                                           value="3.5">
+
+                                    <span class="stars">
+                                        ★★★
+                                    </span>
+
+                                    3.5+
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- AVAILABILITY -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Availability
+                            </div>
+
+                            <div class="form-check">
+
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       id="fAvailable">
+
+                                <label class="form-check-label"
+                                       for="fAvailable">
+
+                                    Available doctors only
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- EXPERIENCE -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Experience
+                            </div>
+
+                            <select class="form-select"
+                                    id="fExperience">
+
+                                <option value="">
+                                    Any experience
+                                </option>
+
+                                <option value="5">
+                                    5+ years
+                                </option>
+
+                                <option value="10">
+                                    10+ years
+                                </option>
+
+                                <option value="15">
+                                    15+ years
+                                </option>
+
+                                <option value="20">
+                                    20+ years
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- FUTURE: GENDER -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Gender
+                            </div>
+
+                            <select class="form-select"
+                                    id="fGender"
+                                    disabled>
+
+                                <option value="">
+                                    Any
+                                </option>
+
+                                <option>
+                                    Male
+                                </option>
+
+                                <option>
+                                    Female
+                                </option>
+
+                            </select>
+
+                            <div class="future-note">
+                                Optional future filter
+                            </div>
+
+                        </div>
+
+
+                        <!-- FUTURE: LANGUAGE -->
+                        <div class="f-group">
+
+                            <div class="f-title">
+                                Language
+                            </div>
+
+                            <select class="form-select"
+                                    id="fLanguage"
+                                    disabled>
+
+                                <option value="">
+                                    Any language
+                                </option>
+
+                                <option>
+                                    Turkish
+                                </option>
+
+                                <option>
+                                    English
+                                </option>
+
+                                <option>
+                                    German
+                                </option>
+
+                                <option>
+                                    Arabic
+                                </option>
+
+                            </select>
+
+                            <div class="future-note">
+                                Optional future filter
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================================
+                     RESULTS
+                     ================================================= -->
+                <div class="col-lg-9">
+
+
+                    <!-- TOOLBAR -->
+                    <div class="results-toolbar">
+
+                        <div class="count-txt"
+                             id="toolbarCount">
+
+                            Loading doctors...
+
+                        </div>
+
+
+                        <div class="d-flex align-items-center gap-2">
+
+
+                            <button class="btn btn-light btn-sm filter-toggle-mobile"
+                                    id="mobileFilterBtn">
+
+                                <i class="bi bi-sliders"></i>
+                                Filters
+
+                            </button>
+
+
+                            <div class="sort-wrap">
+
+                                <i class="bi bi-sort-down"></i>
+
+                                <span>
+                                    Sort by
+                                </span>
+
+                                <select class="form-select form-select-sm"
+                                        id="sortSelect">
+
+                                    <option value="score">
+                                        Best Match
+                                    </option>
+
+                                    <option value="rating">
+                                        Highest Rated
+                                    </option>
+
+                                    <option value="experience">
+                                        Most Experienced
+                                    </option>
+
+                                    <option value="name">
+                                        Name A–Z
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIVE FILTERS -->
+                    <div class="active-chips"
+                         id="activeChips">
+                    </div>
+
+
+                    <!-- REAL ELASTICSEARCH RESULTS -->
+                    <div id="resultsArea">
+                    </div>
+
+
+                    <!-- REAL PAGINATION -->
+                    <div class="pager"
+                         id="pager">
+                    </div>
+
+
+                    <!-- =================================================
+                         POPULAR SPECIALTIES
+                         ================================================= -->
+                    <div class="discovery-section">
+
+                        <div class="section-head">
+
+                            <div>
+
+                                <h3 class="section-title font-head">
+                                    Popular Specialties
+                                </h3>
+
+                                <p class="section-sub">
+                                    Browse doctors by the most searched areas of care
+                                </p>
+
+                            </div>
+
+                            <a href="#"
+                               class="link-all">
+
+                                View all specialties
+
+                            </a>
+
+                        </div>
+
+                        <div class="mini-grid spec-grid"
+                             id="specialtyGrid">
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         POPULAR LOCATIONS
+                         ================================================= -->
+                    <div class="discovery-section">
+
+                        <div class="section-head">
+
+                            <div>
+
+                                <h3 class="section-title font-head">
+                                    Popular Locations
+                                </h3>
+
+                                <p class="section-sub">
+                                    Find trusted doctors across our network cities
+                                </p>
+
+                            </div>
+
+                            <a href="#"
+                               class="link-all">
+
+                                View all locations
+
+                            </a>
+
+                        </div>
+
+                        <div class="mini-grid loc-grid"
+                             id="locationGrid">
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         FEATURED BRANCHES
+                         ================================================= -->
+                    <div class="discovery-section">
+
+                        <div class="section-head">
+
+                            <div>
+
+                                <h3 class="section-title font-head">
+                                    Featured Branches
+                                </h3>
+
+                                <p class="section-sub">
+                                    Our hospitals and clinics near you
+                                </p>
+
+                            </div>
+
+                            <a href="#"
+                               class="link-all">
+
+                                View all branches
+
+                            </a>
+
+                        </div>
+
+                        <div class="mini-grid branch-grid"
+                             id="branchGrid">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ============================================================
+         MOBILE FILTER OFFCANVAS
+         ============================================================ -->
+    <div class="offcanvas offcanvas-start"
+         tabindex="-1"
+         id="filterOffcanvas">
+
+        <div class="offcanvas-header">
+
+            <h5 class="offcanvas-title font-head">
+
+                <i class="bi bi-sliders"></i>
+                Filter Doctors
+
+            </h5>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas">
+            </button>
+
+        </div>
+
+        <div class="offcanvas-body"
+             id="offcanvasBody">
+        </div>
+
+    </div>
+
+
+    @await Component.InvokeAsync("_ElasticScriptComponentPartial")
+
+</body>
+
+</html>

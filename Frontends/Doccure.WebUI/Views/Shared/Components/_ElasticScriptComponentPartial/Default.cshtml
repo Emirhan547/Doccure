@@ -1,0 +1,1023 @@
+﻿@* <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    /* ============================================================
+       PLACEHOLDER
+       ============================================================ */
+    const PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+            <rect width="160" height="160" fill="#eef2f6"/>
+            <circle cx="80" cy="60" r="28" fill="#cfd8e3"/>
+            <path d="M32 140c0-28 21-45 48-45s48 17 48 45" fill="#cfd8e3"/>
+        </svg>`
+    );
+
+    /* ============================================================
+       STATE
+       ============================================================ */
+    const state = {
+        query: '',
+        city: '',
+        speciality: '',
+        minRating: null,
+        isAvailable: null,
+        minExperience: null,
+        sortBy: 'score',
+        sortOrder: 'desc',
+        page: 1,
+        pageSize: 10
+    };
+
+    const favorites = new Set();
+
+    /* ============================================================
+       STATIC DISCOVERY DATA
+       Bunları sonraki aşamada Aggregations API'ye bağlayacağız.
+       ============================================================ */
+    const specialties = [
+        { name: "Cardiology", count: 18, icon: "heart-pulse", color: "#EE4E7B" },
+        { name: "Dermatology", count: 14, icon: "brightness-high", color: "#14BEF0" },
+        { name: "Neurology", count: 12, icon: "activity", color: "#7B61FF" },
+        { name: "Orthopedics", count: 16, icon: "person-arms-up", color: "#28C76F" },
+        { name: "Pediatrics", count: 11, icon: "emoji-smile", color: "#FF9F43" },
+        { name: "Ophthalmology", count: 9, icon: "eye", color: "#1B5A90" }
+    ];
+
+    const filterSpecialties = [
+        { name: "Cardiology", count: 18 },
+        { name: "Dermatology", count: 14 },
+        { name: "Neurology", count: 12 },
+        { name: "Orthopedics", count: 16 },
+        { name: "Pediatrics", count: 11 },
+        { name: "Ophthalmology", count: 9 },
+        { name: "Psychiatry", count: 8 },
+        { name: "ENT", count: 10 }
+    ];
+
+    const locations = [
+        { name: "Istanbul", count: 38 },
+        { name: "Ankara", count: 18 },
+        { name: "Izmir", count: 16 },
+        { name: "Bursa", count: 14 },
+        { name: "Antalya", count: 14 }
+    ];
+
+    const branches = [
+        { name: "Doccure Ataşehir", city: "Istanbul", count: 24 },
+        { name: "Doccure Kadıköy", city: "Istanbul", count: 19 },
+        { name: "Doccure Çankaya", city: "Ankara", count: 16 },
+        { name: "Doccure Bornova", city: "Izmir", count: 13 }
+    ];
+
+    const discoverySpecs = [
+        "Cardiology",
+        "Dermatology",
+        "Pediatrics",
+        "Neurology",
+        "Orthopedics",
+        "Ophthalmology",
+        "General Surgery"
+    ];
+
+    const discoveryLocations = [
+        "Istanbul",
+        "Ankara",
+        "Izmir",
+        "Bursa",
+        "Antalya"
+    ];
+
+    /* ============================================================
+       UTIL
+       ============================================================ */
+    function escapeHtml(value) {
+        if (value === null || value === undefined) return '';
+        return String(value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function getHighlightedValue(item, fieldName, fallback) {
+        if (!item.highlight || !item.highlight[fieldName] || !item.highlight[fieldName].length) {
+            return escapeHtml(fallback);
+        }
+
+        let value = escapeHtml(item.highlight[fieldName][0]);
+
+        return value
+            .replace(/&lt;em&gt;/g, '<em>')
+            .replace(/&lt;\/em&gt;/g, '</em>');
+    }
+
+    /* ============================================================
+       SEARCH PARAMS
+       ============================================================ */
+    function buildSearchParams() {
+        const params = new URLSearchParams();
+
+        if (state.query) params.append('query', state.query);
+        if (state.city) params.append('city', state.city);
+        if (state.speciality) params.append('speciality', state.speciality);
+        if (state.minRating !== null) params.append('minRating', state.minRating);
+        if (state.isAvailable !== null) params.append('isAvailable', state.isAvailable);
+        if (state.minExperience !== null) params.append('minExperience', state.minExperience);
+
+        params.append('sortBy', state.sortBy);
+        params.append('sortOrder', state.sortOrder);
+        params.append('page', state.page);
+        params.append('pageSize', state.pageSize);
+
+        return params;
+    }
+
+    /* ============================================================
+       LOAD DOCTORS
+       ============================================================ */
+    async function loadDoctors() {
+        renderLoading();
+        renderActiveFilters();
+
+        try {
+            const params = buildSearchParams();
+            const response = await fetch(`/AdvancedSearch/Search?${params.toString()}`);
+
+            if (!response.ok) {
+                throw new Error(`HTTP Error: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            renderDoctors(result.data);
+            renderToolbar(result.pagination, result.query);
+            renderPagination(result.pagination.page, result.pagination.totalPages);
+        }
+        catch (error) {
+            console.error('Doctor search error:', error);
+            renderError();
+        }
+    }
+
+    /* ============================================================
+       DOCTOR CARDS
+       ============================================================ */
+    function renderDoctors(items) {
+        const area = document.getElementById('resultsArea');
+
+        if (!items || items.length === 0) {
+            renderEmptyState();
+            return;
+        }
+
+        area.innerHTML = items.map(renderDoctorCard).join('');
+    }
+
+    function renderDoctorCard(item) {
+        const doctor = item.doctor;
+        if (!doctor) return '';
+
+        const doctorId = doctor.doctorId;
+        const fullName = getHighlightedValue(item, 'fullName', doctor.fullName);
+        const speciality = getHighlightedValue(item, 'speciality', doctor.speciality);
+        const branchName = getHighlightedValue(item, 'branchName', doctor.branchName);
+        const city = getHighlightedValue(item, 'city', doctor.city);
+
+        const rating = Number(doctor.rating).toFixed(1);
+
+        const availability = doctor.isAvailable
+            ? `<span class="avail-badge on"><span class="dot"></span> Available</span>`
+            : `<span class="avail-badge off"><span class="dot"></span> Currently unavailable</span>`;
+
+        const favoriteClass = favorites.has(doctorId) ? 'active' : '';
+        const favoriteIcon = favorites.has(doctorId) ? 'heart-fill' : 'heart';
+        const imageUrl = doctor.imageUrl ? escapeHtml(doctor.imageUrl) : PLACEHOLDER;
+
+        return `
+            <div class="doctor-card" data-doctor-id="${doctorId}">
+                <div class="dc-left">
+                    <div class="dc-photo">
+                        <img src="${imageUrl}"
+                             alt="${escapeHtml(doctor.fullName)}"
+                             onerror="this.onerror=null;this.src='${PLACEHOLDER}'">
+                    </div>
+
+                    <button class="dc-fav ${favoriteClass}"
+                            type="button"
+                            title="Save doctor"
+                            onclick="toggleFavorite(${doctorId}, this)">
+                        <i class="bi bi-${favoriteIcon}"></i>
+                    </button>
+                </div>
+
+                <div class="dc-body">
+                    <div class="dc-top">
+                        <div>
+                            <h3 class="dc-name font-head">${fullName}</h3>
+                            <div class="dc-spec">${speciality}</div>
+                        </div>
+
+                        <div class="dc-rating">
+                            <i class="bi bi-star-fill"></i>
+                            ${rating}
+                        </div>
+                    </div>
+
+                    <div class="dc-meta">
+                        <span class="m">
+                            <i class="bi bi-hospital"></i>
+                            <b>${branchName}</b>
+                        </span>
+
+                        <span class="m">
+                            <i class="bi bi-geo-alt"></i>
+                            <b>${city}</b>
+                        </span>
+
+                        <span class="m">
+                            <i class="bi bi-award"></i>
+                            <b>${doctor.experienceYear} years</b> experience
+                        </span>
+                    </div>
+
+                    <div class="dc-foot">
+                        ${availability}
+
+                        <div class="dc-actions">
+                            <button class="btn-outline-dc"
+                                    type="button"
+                                    onclick="viewProfile(${doctorId})">
+                                View Profile
+                            </button>
+
+                            <button class="btn-fill-dc"
+                                    type="button"
+                                    onclick="bookAppointment(${doctorId})">
+                                Book Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    /* ============================================================
+       TOOLBAR
+       ============================================================ */
+    function renderToolbar(pagination, query) {
+        const toolbar = document.getElementById('toolbarCount');
+        const total = pagination.total;
+
+        if (total === 0) {
+            toolbar.innerHTML = 'No doctors found';
+            return;
+        }
+
+        const start = ((pagination.page - 1) * pagination.pageSize) + 1;
+        const end = Math.min(pagination.page * pagination.pageSize, total);
+
+        let html = `Showing <b>${start}–${end}</b> of <b>${total}</b> doctors`;
+
+        if (query) {
+            html += ` &nbsp;·&nbsp; Results for “<span class="term">${escapeHtml(query)}</span>”`;
+        }
+
+        toolbar.innerHTML = html;
+    }
+
+    /* ============================================================
+       PAGINATION
+       ============================================================ */
+    function renderPagination(currentPage, totalPages) {
+        const pager = document.getElementById('pager');
+
+        if (totalPages <= 1) {
+            pager.innerHTML = '';
+            return;
+        }
+
+        let html = `
+            <button ${currentPage <= 1 ? 'disabled' : ''}
+                    onclick="changePage(${currentPage - 1})">
+                <i class="bi bi-chevron-left"></i> Previous
+            </button>
+        `;
+
+        pageList(currentPage, totalPages).forEach(page => {
+            if (page === '...') {
+                html += `<button class="dots" disabled>…</button>`;
+            }
+            else {
+                html += `
+                    <button class="${page === currentPage ? 'active' : ''}"
+                            onclick="changePage(${page})">
+                        ${page}
+                    </button>
+                `;
+            }
+        });
+
+        html += `
+            <button ${currentPage >= totalPages ? 'disabled' : ''}
+                    onclick="changePage(${currentPage + 1})">
+                Next <i class="bi bi-chevron-right"></i>
+            </button>
+        `;
+
+        pager.innerHTML = html;
+    }
+
+    function pageList(current, total) {
+        const pages = [];
+
+        if (total <= 7) {
+            for (let i = 1; i <= total; i++) pages.push(i);
+            return pages;
+        }
+
+        pages.push(1);
+
+        if (current > 3) pages.push('...');
+
+        const start = Math.max(2, current - 1);
+        const end = Math.min(total - 1, current + 1);
+
+        for (let i = start; i <= end; i++) pages.push(i);
+
+        if (current < total - 2) pages.push('...');
+
+        pages.push(total);
+
+        return pages;
+    }
+
+    function changePage(page) {
+        if (page < 1) return;
+
+        state.page = page;
+        loadDoctors();
+
+        document.querySelector('.results-toolbar').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    /* ============================================================
+       ACTIVE FILTER CHIPS
+       ============================================================ */
+    function renderActiveFilters() {
+        const container = document.getElementById('activeChips');
+        const chips = [];
+
+        if (state.query) chips.push({ key: 'query', label: `“${state.query}”` });
+        if (state.city) chips.push({ key: 'city', label: state.city });
+        if (state.speciality) chips.push({ key: 'speciality', label: state.speciality });
+        if (state.minRating !== null) chips.push({ key: 'minRating', label: `${state.minRating}+ Rating` });
+        if (state.isAvailable) chips.push({ key: 'isAvailable', label: 'Available' });
+        if (state.minExperience !== null) chips.push({ key: 'minExperience', label: `${state.minExperience}+ Years` });
+
+        if (chips.length === 0) {
+            container.innerHTML = '';
+            return;
+        }
+
+        container.innerHTML =
+            chips.map(chip => `
+                <span class="chip-active">
+                    ${escapeHtml(chip.label)}
+                    <span class="x" onclick="removeFilter('${chip.key}')">
+                        <i class="bi bi-x"></i>
+                    </span>
+                </span>
+            `).join('')
+            +
+            `<span class="clear-all-link" onclick="clearFilters()">Clear all</span>`;
+    }
+
+    function removeFilter(key) {
+        switch (key) {
+            case 'query':
+                state.query = '';
+                document.getElementById('searchInput').value = '';
+                break;
+
+            case 'city':
+                state.city = '';
+                document.getElementById('fLocation').value = '';
+                break;
+
+            case 'speciality':
+                state.speciality = '';
+                document.querySelectorAll('input[name="spec"]').forEach(radio => radio.checked = false);
+                break;
+
+            case 'minRating':
+                state.minRating = null;
+                document.querySelector('input[name="rating"][value=""]').checked = true;
+                break;
+
+            case 'isAvailable':
+                state.isAvailable = null;
+                document.getElementById('fAvailable').checked = false;
+                break;
+
+            case 'minExperience':
+                state.minExperience = null;
+                document.getElementById('fExperience').value = '';
+                break;
+        }
+
+        state.page = 1;
+        loadDoctors();
+    }
+
+    /* ============================================================
+       SEARCH
+       ============================================================ */
+    function triggerSearch() {
+        state.query = document.getElementById('searchInput').value.trim();
+        state.page = 1;
+        closeAutocomplete();
+        loadDoctors();
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', triggerSearch);
+
+    /* ============================================================
+       FILTER EVENTS
+       ============================================================ */
+    document.getElementById('fLocation').addEventListener('change', function () {
+        state.city = this.value;
+        state.page = 1;
+        loadDoctors();
+    });
+
+    document.querySelectorAll('input[name="rating"]').forEach(radio => {
+        radio.addEventListener('change', function () {
+            state.minRating = this.value ? parseFloat(this.value) : null;
+            state.page = 1;
+            loadDoctors();
+        });
+    });
+
+    document.getElementById('fAvailable').addEventListener('change', function () {
+        state.isAvailable = this.checked ? true : null;
+        state.page = 1;
+        loadDoctors();
+    });
+
+    document.getElementById('fExperience').addEventListener('change', function () {
+        state.minExperience = this.value ? parseInt(this.value, 10) : null;
+        state.page = 1;
+        loadDoctors();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', function () {
+        state.sortBy = this.value;
+        state.sortOrder = this.value === 'name' ? 'asc' : 'desc';
+        state.page = 1;
+        loadDoctors();
+    });
+
+    /* ============================================================
+       SPECIALTY FILTER
+       ============================================================ */
+    function renderSpecialtyFilter() {
+        const box = document.getElementById('specFilterList');
+
+        box.innerHTML = filterSpecialties.map((speciality, index) => `
+            <div class="form-check ${index >= 5 ? 'spec-hidden' : ''}"
+                 data-spec-row>
+                <input class="form-check-input"
+                       type="radio"
+                       name="spec"
+                       id="speciality-${index}"
+                       value="${escapeHtml(speciality.name)}">
+
+                <label class="form-check-label"
+                       for="speciality-${index}">
+                    ${escapeHtml(speciality.name)}
+                    <span class="cnt">(${speciality.count})</span>
+                </label>
+            </div>
+        `).join('');
+
+        box.querySelectorAll('input[name="spec"]').forEach(radio => {
+            radio.addEventListener('change', function () {
+                state.speciality = this.value;
+                state.page = 1;
+                loadDoctors();
+            });
+        });
+    }
+
+    document.getElementById('specShowMore').addEventListener('click', function () {
+        const rows = document.querySelectorAll('#specFilterList [data-spec-row]');
+        const hidden = document.querySelectorAll('#specFilterList [data-spec-row].spec-hidden');
+        const expand = hidden.length > 0;
+
+        rows.forEach((row, index) => {
+            if (index >= 5) {
+                row.classList.toggle('spec-hidden', !expand);
+            }
+        });
+
+        this.textContent = expand ? 'Show less' : 'Show more';
+    });
+
+    /* ============================================================
+       CLEAR FILTERS
+       ============================================================ */
+    function clearFilters() {
+        Object.assign(state, {
+            query: '',
+            city: '',
+            speciality: '',
+            minRating: null,
+            isAvailable: null,
+            minExperience: null,
+            sortBy: 'score',
+            sortOrder: 'desc',
+            page: 1
+        });
+
+        document.getElementById('searchInput').value = '';
+        document.getElementById('fLocation').value = '';
+        document.getElementById('fAvailable').checked = false;
+        document.getElementById('fExperience').value = '';
+        document.getElementById('sortSelect').value = 'score';
+        document.querySelector('input[name="rating"][value=""]').checked = true;
+        document.querySelectorAll('input[name="spec"]').forEach(radio => radio.checked = false);
+
+        closeAutocomplete();
+        loadDoctors();
+    }
+
+    document.getElementById('clearBtn').addEventListener('click', clearFilters);
+
+    /* ============================================================
+       LOADING / EMPTY / ERROR
+       ============================================================ */
+    function renderLoading() {
+        const skeleton = `
+            <div class="skl-card">
+                <div class="skl skl-photo"></div>
+                <div style="flex:1">
+                    <div class="skl skl-line" style="width:40%;height:18px"></div>
+                    <div class="skl skl-line" style="width:25%"></div>
+                    <div class="skl skl-line" style="width:70%;margin-top:14px"></div>
+                    <div class="skl skl-line" style="width:55%"></div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('resultsArea').innerHTML = skeleton.repeat(3);
+        document.getElementById('pager').innerHTML = '';
+    }
+
+    function renderEmptyState() {
+        document.getElementById('resultsArea').innerHTML = `
+            <div class="state-box">
+                <div class="ic"><i class="bi bi-search"></i></div>
+                <h4 class="font-head">No doctors found</h4>
+                <p>We couldn't find any doctors matching your search. Try changing your search term or removing some filters.</p>
+                <button class="btn-fill-dc" onclick="clearFilters()">Clear Filters</button>
+            </div>
+        `;
+
+        document.getElementById('pager').innerHTML = '';
+    }
+
+    function renderError() {
+        document.getElementById('resultsArea').innerHTML = `
+            <div class="state-box error">
+                <div class="ic"><i class="bi bi-exclamation-triangle"></i></div>
+                <h4 class="font-head">We couldn't load doctors</h4>
+                <p>Something went wrong while loading results. Please try again.</p>
+                <button class="btn-fill-dc" onclick="loadDoctors()">Retry</button>
+            </div>
+        `;
+
+        document.getElementById('pager').innerHTML = '';
+    }
+
+    /* ============================================================
+       FAVORITE / FUTURE ACTIONS
+       ============================================================ */
+    function toggleFavorite(doctorId, button) {
+        const icon = button.querySelector('i');
+
+        if (favorites.has(doctorId)) {
+            favorites.delete(doctorId);
+            button.classList.remove('active');
+            icon.className = 'bi bi-heart';
+        }
+        else {
+            favorites.add(doctorId);
+            button.classList.add('active');
+            icon.className = 'bi bi-heart-fill';
+        }
+    }
+
+    function viewProfile(doctorId) {
+        console.log('View doctor profile:', doctorId);
+        // Future: window.location.href = `/Doctor/Profile/${doctorId}`;
+    }
+
+    function bookAppointment(doctorId) {
+        console.log('Book appointment:', doctorId);
+        // Future AppointmentService integration
+    }
+
+    /* ============================================================
+       DISCOVERY CHIPS
+       ============================================================ */
+    function renderDiscoveryChips() {
+        const specialityContainer = document.getElementById('specChips');
+
+        discoverySpecs.forEach(speciality => {
+            const chip = document.createElement('span');
+
+            chip.className = 'chip';
+            chip.innerHTML = `<i class="bi bi-search"></i> ${escapeHtml(speciality)}`;
+
+            chip.addEventListener('click', function () {
+                state.query = speciality;
+                state.page = 1;
+                document.getElementById('searchInput').value = speciality;
+                loadDoctors();
+            });
+
+            specialityContainer.appendChild(chip);
+        });
+
+        const locationContainer = document.getElementById('locChips');
+
+        discoveryLocations.forEach(city => {
+            const chip = document.createElement('span');
+
+            chip.className = 'chip loc';
+            chip.innerHTML = `<i class="bi bi-geo-alt"></i> ${escapeHtml(city)}`;
+
+            chip.addEventListener('click', function () {
+                state.city = city;
+                state.page = 1;
+                document.getElementById('fLocation').value = city;
+                loadDoctors();
+            });
+
+            locationContainer.appendChild(chip);
+        });
+    }
+
+    /* ============================================================
+       DISCOVERY CARDS
+       ============================================================ */
+    function renderSpecialtyGrid() {
+        document.getElementById('specialtyGrid').innerHTML = specialties.map(speciality => `
+            <div class="mini-card"
+                 onclick="searchSpeciality('${escapeHtml(speciality.name)}')">
+
+                <div class="mc-ic"
+                     style="background:${speciality.color}">
+                    <i class="bi bi-${speciality.icon}"></i>
+                </div>
+
+                <div class="mc-info">
+                    <div class="mc-title">${escapeHtml(speciality.name)}</div>
+                    <div class="mc-sub">${speciality.count} doctors</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function searchSpeciality(speciality) {
+        state.speciality = speciality;
+        state.page = 1;
+
+        document.querySelectorAll('input[name="spec"]').forEach(radio => {
+            radio.checked = radio.value === speciality;
+        });
+
+        loadDoctors();
+    }
+
+    function renderLocationGrid() {
+        document.getElementById('locationGrid').innerHTML = locations.map(location => `
+            <div class="mini-card"
+                 onclick="searchLocation('${escapeHtml(location.name)}')">
+
+                <div class="mc-ic">
+                    <i class="bi bi-geo-alt-fill"></i>
+                </div>
+
+                <div class="mc-info">
+                    <div class="mc-title">${escapeHtml(location.name)}</div>
+                    <div class="mc-sub">${location.count} doctors</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function searchLocation(city) {
+        state.city = city;
+        state.page = 1;
+        document.getElementById('fLocation').value = city;
+        loadDoctors();
+    }
+
+    function renderBranchGrid() {
+        document.getElementById('branchGrid').innerHTML = branches.map(branch => `
+            <div class="mini-card">
+                <div class="mc-ic">
+                    <i class="bi bi-hospital"></i>
+                </div>
+
+                <div class="mc-info">
+                    <div class="mc-title">${escapeHtml(branch.name)}</div>
+                    <div class="mc-sub">${escapeHtml(branch.city)} · ${branch.count} doctors</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    /* ============================================================
+       REAL AUTOCOMPLETE
+       ============================================================ */
+    const autocompleteBox = document.getElementById('autocomplete');
+    const searchInput = document.getElementById('searchInput');
+
+    let autocompleteTimer = null;
+    let autocompleteItems = [];
+    let autocompleteIndex = -1;
+
+    searchInput.addEventListener('input', function () {
+        clearTimeout(autocompleteTimer);
+
+        const term = this.value.trim();
+
+        if (term.length < 2) {
+            closeAutocomplete();
+            return;
+        }
+
+        autocompleteTimer = setTimeout(() => {
+            loadAutocomplete(term);
+        }, 300);
+    });
+
+    async function loadAutocomplete(term) {
+        try {
+            autocompleteBox.innerHTML = `
+                <div class="ac-item"
+                     style="cursor:default;color:#8a93a1">
+                    <i class="bi bi-hourglass-split"></i>
+                    Searching...
+                </div>
+            `;
+
+            autocompleteBox.classList.add('open');
+
+            const response = await fetch(
+                `/AdvancedSearch/Autocomplete?term=${encodeURIComponent(term)}`
+            );
+
+            if (!response.ok) {
+                throw new Error(`Autocomplete HTTP Error: ${response.status}`);
+            }
+
+            const result = await response.json();
+
+            autocompleteItems = result || [];
+            autocompleteIndex = -1;
+
+            renderAutocomplete(autocompleteItems);
+        }
+        catch (error) {
+            console.error('Autocomplete error:', error);
+
+            autocompleteBox.innerHTML = `
+                <div class="ac-item"
+                     style="cursor:default;color:#8a93a1">
+                    Suggestions could not be loaded.
+                </div>
+            `;
+
+            autocompleteBox.classList.add('open');
+        }
+    }
+
+    function renderAutocomplete(items) {
+        if (!items || items.length === 0) {
+            autocompleteBox.innerHTML = `
+                <div class="ac-item"
+                     style="cursor:default;color:#8a93a1">
+                    No matching doctors found.
+                </div>
+            `;
+
+            autocompleteBox.classList.add('open');
+            return;
+        }
+
+        autocompleteBox.innerHTML = items.map((doctor, index) => {
+            const imageUrl = doctor.imageUrl
+                ? escapeHtml(doctor.imageUrl)
+                : PLACEHOLDER;
+
+            return `
+                <div class="ac-item"
+                     data-autocomplete-index="${index}">
+
+                    <div style="width:42px;height:42px;min-width:42px;border-radius:9px;overflow:hidden;background:#eef2f6;">
+                        <img src="${imageUrl}"
+                             alt="${escapeHtml(doctor.fullName)}"
+                             style="width:100%;height:100%;object-fit:cover;"
+                             onerror="this.onerror=null;this.src='${PLACEHOLDER}'">
+                    </div>
+
+                    <div style="min-width:0;flex:1;">
+                        <div style="font-weight:500;color:#272B41;">
+                            ${escapeHtml(doctor.fullName)}
+                        </div>
+
+                        <div style="font-size:12.5px;color:#6E7191;margin-top:2px;">
+                            ${escapeHtml(doctor.speciality)} · ${escapeHtml(doctor.branchName)}
+                        </div>
+                    </div>
+
+                    <span class="ac-sub">
+                        <i class="bi bi-geo-alt"></i>
+                        ${escapeHtml(doctor.city)}
+                    </span>
+                </div>
+            `;
+        }).join('');
+
+        autocompleteBox.classList.add('open');
+
+        autocompleteBox.querySelectorAll('[data-autocomplete-index]').forEach(element => {
+            element.addEventListener('click', function () {
+                const index = parseInt(this.dataset.autocompleteIndex, 10);
+                selectAutocompleteDoctor(index);
+            });
+        });
+    }
+
+    function selectAutocompleteDoctor(index) {
+        const doctor = autocompleteItems[index];
+        if (!doctor) return;
+
+        searchInput.value = doctor.fullName;
+        state.query = doctor.fullName;
+        state.page = 1;
+
+        closeAutocomplete();
+        loadDoctors();
+    }
+
+    function closeAutocomplete() {
+        autocompleteBox.classList.remove('open');
+        autocompleteBox.innerHTML = '';
+        autocompleteItems = [];
+        autocompleteIndex = -1;
+    }
+
+    function updateAutocompleteActiveState(items) {
+        items.forEach((item, index) => {
+            item.classList.toggle('active', index === autocompleteIndex);
+        });
+    }
+
+    searchInput.addEventListener('keydown', function (event) {
+        const items = autocompleteBox.querySelectorAll('[data-autocomplete-index]');
+
+        if (event.key === 'Escape') {
+            closeAutocomplete();
+            return;
+        }
+
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+
+            if (!items.length) return;
+
+            autocompleteIndex = Math.min(
+                autocompleteIndex + 1,
+                items.length - 1
+            );
+
+            updateAutocompleteActiveState(items);
+            return;
+        }
+
+        if (event.key === 'ArrowUp') {
+            event.preventDefault();
+
+            if (!items.length) return;
+
+            autocompleteIndex = Math.max(
+                autocompleteIndex - 1,
+                0
+            );
+
+            updateAutocompleteActiveState(items);
+            return;
+        }
+
+        if (event.key === 'Enter') {
+            event.preventDefault();
+
+            if (
+                autocompleteIndex >= 0 &&
+                autocompleteItems[autocompleteIndex]
+            ) {
+                selectAutocompleteDoctor(autocompleteIndex);
+            }
+            else {
+                triggerSearch();
+            }
+        }
+    });
+
+    document.addEventListener('click', function (event) {
+        if (!event.target.closest('.search-shell')) {
+            closeAutocomplete();
+        }
+    });
+
+    /* ============================================================
+       CATEGORY TABS
+       ============================================================ */
+    document.querySelectorAll('#catTabs .cat-tab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            document.querySelectorAll('#catTabs .cat-tab').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+            // Future: Doctors / Specialties / Branches / Locations / Treatments
+        });
+    });
+
+    /* ============================================================
+       MOBILE FILTER
+       ============================================================ */
+    const filterCard = document.querySelector('#filterCol .filter-card');
+    const offcanvasBody = document.getElementById('offcanvasBody');
+    const filterColumn = document.getElementById('filterCol');
+
+    let filterInsideOffcanvas = false;
+
+    function syncFilterLocation() {
+        const mobile = window
+            .matchMedia('(max-width: 991.98px)')
+            .matches;
+
+        if (mobile && !filterInsideOffcanvas) {
+            offcanvasBody.appendChild(filterCard);
+            filterInsideOffcanvas = true;
+        }
+        else if (!mobile && filterInsideOffcanvas) {
+            filterColumn.appendChild(filterCard);
+            filterInsideOffcanvas = false;
+        }
+    }
+
+    let resizeTimer;
+
+    window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(
+            syncFilterLocation,
+            150
+        );
+    });
+
+    document.getElementById('mobileFilterBtn').addEventListener('click', function () {
+        bootstrap.Offcanvas
+            .getOrCreateInstance(
+                document.getElementById('filterOffcanvas')
+            )
+            .show();
+    });
+
+    /* ============================================================
+       INIT
+       ============================================================ */
+    async function init() {
+        renderDiscoveryChips();
+        renderSpecialtyFilter();
+        renderSpecialtyGrid();
+        renderLocationGrid();
+        renderBranchGrid();
+        syncFilterLocation();
+        await loadDoctors();
+    }
+
+    init();
+</script> *@

@@ -6,6 +6,7 @@ namespace Doccure.DoctorService.Services.DoctorServices
     {
         Task<List<ResultDoctorDto>> GetAllAsync();
         Task<GetByIdDoctorDto> GetByIdAsync(string id);
+        Task<GetDoctorNameAndSurnameByIdDto?> GetDoctorByIdAsync(string id);
         Task CreateAsync(CreateDoctorDto dto);
         Task UpdateAsync(UpdateDoctorDto dto);
         Task DeleteAsync(string id);

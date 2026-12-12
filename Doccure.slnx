@@ -7,6 +7,9 @@
   </Folder>
   <Folder Name="/Services/" />
   <Folder Name="/Services/Appointment/">
+    <Project Path="Services/Appointment/Doccure.Appointment.Application/Doccure.Appointment.Application.csproj" Id="7c94bb86-a928-420b-b0ee-e3eed2dd3d76" />
+    <Project Path="Services/Appointment/Doccure.Appointment.Domain/Doccure.Appointment.Domain.csproj" Id="2c80f991-9f6f-4516-9395-41fc798e7420" />
+    <Project Path="Services/Appointment/Doccure.Appointment.Infrastructure/Doccure.Appointment.Infrastructure.csproj" Id="5538d30c-df31-4535-b7d3-cc7848ca159d" />
     <Project Path="Services/Appointment/Doccure.AppointmentService/Doccure.AppointmentService.csproj" Id="ae747b2a-ba30-48b2-b69b-ae10438162c0" />
   </Folder>
   <Folder Name="/Services/Branch/">
@@ -18,13 +21,34 @@
   <Folder Name="/Services/Identity/">
     <Project Path="Services/Identity/Doccure.IdentityService/Doccure.IdentityService.csproj" Id="f52abed8-d6a6-4f33-bf44-d1fc5509480e" />
   </Folder>
+  <Folder Name="/Services/Market/">
+    <Project Path="Services/Market/Doccure.MarketService/Doccure.MarketService.csproj" Id="a351a804-59b1-4bac-bd6b-226b89106d1c" />
+  </Folder>
+  <Folder Name="/Services/Order/">
+    <Project Path="Services/Order/Doccure.OrderService/Doccure.OrderService.csproj" Id="499ef783-9c28-48c2-8180-b6aa3ab8bbac" />
+  </Folder>
   <Folder Name="/Services/Patient/">
     <Project Path="Services/Patient/Doccure.PatientService/Doccure.PatientService.csproj" Id="91a69317-00c0-4596-98eb-29bb697cb903" />
+  </Folder>
+  <Folder Name="/Services/Pharmacy/">
+    <Project Path="Services/Pharmacy/Doccure.PharmacyService/Doccure.PharmacyService.csproj" Id="87476a44-1dd7-4bb3-9780-67e4cb5c395b" />
   </Folder>
   <Folder Name="/Services/Prescription/">
     <Project Path="Services/Prescription/Doccure.PrescriptionService/Doccure.PrescriptionService.csproj" Id="31ebf678-04f2-4e21-b9d1-b9a1b95cad35" />
   </Folder>
+  <Folder Name="/Services/Queue/">
+    <Project Path="Services/Queue/Doccure.QueueService/Doccure.QueueService.csproj" Id="eab94ad2-4bf6-4828-801f-f404858cfb7c" />
+  </Folder>
   <Folder Name="/Services/Review/">
     <Project Path="Services/Review/Doccure.ReviewService/Doccure.ReviewService.csproj" Id="16aaa567-0ffa-4d44-8bcf-b9f6baf77bb5" />
+  </Folder>
+  <Folder Name="/Services/Search/">
+    <Project Path="Services/Search/Doccure.SearchService/Doccure.SearchService.csproj" Id="4308e011-82fe-4ac8-b158-d34b4c3b4aef" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="Shared/Doccure.Shared/Doccure.Shared.csproj" Id="4756b0e8-8220-4c46-a42d-50912176a723" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
   </Folder>
 </Solution>

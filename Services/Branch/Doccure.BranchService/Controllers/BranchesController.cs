@@ -5,12 +5,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Doccure.BranchService.Controllers;
 
-[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class BranchesController(IBranchService _branchService) : ControllerBase
 {
-    [Authorize(Roles = "Admin")]
+    [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> BrachList()
     {
@@ -18,7 +17,7 @@ public class BranchesController(IBranchService _branchService) : ControllerBase
         return Ok(values);
     }
 
-    [Authorize(Roles = "Admin")]
+    [Authorize(Policy = "AdminOnly")]
     [HttpPost]
     public async Task<IActionResult> CreateBranch(CreateBranchDto createBranchDto)
     {
@@ -26,6 +25,7 @@ public class BranchesController(IBranchService _branchService) : ControllerBase
         return Ok("Ekleme başarılı");
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpDelete]
     public async Task<IActionResult> DeleteBranch(string id)
     {
@@ -33,6 +33,7 @@ public class BranchesController(IBranchService _branchService) : ControllerBase
         return Ok("Silme başarılı");
     }
 
+    [Authorize(Policy = "AdminOnly")]
     [HttpPut]
     public async Task<IActionResult> UpdateBranch(UpdateBranchDto updateBranchDto)
     {
@@ -40,6 +41,7 @@ public class BranchesController(IBranchService _branchService) : ControllerBase
         return Ok("Güncelleme başarılı");
     }
 
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetBranch(string id)
     {

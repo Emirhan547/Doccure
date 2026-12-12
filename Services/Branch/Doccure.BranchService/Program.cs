@@ -1,41 +1,19 @@
-using Doccure.BranchService.Settings;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.Extensions.Options;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
+using Doccure.Shared.Errors;
+using Doccure.BranchService.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-var jwt = builder.Configuration.GetSection("Jwt");
+builder.Services.AddDoccureApiDefaults();
 
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidateAudience = true,
-            ValidateLifetime = true,
 
-            ValidIssuer = jwt["Issuer"],
-            ValidAudience = jwt["Audience"],
-
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt["Key"]!)
-            )
-        };
-    });
+builder.Services.AddBranchServiceExt(builder.Configuration);
 builder.Services.AddControllers();
-builder.Services.Configure<DatabaseSettings>(
-    builder.Configuration.GetSection("DatabaseSettingsKey"));
-builder.Services.AddSingleton<IDatabaseSettings>(sp =>
-    sp.GetRequiredService<IOptions<DatabaseSettings>>().Value);
 
-builder.Services.AddEndpointsApiExplorer();
 
 var app = builder.Build();
 
 
+app.UseDoccureExceptionHandling();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -1,6 +1,9 @@
+using Doccure.WebUI.Services.AdvancedSearchServices;
 using Doccure.WebUI.Services.BranchServices;
 using Doccure.WebUI.Services.DoctorServices;
 using Doccure.WebUI.Services.LoginServices;
+using Doccure.WebUI.Services.MedicineServices;
+using Doccure.WebUI.Services.ProductServices;
 using Doccure.WebUI.Services.RegisterServices;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +14,9 @@ builder.Services.AddScoped<IRegisterService, RegisterService>();
 builder.Services.AddScoped<ILoginService, LoginService>();
 builder.Services.AddScoped<IBranchService, BranchService>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();
+builder.Services.AddScoped<IMedicineService, MedicineService>();
+builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IAdvancedSearchService, AdvancedSearchService>();
 builder.Services.AddHttpClient();
 builder.Services.AddSession();
 builder.Services.AddHttpContextAccessor();

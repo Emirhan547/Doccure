@@ -1,4 +1,5 @@
-﻿using Doccure.ReviewService.Dtos.ReviewDtos;
+﻿using Microsoft.AspNetCore.Authorization;
+using Doccure.ReviewService.Dtos.ReviewDtos;
 using Doccure.ReviewService.Services.ReviewServices;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -14,6 +15,7 @@ namespace Doccure.ReviewService.Controllers
         {
             _ReviewService = ReviewService;
         }
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAllReviews()
         {
@@ -21,6 +23,7 @@ namespace Doccure.ReviewService.Controllers
             return Ok(values);
         }
 
+        [AllowAnonymous]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetReviewById(string id)
         {
@@ -30,6 +33,7 @@ namespace Doccure.ReviewService.Controllers
             return Ok(value);
         }
 
+        [Authorize]
         [HttpPost]
         public async Task<IActionResult> CreateReview(CreateReviewDto dto)
         {
@@ -37,6 +41,7 @@ namespace Doccure.ReviewService.Controllers
             return Ok("Review created successfully");
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteReview(string id)
         {

@@ -1,4 +1,5 @@
-﻿using Doccure.DoctorService.Dtos.DoctorDtos;
+﻿using Microsoft.AspNetCore.Authorization;
+using Doccure.DoctorService.Dtos.DoctorDtos;
 using Doccure.DoctorService.Services.DoctorServices;
 
 using Microsoft.AspNetCore.Mvc;
@@ -15,6 +16,7 @@ namespace Doccure.DoctorService.Controllers
             _doctorService = doctorService;
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetAllDoctors()
         {
@@ -22,6 +24,7 @@ namespace Doccure.DoctorService.Controllers
             return Ok(values);
         }
 
+        [AllowAnonymous]
         [HttpGet("{id}")]
         public async Task<IActionResult> GetDoctorById(string id)
         {
@@ -31,6 +34,21 @@ namespace Doccure.DoctorService.Controllers
             return Ok(value);
         }
 
+
+        [AllowAnonymous]
+        [HttpGet("{id}/summary")]
+        public async Task<IActionResult> GetDoctorSummary(string id)
+        {
+            var value = await _doctorService.GetDoctorByIdAsync(id);
+            if (value is null)
+            {
+                return NotFound("Doctor not found");
+            }
+
+            return Ok(value);
+        }
+
+        [Authorize(Policy = "AdminOnly")]
         [HttpPost]
         public async Task<IActionResult> CreateDoctor(CreateDoctorDto dto)
         {
@@ -38,6 +56,7 @@ namespace Doccure.DoctorService.Controllers
             return Ok("Doctor created successfully");
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpPut]
         public async Task<IActionResult> UpdateDoctor(UpdateDoctorDto dto)
         {
@@ -45,6 +64,7 @@ namespace Doccure.DoctorService.Controllers
             return Ok("Doctor updated successfully");
         }
 
+        [Authorize(Policy = "AdminOnly")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteDoctor(string id)
         {

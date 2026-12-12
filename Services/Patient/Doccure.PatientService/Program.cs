@@ -1,22 +1,22 @@
-using Doccure.PatientService.Context;
-using Doccure.PatientService.Services.PatientServices;
-using Microsoft.EntityFrameworkCore;
+using Doccure.Shared.Errors;
+using Doccure.PatientService.Extensions;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddDoccureApiDefaults();
+
 // Add services to the container.
-builder.Services.AddScoped<IPatientService, PatientService>();
-builder.Services.AddHttpClient();
+
 builder.Services.AddControllers();
-builder.Services.AddDbContext<PatientContext>(options =>
-{
-    options.UseSqlServer(builder.Configuration.GetConnectionString("SqlServer"));
-});
+builder.Services.AddPatientServiceExt(builder.Configuration);
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 
+app.UseDoccureExceptionHandling();
 app.UseHttpsRedirection();
+app.UseAuthentication();
 
 app.UseAuthorization();
 
