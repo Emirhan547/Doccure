@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+.git/
+.gitignore
+**/*.csproj.user
+.env
+.env.*
+!.env.example
+**/TestResults/
+**/appsettings.Development.json

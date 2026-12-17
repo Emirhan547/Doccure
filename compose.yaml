@@ -1,0 +1,509 @@
+name: doccure
+
+x-api-environment: &api_environment
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_URLS: http://+:8080
+  Jwt__Key: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env}
+  Serilog__SeqUrl: http://seq:5341
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    ports:
+      - "14330:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q \"SELECT 1\" >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 35s
+    restart: unless-stopped
+
+  sqlserver-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    volumes:
+      - ./Database/Docker/create-databases.sql:/init/create-databases.sql:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command: >-
+      /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /init/create-databases.sql
+    restart: "no"
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: DoccureOrderDb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  mongodb:
+    image: mongodb/mongodb-community-server:8.0-ubi9-slim
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.2.17-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    # Preserve the node name used by the earlier standalone container/volume.
+    # Compose DNS remains available as "rabbitmq" for other services.
+    hostname: doccure-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-doccure}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS in .env}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    restart: unless-stopped
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+
+  seq:
+    image: datalust/seq:2026.2
+    environment:
+      ACCEPT_EULA: ${SEQ_ACCEPT_EULA:?Review Seq EULA and set SEQ_ACCEPT_EULA=Y in .env}
+      SEQ_FIRSTRUN_ADMINPASSWORD: ${SEQ_ADMIN_PASSWORD:?Set SEQ_ADMIN_PASSWORD in .env}
+    ports:
+      - "5341:5341"
+      - "8081:80"
+    volumes:
+      - seq_data:/data
+    healthcheck:
+      test: ["CMD", "/seqsvr/Client/seqcli", "node", "health", "-s", "http://localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: ApiGateway/Doccure.Gateway/Doccure.Gateway.csproj
+    image: doccure/gateway:local
+    command: ["Doccure.Gateway.dll"]
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+      Ocelot__ConfigFile: ocelot.Docker.json
+      Serilog__SeqUrl: http://seq:5341
+    ports:
+      - "5100:8080"
+    depends_on:
+      seq:
+        condition: service_healthy
+      appointment-service:
+        condition: service_healthy
+      branch-service:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      identity-service:
+        condition: service_healthy
+      market-service:
+        condition: service_healthy
+      order-service:
+        condition: service_healthy
+      patient-service:
+        condition: service_healthy
+      pharmacy-service:
+        condition: service_healthy
+      prescription-service:
+        condition: service_healthy
+      queue-service:
+        condition: service_healthy
+      review-service:
+        condition: service_healthy
+      search-service:
+        condition: service_healthy
+    healthcheck: &api_healthcheck
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/health/ready || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+
+  appointment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Appointment/Doccure.AppointmentService/Doccure.AppointmentService.csproj
+    image: doccure/appointment-service:local
+    command: ["Doccure.AppointmentService.dll"]
+    environment:
+      <<: *api_environment
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: ${RABBITMQ_DEFAULT_USER:-doccure}
+      RabbitMq__Password: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS in .env}
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureAppointmentDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      ServiceUrls__Doctor: http://doctor-service:8080/
+    ports:
+      - "5256:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  branch-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Branch/Doccure.BranchService/Doccure.BranchService.csproj
+    image: doccure/branch-service:local
+    command: ["Doccure.BranchService.dll"]
+    environment:
+      <<: *api_environment
+      DatabaseSettingsKey__ConnectionString: mongodb://mongodb:27017
+      DatabaseSettingsKey__DatabaseName: DoccureDb
+      DatabaseSettingsKey__BranchCollectionName: Branches
+      RedisSettings__ConnectionString: redis:6379,abortConnect=false
+      CacheSettings__DefaultTtlMinutes: "5"
+    ports:
+      - "7101:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  doctor-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Doctor/Doccure.DoctorService/Doccure.DoctorService.csproj
+    image: doccure/doctor-service:local
+    command: ["Doccure.DoctorService.dll"]
+    environment:
+      <<: *api_environment
+      DatabaseSettingsKey__ConnectionString: mongodb://mongodb:27017
+      DatabaseSettingsKey__DatabaseName: DoccureDoctorDb
+      DatabaseSettingsKey__DoctorCollectionName: Doctors
+      RedisSettings__ConnectionString: redis:6379,abortConnect=false
+      CacheSettings__DefaultTtlMinutes: "5"
+      ServiceUrls__Branch: http://branch-service:8080/
+    ports:
+      - "5253:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      branch-service:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  identity-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Identity/Doccure.IdentityService/Doccure.IdentityService.csproj
+    image: doccure/identity-service:local
+    command: ["Doccure.IdentityService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureIdentityDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      Identity__SeedRoles: ${IDENTITY_SEED_ROLES:-false}
+    ports:
+      - "5135:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  market-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Market/Doccure.MarketService/Doccure.MarketService.csproj
+    image: doccure/market-service:local
+    command: ["Doccure.MarketService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureMarketDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      RedisSettings__ConnectionString: redis:6379,abortConnect=false
+      CacheSettings__DefaultTtlMinutes: "5"
+      CacheSettings__ProductTtlMinutes: "5"
+      ServiceUrls__Order: http://order-service:8080/
+    ports:
+      - "5245:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+      order-service:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  order-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Order/Doccure.OrderService/Doccure.OrderService.csproj
+    image: doccure/order-service:local
+    command: ["Doccure.OrderService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__DefaultConnection: "Server=mysql;Port=3306;Database=DoccureOrderDb;User=root;Password=${MYSQL_ROOT_PASSWORD};"
+    ports:
+      - "5026:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  patient-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Patient/Doccure.PatientService/Doccure.PatientService.csproj
+    image: doccure/patient-service:local
+    command: ["Doccure.PatientService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccurePatientDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      ServiceUrls__Identity: http://identity-service:8080/
+      ServiceUrls__Appointment: http://appointment-service:8080/
+      ServiceUrls__Doctor: http://doctor-service:8080/
+    ports:
+      - "5178:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      identity-service:
+        condition: service_healthy
+      appointment-service:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  pharmacy-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Pharmacy/Doccure.PharmacyService/Doccure.PharmacyService.csproj
+    image: doccure/pharmacy-service:local
+    command: ["Doccure.PharmacyService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PharmacyDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+    ports:
+      - "5035:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  prescription-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Prescription/Doccure.PrescriptionService/Doccure.PrescriptionService.csproj
+    image: doccure/prescription-service:local
+    command: ["Doccure.PrescriptionService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccurePrescriptionDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+    ports:
+      - "5095:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  queue-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Queue/Doccure.QueueService/Doccure.QueueService.csproj
+    image: doccure/queue-service:local
+    command: ["Doccure.QueueService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureQueueDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      ServiceUrls__Doctor: http://doctor-service:8080/
+      Cors__AllowedOrigins__0: ${WEBUI_ORIGIN:-https://localhost:7078}
+    ports:
+      - "5098:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      doctor-service:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  review-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Review/Doccure.ReviewService/Doccure.ReviewService.csproj
+    image: doccure/review-service:local
+    command: ["Doccure.ReviewService.dll"]
+    environment:
+      <<: *api_environment
+      DatabaseSettingsKey__ConnectionString: mongodb://mongodb:27017
+      DatabaseSettingsKey__DatabaseName: DoccureDoctorDb
+      DatabaseSettingsKey__ReviewCollectionName: Reviews
+    ports:
+      - "5278:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+  search-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_FILE: Services/Search/Doccure.SearchService/Doccure.SearchService.csproj
+    image: doccure/search-service:local
+    command: ["Doccure.SearchService.dll"]
+    environment:
+      <<: *api_environment
+      ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureSearchDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      Elasticsearch__Url: http://elasticsearch:9200
+    ports:
+      - "5175:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      elasticsearch:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    healthcheck: *api_healthcheck
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+  mysql_data:
+  mongodb_data:
+  elasticsearch_data:
+  seq_data:
+  redis_data:
+    name: doccure-redis-data
+  rabbitmq_data:
+    name: doccure-rabbitmq-data
