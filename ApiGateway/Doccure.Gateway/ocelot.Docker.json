@@ -11,7 +11,8 @@
       ],
       "UpstreamPathTemplate": "/queueHub/negotiate",
       "UpstreamHttpMethod": [
-        "POST"
+        "POST",
+        "OPTIONS"
       ]
     },
     {

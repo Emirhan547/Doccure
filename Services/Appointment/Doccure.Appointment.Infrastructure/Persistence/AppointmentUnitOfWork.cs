@@ -1,34 +1,28 @@
 ﻿using Doccure.Appointment.Application.Abstractions.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Doccure.Appointment.Infrastructure.Persistence
+namespace Doccure.Appointment.Infrastructure.Persistence;
+
+public sealed class AppointmentUnitOfWork(AppointmentDbContext context) : IUnitOfWork
 {
-    public sealed class AppointmentUnitOfWork(AppointmentDbContext context) : IUnitOfWork
+    public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-        public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        return context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task<T> ExecuteInTransactionAsync<T>(Func<CancellationToken, Task<T>> operation,CancellationToken cancellationToken = default)
+    {
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+
+        try
         {
-            return context.SaveChangesAsync(cancellationToken);
+            var result = await operation(cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+            return result;
         }
-
-        public async Task<T> ExecuteInTransactionAsync<T>(
-            Func<CancellationToken, Task<T>> operation,
-            CancellationToken cancellationToken = default)
+        catch
         {
-            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-
-            try
-            {
-                var result = await operation(cancellationToken);
-                await transaction.CommitAsync(cancellationToken);
-                return result;
-            }
-            catch
-            {
-                await transaction.RollbackAsync(CancellationToken.None);
-                throw;
-            }
+            await transaction.RollbackAsync(CancellationToken.None);
+            throw;
         }
     }
 }

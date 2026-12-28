@@ -2,7 +2,7 @@
 
 namespace Doccure.WebUI.ViewComponents.ElasticViewComponents
 {
-    public class _ElasticHeadComponentPartial:ViewComponent
+    public class _ElasticHeadComponentPartial : ViewComponent
     {
         public IViewComponentResult Invoke()
         {

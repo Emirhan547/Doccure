@@ -17,10 +17,7 @@ public class LoginsController(IAuthService authService) : ControllerBase
         var tokenPair = await authService.LoginAsync(dto, HttpContext.RequestAborted);
         if (tokenPair is null)
         {
-            return Problem(
-                title: "Invalid credentials",
-                detail: "The email address or password is incorrect.",
-                statusCode: StatusCodes.Status401Unauthorized);
+            return Problem(title: "Invalid credentials",detail: "The email address or password is incorrect.",statusCode: StatusCodes.Status401Unauthorized);
         }
 
         return Ok(tokenPair);
@@ -33,12 +30,8 @@ public class LoginsController(IAuthService authService) : ControllerBase
         var tokenPair = await authService.RefreshTokenAsync(dto.RefreshToken, HttpContext.RequestAborted);
         if (tokenPair is null)
         {
-            return Problem(
-                title: "Invalid refresh token",
-                detail: "The refresh token is invalid, expired, revoked, or already used.",
-                statusCode: StatusCodes.Status401Unauthorized);
+            return Problem(title: "Invalid refresh token",detail: "The refresh token is invalid, expired, revoked, or already used.",statusCode: StatusCodes.Status401Unauthorized);
         }
-
         return Ok(tokenPair);
     }
 
@@ -49,12 +42,8 @@ public class LoginsController(IAuthService authService) : ControllerBase
         var revoked = await authService.RevokeRefreshTokenAsync(dto.RefreshToken, HttpContext.RequestAborted);
         if (!revoked)
         {
-            return Problem(
-                title: "Invalid refresh token",
-                detail: "The refresh token could not be revoked because it is invalid or no longer active.",
-                statusCode: StatusCodes.Status400BadRequest);
+            return Problem(title: "Invalid refresh token",detail: "The refresh token could not be revoked because it is invalid or no longer active.",statusCode: StatusCodes.Status400BadRequest);
         }
-
         return NoContent();
     }
 }

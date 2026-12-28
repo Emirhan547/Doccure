@@ -1,0 +1,332 @@
+﻿/* Admin portal theme overrides. Keeps the existing admin navigation behavior and view components. */
+body.doccure-admin-body {
+    --primary: #19b99a;
+    --primary-dk: #11977f;
+    --primary-bg: #e7f8f3;
+    --success: #169b72;
+    --success-bg: #e9f8f2;
+    --warning: #d99a28;
+    --warning-bg: #fff7e8;
+    --danger: #dc5a65;
+    --danger-bg: #fff0f1;
+    --surface: #fff;
+    --bg: #f3f6fa;
+    --text: #172b40;
+    --text-muted: #7b8998;
+    --border: #e5ebf1;
+    --shadow: 0 8px 28px rgba(24,48,78,.055);
+    background: var(--portal-canvas);
+    color: var(--portal-ink);
+    font-family: var(--portal-font);
+}
+
+    body.doccure-admin-body #sidebar {
+        background: linear-gradient(180deg,var(--portal-navy) 0%,var(--portal-navy-deep) 100%);
+        border-right: 1px solid rgba(255,255,255,.07);
+        box-shadow: 12px 0 35px rgba(15,39,64,.08);
+    }
+
+    body.doccure-admin-body .sb-logo {
+        border-bottom-color: rgba(255,255,255,.09);
+    }
+
+    body.doccure-admin-body .sb-logo-icon {
+        background: var(--portal-teal);
+        color: #fff;
+        box-shadow: 0 7px 18px rgba(25,185,154,.2);
+    }
+
+    body.doccure-admin-body .sb-logo-name {
+        color: #fff;
+    }
+
+        body.doccure-admin-body .sb-logo-name span {
+            color: #58d9bd;
+        }
+
+    body.doccure-admin-body .sb-logo-sub {
+        color: #8da9c3;
+    }
+
+    body.doccure-admin-body .sb-group-label {
+        color: #6f8ba6;
+        letter-spacing: .13em;
+    }
+
+    body.doccure-admin-body .sb-item {
+        color: #a9bdcf;
+        border-radius: 11px;
+        margin: 3px 0;
+        padding: 10px 11px;
+    }
+
+        body.doccure-admin-body .sb-item:hover {
+            color: #fff;
+            background: rgba(255,255,255,.07);
+        }
+
+        body.doccure-admin-body .sb-item.active {
+            color: #fff;
+            background: linear-gradient(90deg,rgba(24,185,154,.22),rgba(24,185,154,.08));
+            font-weight: 700;
+        }
+
+            body.doccure-admin-body .sb-item.active::before {
+                background: #31d2ad;
+            }
+
+            body.doccure-admin-body .sb-item.active .sb-item-icon {
+                color: #58d9bd;
+            }
+
+    body.doccure-admin-body .sb-badge {
+        background: var(--portal-teal);
+        color: #073e3b;
+    }
+
+    body.doccure-admin-body .sb-footer {
+        border-top-color: rgba(255,255,255,.09);
+    }
+
+    body.doccure-admin-body .sb-user:hover {
+        background: rgba(255,255,255,.07);
+    }
+
+    body.doccure-admin-body .sb-user-av {
+        background: linear-gradient(145deg,#d8fff4,#93ead6);
+        color: #0d4b49;
+    }
+
+    body.doccure-admin-body .sb-user-name {
+        color: #fff;
+    }
+
+    body.doccure-admin-body .sb-user-role {
+        color: #8fa9c1;
+    }
+
+    body.doccure-admin-body #main {
+        background: var(--portal-canvas);
+    }
+
+    body.doccure-admin-body #topbar {
+        min-height: 72px;
+        height: 72px;
+        padding: 0 28px;
+        background: rgba(255,255,255,.95);
+        border-bottom: 1px solid var(--portal-line);
+        backdrop-filter: blur(14px);
+    }
+
+    body.doccure-admin-body .tb-toggle {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border-color: var(--portal-line);
+        color: #64788b;
+    }
+
+        body.doccure-admin-body .tb-toggle:hover {
+            background: #eef8f5;
+            color: var(--portal-teal-dark);
+        }
+
+    body.doccure-admin-body .tb-page-title {
+        color: #1d3349;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    body.doccure-admin-body .tb-page-path {
+        color: #96a3b0;
+    }
+
+    body.doccure-admin-body .tb-divider {
+        background: var(--portal-line);
+    }
+
+    body.doccure-admin-body .tb-date {
+        color: #8c9aa8;
+    }
+
+    body.doccure-admin-body .tb-profile-btn {
+        border-radius: 12px;
+    }
+
+        body.doccure-admin-body .tb-profile-btn:hover {
+            background: #f4faf8;
+        }
+
+    body.doccure-admin-body .tb-profile-av {
+        background: linear-gradient(145deg,#d8fff4,#93ead6);
+        color: #0d4b49;
+    }
+
+    body.doccure-admin-body .tb-profile-name {
+        color: #31475d;
+        font-weight: 750;
+    }
+
+    body.doccure-admin-body .tb-profile-role {
+        color: #91a0ad;
+    }
+
+    body.doccure-admin-body .dropdown-menu {
+        border: 1px solid var(--portal-line);
+        border-radius: 13px;
+        box-shadow: var(--portal-shadow);
+        padding: 7px;
+    }
+
+    body.doccure-admin-body .dropdown-item {
+        border-radius: 8px;
+        font-size: 12px;
+        padding: 9px 11px;
+    }
+
+    body.doccure-admin-body #admin-page-content {
+        padding: 0;
+    }
+
+        body.doccure-admin-body #admin-page-content > .container-fluid:not(#app-content) {
+            max-width: 1680px;
+            margin: 0 auto;
+            padding: 28px 30px;
+        }
+
+    body.doccure-admin-body #app-content {
+        max-width: 1680px;
+        margin: 0 auto;
+        padding: 28px 30px;
+    }
+
+        body.doccure-admin-body .admin-page-title,
+        body.doccure-admin-body .dashboard-page h1,
+        body.doccure-admin-body #app-content h1 {
+            color: #1d3349;
+            font-weight: 800;
+            letter-spacing: -.035em;
+        }
+
+    body.doccure-admin-body .card,
+    body.doccure-admin-body .admin-table-card,
+    body.doccure-admin-body .admin-form-card,
+    body.doccure-admin-body .bc-stat-card {
+        border: 1px solid var(--portal-line) !important;
+        border-radius: 16px !important;
+        box-shadow: var(--portal-shadow) !important;
+    }
+
+    body.doccure-admin-body .card-header {
+        padding: 15px 19px;
+        border-bottom: 1px solid #edf1f5;
+        color: #263c52;
+    }
+
+    body.doccure-admin-body .card-body {
+        padding: 20px;
+    }
+
+    body.doccure-admin-body .table-responsive {
+        border-radius: 0 0 16px 16px;
+    }
+
+    body.doccure-admin-body .table > :not(caption) > * > * {
+        padding: .88rem .95rem;
+    }
+
+    body.doccure-admin-body .table thead th {
+        background: #f8fafc;
+        color: #8190a0;
+        font-size: 10px;
+        font-weight: 850;
+        letter-spacing: .055em;
+        text-transform: uppercase;
+    }
+
+    body.doccure-admin-body .table tbody td {
+        font-size: 12px;
+        color: #40566b;
+    }
+
+    body.doccure-admin-body .admin-list-toolbar,
+    body.doccure-admin-body .admin-list-search {
+        border-radius: 13px;
+    }
+
+    body.doccure-admin-body .form-label {
+        color: #536679;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    body.doccure-admin-body .form-text {
+        color: #91a0ad;
+        font-size: 10px;
+    }
+
+    body.doccure-admin-body .btn {
+        border-radius: 9px;
+        font-weight: 650;
+    }
+
+    body.doccure-admin-body .btn-primary {
+        background: var(--portal-teal);
+        border-color: var(--portal-teal);
+        color: #073e3b;
+    }
+
+        body.doccure-admin-body .btn-primary:hover {
+            background: var(--portal-teal-dark);
+            border-color: var(--portal-teal-dark);
+            color: #fff;
+        }
+
+    body.doccure-admin-body .btn-outline-primary {
+        color: var(--portal-teal-dark);
+        border-color: #9adccc;
+    }
+
+        body.doccure-admin-body .btn-outline-primary:hover {
+            color: #07564d;
+            background: #e6faf4;
+            border-color: #9adccc;
+        }
+
+    body.doccure-admin-body .alert {
+        border-radius: 12px;
+    }
+
+    body.doccure-admin-body .text-primary {
+        color: var(--portal-teal-dark) !important;
+    }
+
+    body.doccure-admin-body .dashboard-stat-icon {
+        color: var(--portal-teal-dark);
+    }
+
+    body.doccure-admin-body #sb-backdrop {
+        background: rgba(5,18,32,.55);
+    }
+
+@media (max-width:991px) {
+    body.doccure-admin-body #admin-page-content > .container-fluid:not(#app-content),
+    body.doccure-admin-body #app-content {
+        padding: 22px 20px;
+    }
+
+    body.doccure-admin-body #topbar {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width:575px) {
+    body.doccure-admin-body #admin-page-content > .container-fluid:not(#app-content),
+    body.doccure-admin-body #app-content {
+        padding: 17px 14px;
+    }
+
+    body.doccure-admin-body #topbar {
+        padding: 0 12px;
+    }
+}

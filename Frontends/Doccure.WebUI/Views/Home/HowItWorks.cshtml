@@ -1,0 +1,32 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Nasıl Çalışır?";
+}
+
+<section class="doccure-info-hero doccure-how-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="doccure-info-breadcrumb"><ol class="breadcrumb mb-3"><li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li><li class="breadcrumb-item active" aria-current="page">Nasıl Çalışır?</li></ol></nav>
+        <div class="text-center doccure-how-hero-content">
+            <span class="doccure-info-eyebrow"><i class="fas fa-route mr-2"></i> BASİT VE ANLAŞILIR</span>
+            <h1>Aradığınız sağlık hizmetine <span>4 kolay adımda</span> ulaşın.</h1>
+            <p class="doccure-info-lead">Doktor keşfinden kişisel kayıtlarınızı takip etmeye kadar Doccure deneyiminin nasıl ilerlediğini keşfedin.</p>
+            <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-primary">Hemen Doktor Ara <i class="fas fa-arrow-right ml-2"></i></a>
+        </div>
+    </div>
+</section>
+
+<section class="doccure-info-section doccure-how-steps-section">
+    <div class="container">
+        <div class="text-center doccure-info-section-heading"><span class="doccure-info-kicker">NASIL ÇALIŞIR?</span><h2 class="doccure-info-heading">Sağlık yolculuğunuz burada başlar.</h2><p>İhtiyacınız olan adımları takip edin.</p></div>
+        <div class="doccure-how-timeline">
+            <article class="doccure-how-card"><div class="doccure-how-number">01</div><div class="doccure-how-icon"><i class="fas fa-search"></i></div><div class="doccure-how-copy"><span class="doccure-how-label">İLK ADIM</span><h3>Doktorunuzu keşfedin</h3><p>Doktor arama sayfasında isim, uzmanlık alanı veya şehir bilgilerini kullanarak arama yapın. İlginizi çeken doktorların profil detaylarını inceleyin.</p><a asp-controller="AdvancedSearch" asp-action="Index">Doktor aramaya git <i class="fas fa-arrow-right ml-1"></i></a></div></article>
+            <article class="doccure-how-card"><div class="doccure-how-number">02</div><div class="doccure-how-icon green"><i class="fas fa-user-plus"></i></div><div class="doccure-how-copy"><span class="doccure-how-label">HESABINIZI OLUŞTURUN</span><h3>Hasta hesabınızla giriş yapın</h3><p>Randevu ve kişisel işlemlerinizi kullanmak için hasta hesabı oluşturun. Zaten hesabınız varsa giriş yaparak devam edin.</p><a asp-controller="Register" asp-action="SignUp">Hasta hesabı oluştur <i class="fas fa-arrow-right ml-1"></i></a></div></article>
+            <article class="doccure-how-card"><div class="doccure-how-number">03</div><div class="doccure-how-icon purple"><i class="fas fa-calendar-check"></i></div><div class="doccure-how-copy"><span class="doccure-how-label">SÜRECİNİZİ YÖNETİN</span><h3>Randevu sürecinizi takip edin</h3><p>Hesabınıza giriş yaptıktan sonra randevu ekranlarınızı kullanarak kayıtlarınızı ve randevularınızın durumunu takip edin. Uygunluk ve onay bilgileri sistemdeki kayıtlara bağlıdır.</p><a asp-controller="Appointment" asp-action="Index">Randevularım <i class="fas fa-arrow-right ml-1"></i></a></div></article>
+            <article class="doccure-how-card"><div class="doccure-how-number">04</div><div class="doccure-how-icon orange"><i class="fas fa-folder-open"></i></div><div class="doccure-how-copy"><span class="doccure-how-label">PANELİNİZ</span><h3>Kişisel kayıtlarınıza ulaşın</h3><p>Hasta panelinizde hesabınıza bağlı randevu, reçete ve sipariş bilgilerini görüntüleyin. Kullanabileceğiniz alanlar hesabınıza tanımlı yetkilere göre değişebilir.</p><a asp-controller="Dashboard" asp-action="Index">Hasta paneline git <i class="fas fa-arrow-right ml-1"></i></a></div></article>
+        </div>
+    </div>
+</section>
+
+<section class="doccure-info-section doccure-info-soft doccure-how-help">
+    <div class="container"><div class="row align-items-center"><div class="col-lg-8"><span class="doccure-info-kicker">BAŞLAMAYA HAZIR MISINIZ?</span><h2 class="doccure-info-heading">İlk adımınızı bugün atın.</h2><p>Doktor profillerini inceleyerek aramanıza başlayabilirsiniz.</p></div><div class="col-lg-4 text-lg-right mt-3 mt-lg-0"><a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-primary">Doktorları Keşfet <i class="fas fa-arrow-right ml-2"></i></a></div></div></div>
+</section>

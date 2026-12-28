@@ -9,7 +9,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using Serilog.Events;
-
+using Microsoft.Extensions.Configuration;
 namespace Doccure.Observability;
 
 public static class DoccureObservabilityExtensions
@@ -66,6 +66,19 @@ public static class DoccureObservabilityExtensions
                 diagnosticContext.Set("RequestScheme", httpContext.Request.Scheme);
             };
         });
+    }
+    public static IApplicationBuilder UseDoccureHttpsRedirection(
+    this IApplicationBuilder app,
+    IConfiguration configuration)
+    {
+        var configuredValue = configuration["HttpsRedirection:Enabled"];
+
+        if (!bool.TryParse(configuredValue, out var enabled) || enabled)
+        {
+            app.UseHttpsRedirection();
+        }
+
+        return app;
     }
 
     public static IEndpointRouteBuilder MapDoccureHealthChecks(

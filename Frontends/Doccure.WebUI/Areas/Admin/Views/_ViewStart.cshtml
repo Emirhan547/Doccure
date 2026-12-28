@@ -1,3 +1,5 @@
 ﻿@{
-    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    Layout = User.IsInRole("Doctor")
+        ? "~/Views/Shared/_DoctorLayout.cshtml"
+        : "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 }

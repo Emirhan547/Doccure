@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ApiGateway\\Doccure.Gateway\\Doccure.Gateway.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

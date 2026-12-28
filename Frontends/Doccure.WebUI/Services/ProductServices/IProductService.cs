@@ -1,9 +1,12 @@
 ﻿using Doccure.WebUI.Dtos.ProductDtos;
 
-namespace Doccure.WebUI.Services.ProductServices
+namespace Doccure.WebUI.Services.ProductServices;
+
+public interface IProductService
 {
-    public interface IProductService
-    {
-        Task<List<ResultProductDto>> GetAllProductsAsync();
-    }
+    Task<List<ResultProductDto>> GetAllProductsAsync();
+    Task<GetByIdProductDto> GetProductByIdAsync(int id);
+    Task CreateProductAsync(CreateProductDto createProductDto);
+    Task UpdateProductAsync(UpdateProductDto updateProductDto);
+    Task DeleteProductAsync(int id);
 }

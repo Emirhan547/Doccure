@@ -1,0 +1,31 @@
+﻿@{
+    var success = TempData["SuccessMessage"] as string ?? TempData["Success"] as string;
+    var error = TempData["ErrorMessage"] as string ?? TempData["Error"] as string;
+    var warning = TempData["WarningMessage"] as string ?? TempData["Warning"] as string;
+}
+@if (!string.IsNullOrWhiteSpace(success) || !string.IsNullOrWhiteSpace(error) || !string.IsNullOrWhiteSpace(warning))
+{
+    <div class="container-fluid px-4 pt-3" aria-live="polite">
+        @if (!string.IsNullOrWhiteSpace(success))
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="status">
+                <i class="bi bi-check-circle me-2"></i>@success
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(error))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-circle me-2"></i>@error
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+        @if (!string.IsNullOrWhiteSpace(warning))
+        {
+            <div class="alert alert-warning alert-dismissible fade show" role="status">
+                <i class="bi bi-exclamation-triangle me-2"></i>@warning
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+            </div>
+        }
+    </div>
+}

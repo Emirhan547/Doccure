@@ -1,124 +1,37 @@
-﻿﻿<aside id="sidebar">
+﻿@{
+    var path = Context.Request.Path;
+    var isAdmin = User.IsInRole("Admin");
+    string Active(string segment) => path.StartsWithSegments(segment, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+    var displayName = User.Identity?.Name ?? "Kullanıcı";
+    var initial = displayName.Trim().Length > 0 ? displayName.Trim()[0].ToString().ToUpperInvariant() : "U";
+}
+<aside id="sidebar">
+    <div class="sb-logo"><div class="sb-logo-icon"><i class="bi bi-hospital"></i></div><div class="sb-logo-text"><div class="sb-logo-name">Doc<span>cure</span></div><div class="sb-logo-sub">Hastane Yönetim Sistemi</div></div></div>
+    <nav class="sb-nav" aria-label="Ana menü">
+        <div class="sb-group-label">Genel</div>
+        @if (isAdmin)
+        {
+            <a asp-area="Admin" asp-controller="Home" asp-action="Index" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Home")" data-label="Gösterge Paneli" aria-current="@(path.StartsWithSegments("/Admin/Home", StringComparison.OrdinalIgnoreCase) ? "page" : null)"><i class="bi bi-grid-1x2 sb-item-icon"></i><span class="sb-item-label">Gösterge Paneli</span></div></a>
+        }
+        else
+        {
 
-    <div class="sb-logo">
-        <div class="sb-logo-icon"><i class="bi bi-hospital"></i></div>
-        <div class="sb-logo-text">
-            <div class="sb-logo-name">Medi<span>Panel</span></div>
-            <div class="sb-logo-sub">Hastane Yönetim Sistemi</div>
-        </div>
-    </div>
-
-    <nav class="sb-nav">
-
-        <div class="sb-group-label">Genel Kategori</div>
-
-        <div class="sb-item" data-label="Gösterge Paneli">
-            <i class="bi bi-grid-1x2 sb-item-icon"></i>
-            <span class="sb-item-label">Gösterge Paneli</span>
-        </div>
-
-        <div class="sb-group-label">Klinik</div>
-
-        <a href="/Admin/Branch/BranchList/" style="text-decoration: none; color: inherit;">
-            <div class="sb-item active" data-label="Branşlar">
-                <i class="bi bi-diagram-3 sb-item-icon"></i>
-                <span class="sb-item-label">Branşlar</span>
-            </div>
-        </a>
-
-        <div class="sb-item" data-label="Doktorlar">
-            <i class="bi bi-person-badge sb-item-icon"></i>
-            <span class="sb-item-label">Doktorlar</span>
-        </div>
-
-        <div class="sb-item" data-label="Hastalar">
-            <i class="bi bi-people sb-item-icon"></i>
-            <span class="sb-item-label">Hastalar</span>
-        </div>
-
-        <div class="sb-item" data-label="Hemşireler">
-            <i class="bi bi-heart-pulse sb-item-icon"></i>
-            <span class="sb-item-label">Hemşireler</span>
-        </div>
-
-        <div class="sb-group-label">İşlemler</div>
-
-        <div class="sb-item" data-label="Randevular">
-            <i class="bi bi-calendar3 sb-item-icon"></i>
-            <span class="sb-item-label">Randevular</span>
-            <span class="sb-badge">12</span>
-        </div>
-
-        <div class="sb-item" data-label="Reçeteler">
-            <i class="bi bi-file-medical sb-item-icon"></i>
-            <span class="sb-item-label">Reçeteler</span>
-        </div>
-
-        <div class="sb-item" data-label="Ameliyatlar">
-            <i class="bi bi-scissors sb-item-icon"></i>
-            <span class="sb-item-label">Ameliyatlar</span>
-        </div>
-
-        <div class="sb-item" data-label="Laboratuvar">
-            <i class="bi bi-eyedropper sb-item-icon"></i>
-            <span class="sb-item-label">Laboratuvar</span>
-            <span class="sb-badge">3</span>
-        </div>
-
-        <div class="sb-item" data-label="Eczane">
-            <i class="bi bi-capsule sb-item-icon"></i>
-            <span class="sb-item-label">Eczane</span>
-        </div>
-
-        <div class="sb-group-label">Finans &amp; Raporlar</div>
-
-        <div class="sb-item" data-label="Faturalar">
-            <i class="bi bi-receipt sb-item-icon"></i>
-            <span class="sb-item-label">Faturalar</span>
-        </div>
-
-        <div class="sb-item" data-label="Raporlar">
-            <i class="bi bi-bar-chart-line sb-item-icon"></i>
-            <span class="sb-item-label">Raporlar</span>
-        </div>
-
-        <div class="sb-group-label">İletişim</div>
-
-        <div class="sb-item" data-label="Mesajlar">
-            <i class="bi bi-chat-dots sb-item-icon"></i>
-            <span class="sb-item-label">Mesajlar</span>
-            <span class="sb-badge">5</span>
-        </div>
-
-        <div class="sb-item" data-label="Yorumlar">
-            <i class="bi bi-star-half sb-item-icon"></i>
-            <span class="sb-item-label">Yorumlar</span>
-        </div>
-
-        <div class="sb-group-label">Sistem</div>
-
-        <div class="sb-item" data-label="Kullanıcılar">
-            <i class="bi bi-shield-person sb-item-icon"></i>
-            <span class="sb-item-label">Kullanıcılar</span>
-        </div>
-
-        <div class="sb-item" data-label="Ayarlar">
-            <i class="bi bi-sliders sb-item-icon"></i>
-            <span class="sb-item-label">Ayarlar</span>
-        </div>
-
+            <a asp-area="" asp-controller="Dashboard" asp-action="Index" class="text-decoration-none text-reset"><div class="sb-item @Active("/Dashboard")" data-label="Doktor Panelim"><i class="bi bi-grid-1x2 sb-item-icon"></i><span class="sb-item-label">Doktor Panelim</span></div></a>
+        }
+        <a asp-area="" asp-controller="Appointment" asp-action="Index" class="text-decoration-none text-reset"><div class="sb-item @Active("/Appointment")" data-label="Randevular"><i class="bi bi-calendar-check sb-item-icon"></i><span class="sb-item-label">Randevular</span></div></a>
+        <a asp-area="Admin" asp-controller="Queue" asp-action="Index" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Queue")" data-label="Sıra Yönetimi"><i class="bi bi-list-ol sb-item-icon"></i><span class="sb-item-label">Sıra Yönetimi</span></div></a>
+        @if (isAdmin)
+        {
+            <div class="sb-group-label">Klinik Yönetimi</div>
+            <a asp-area="Admin" asp-controller="Branch" asp-action="BranchList" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Branch")" data-label="Branşlar"><i class="bi bi-diagram-3 sb-item-icon"></i><span class="sb-item-label">Branşlar</span></div></a>
+            <a asp-area="Admin" asp-controller="Doctor" asp-action="DoctorList" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Doctor")" data-label="Doktorlar"><i class="bi bi-person-badge sb-item-icon"></i><span class="sb-item-label">Doktorlar</span></div></a>
+            <a asp-area="Admin" asp-controller="Patient" asp-action="PatientList" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Patient")" data-label="Hastalar"><i class="bi bi-people sb-item-icon"></i><span class="sb-item-label">Hastalar</span></div></a>
+            <a asp-area="Admin" asp-controller="Medicine" asp-action="MedicineList" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Medicine")" data-label="İlaç Yönetimi"><i class="bi bi-capsule sb-item-icon"></i><span class="sb-item-label">İlaç Yönetimi</span></div></a>
+            <a asp-area="Admin" asp-controller="Product" asp-action="ProductList" class="text-decoration-none text-reset"><div class="sb-item @Active("/Admin/Product")" data-label="Ürünler"><i class="bi bi-box-seam sb-item-icon"></i><span class="sb-item-label">Ürünler</span></div></a>
+            <div class="sb-group-label">Operasyon</div>
+            <a asp-area="" asp-controller="Order" asp-action="OrderList" class="text-decoration-none text-reset"><div class="sb-item @Active("/Order")" data-label="Siparişler"><i class="bi bi-receipt sb-item-icon"></i><span class="sb-item-label">Siparişler</span></div></a>
+        }
     </nav>
-
-    <div class="sb-footer">
-        <div class="sb-user">
-            <div class="sb-user-av">AD</div>
-            <div class="sb-user-info">
-                <div class="sb-user-name">Admin Kullanıcı</div>
-                <div class="sb-user-role">Sistem Yöneticisi</div>
-            </div>
-            <i class="bi bi-three-dots-vertical sb-user-menu-btn"></i>
-        </div>
-    </div>
-
+    <div class="sb-footer"><div class="sb-user"><div class="sb-user-av">@initial</div><div class="sb-user-info"><div class="sb-user-name">@displayName</div><div class="sb-user-role">@(isAdmin ? "Yönetici" : "Doktor")</div></div></div></div>
 </aside>
 <div id="sb-backdrop"></div>

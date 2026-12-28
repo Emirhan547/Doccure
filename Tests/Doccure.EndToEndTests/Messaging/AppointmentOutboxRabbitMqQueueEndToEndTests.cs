@@ -9,14 +9,15 @@ using Doccure.Contracts.Appointments;
 using Doccure.QueueService.Consumers;
 using Doccure.QueueService.Context;
 using Doccure.QueueService.Hubs;
+using Doccure.QueueService.Services;
 using MassTransit;
+using MediatR;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using NSubstitute;
-using System.Numerics.Colors;
 using Testcontainers.MsSql;
 using Testcontainers.RabbitMq;
 using Xunit;
@@ -63,8 +64,9 @@ public sealed class AppointmentOutboxRabbitMqQueueEndToEndTests : IAsyncLifetime
         var rabbitMqUri = new Uri(_rabbitMqContainer.GetConnectionString());
         var doctorDirectory = Substitute.For<IAppointmentDoctorDirectory>();
         doctorDirectory
-            .GetBranchIdAsync("doctor-42", Arg.Any<CancellationToken>())
-            .Returns(Task.FromResult("branch-7"));
+            .GetDoctorAppointmentDetailsAsync("doctor-42", Arg.Any<CancellationToken>())
+            .Returns(Task.FromResult<DoctorAppointmentDetails?>(
+                new DoctorAppointmentDetails("doctor-42", "branch-7", 325m)));
 
         var hubContext = CreateSignalRHubContext();
 
@@ -85,8 +87,7 @@ public sealed class AppointmentOutboxRabbitMqQueueEndToEndTests : IAsyncLifetime
                 services.AddScoped<IOutboxWriter, OutboxWriter>();
                 services.AddSingleton(doctorDirectory);
                 services.AddSingleton<IHubContext<QueueHub>>(hubContext);
-                services.AddHostedService<OutboxDispatcherBackgroundService>();
-
+                services.AddScoped<AppointmentEventProcessor>();
                 services.AddOptions<MassTransitHostOptions>()
                     .Configure(options =>
                     {
@@ -114,6 +115,9 @@ public sealed class AppointmentOutboxRabbitMqQueueEndToEndTests : IAsyncLifetime
                             endpoint => endpoint.ConfigureConsumer<AppointmentCreatedConsumer>(context));
                     });
                 });
+
+                // Start the bus before the outbox dispatcher begins publishing.
+                services.AddHostedService<OutboxDispatcherBackgroundService>();
             })
             .Build();
 
@@ -152,8 +156,7 @@ public sealed class AppointmentOutboxRabbitMqQueueEndToEndTests : IAsyncLifetime
                 new CreateAppointmentCommand(
                     doctorId,
                     patientId,
-                    appointmentDate,
-                    325m));
+                    appointmentDate));
         }
 
         await WaitUntilAsync(async () =>

@@ -1,9 +1,10 @@
 ﻿using Doccure.WebUI.Dtos.AuthDtos;
 
-namespace Doccure.WebUI.Services.RegisterServices
+namespace Doccure.WebUI.Services.RegisterServices;
+
+public interface IRegisterService
 {
-    public interface IRegisterService
-    {
-        Task<bool> RegisterAsync(RegisterDto dto);
-    }
+    Task<bool> RegisterAsync(
+        RegisterDto dto,
+        CancellationToken cancellationToken = default);
 }

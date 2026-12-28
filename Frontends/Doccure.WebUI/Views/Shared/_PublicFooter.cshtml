@@ -1,0 +1,61 @@
+﻿@{
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/");
+}
+<footer class="footer doccure-public-footer">
+    <div class="footer-top">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-widget footer-about">
+                        <div class="footer-logo"><a asp-controller="Home" asp-action="Index"><img src="@(themeRoot + "assets/img/footer-logo.png")" alt="Doccure" /></a></div>
+                        <div class="footer-about-content"><p>Doccure; doktor keşfi, randevu ve sağlık süreçlerinizi tek platformda buluşturmak için tasarlanmıştır.</p></div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <div class="footer-widget footer-menu">
+                        <h2 class="footer-title">Keşfet</h2>
+                        <ul>
+                            <li><a asp-controller="Home" asp-action="Index"><i class="fas fa-angle-double-right"></i> Ana Sayfa</a></li>
+                            <li><a asp-controller="AdvancedSearch" asp-action="Index"><i class="fas fa-angle-double-right"></i> Doktor Bul</a></li>
+                            <li><a asp-controller="PublicDirectory" asp-action="Specialities"><i class="fas fa-angle-double-right"></i> Uzmanlıklar</a></li>
+                            <li><a asp-controller="PublicDirectory" asp-action="Branches"><i class="fas fa-angle-double-right"></i> Kurumlar</a></li>
+                            <li><a asp-controller="PublicDirectory" asp-action="Cities"><i class="fas fa-angle-double-right"></i> Şehirler</a></li>
+                            <li><a asp-controller="Product" asp-action="ProductList"><i class="fas fa-angle-double-right"></i> Ürünler</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget footer-menu">
+                        <h2 class="footer-title">Yardım ve Hesap</h2>
+                        <ul>
+                            <li><a asp-controller="Home" asp-action="About"><i class="fas fa-angle-double-right"></i> Hakkımızda</a></li>
+                            <li><a asp-controller="Home" asp-action="HowItWorks"><i class="fas fa-angle-double-right"></i> Nasıl Çalışır?</a></li>
+                            <li><a asp-controller="Home" asp-action="Faq"><i class="fas fa-angle-double-right"></i> Sıkça Sorulan Sorular</a></li>
+                            <li><a asp-controller="Login" asp-action="SignIn"><i class="fas fa-angle-double-right"></i> Giriş Yap</a></li>
+                            <li><a asp-controller="Register" asp-action="SignUp"><i class="fas fa-angle-double-right"></i> Hesap Oluştur</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-widget footer-contact">
+                        <h2 class="footer-title">Doccure</h2>
+                        <div class="footer-contact-info">
+                            <p>Sağlık hizmetlerini ve hesap işlemlerini daha anlaşılır hâle getirmek için tasarlandı.</p>
+                            <p><i class="fas fa-heartbeat"></i> Sağlığınız önceliğimiz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container-fluid">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-md-6 col-lg-6"><div class="copyright-text"><p class="mb-0">© @DateTime.Now.Year Doccure. Tüm hakları saklıdır.</p></div></div>
+                    <div class="col-md-6 col-lg-6"><div class="copyright-text text-md-right"><p class="mb-0">Sağlığınız için doğru adım.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

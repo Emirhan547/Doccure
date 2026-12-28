@@ -1,0 +1,74 @@
+﻿@model List<Doccure.WebUI.Dtos.ProductDtos.ResultProductDto>
+@{
+    ViewData["Title"] = "Ürün Yönetimi";
+}
+
+<main id="app-content" class="container-fluid py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><h1 class="h3 mb-1">Ürün Yönetimi</h1><p class="text-muted mb-0">Mağaza ürünlerini yönetin.</p></div>
+        <a asp-area="Admin" asp-controller="Product" asp-action="CreateProduct" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i> Yeni Ürün</a>
+    </div>
+    @if (TempData["SuccessMessage"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (TempData["ErrorMessage"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+    @if (ViewBag.ApiError is string apiError)
+    {
+        <div class="alert alert-warning">@apiError</div>
+    }
+    <div class="admin-list-toolbar">
+        <div class="admin-list-search">
+            <i class="bi bi-search"></i>
+            <input class="form-control" type="search" placeholder="Ürün veya kategori ara..." aria-label="Ürün listesinde ara" data-admin-table-search="admin-product-table" />
+        </div>
+        <span class="small text-muted">@(Model?.Count ?? 0) ürün kaydı</span>
+    </div>
+    <div class="card shadow-sm border-0 admin-table-card">
+        <div class="table-responsive">
+            <table id="admin-product-table" class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th class="text-end">İşlemler</th></tr></thead>
+                <tbody>
+                    @if (Model is { Count: > 0 })
+                    {
+                        foreach (var product in Model)
+                        {
+                            <tr data-search="@($"{product.ProductName} {product.Category} {product.ProductId}")">
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                        {
+                                            <img src="@product.ImageUrl" alt="" width="48" height="48" class="rounded object-fit-cover" />
+                                        }
+                                        else
+                                        {
+
+                                            <span class="bg-light rounded d-inline-flex align-items-center justify-content-center" style="width:48px;height:48px"><i class="bi bi-box-seam"></i></span>
+                                        }
+                                        <span class="fw-semibold">@product.ProductName</span>
+                                    </div>
+                                </td>
+                                <td>@product.Category</td>
+                                <td>@product.Price.ToString("N2") ₺</td>
+                                <td class="text-end text-nowrap">
+                                    <a asp-area="Admin" asp-controller="Product" asp-action="UpdateProduct" asp-route-id="@product.ProductId" class="btn btn-sm btn-outline-primary" title="Düzenle"><i class="bi bi-pencil"></i></a>
+                                    <form asp-area="Admin" asp-controller="Product" asp-action="DeleteProduct" method="post" class="d-inline" onsubmit="return confirm('Bu ürünü silmek istediğinize emin misiniz?');">
+                                        <input type="hidden" name="id" value="@product.ProductId" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Sil"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="4" class="text-center text-muted py-5">Ürün bulunamadı.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>

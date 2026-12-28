@@ -1,19 +1,30 @@
-﻿using Doccure.WebUI.Dtos.AuthDtos;
-using System.Text;
-using System.Text.Json;
+﻿using System.Net.Http.Json;
+using Doccure.WebUI.Dtos.AuthDtos;
 
-namespace Doccure.WebUI.Services.RegisterServices
+namespace Doccure.WebUI.Services.RegisterServices;
+
+public sealed class RegisterService(HttpClient httpClient) : IRegisterService
 {
-    public class RegisterService(HttpClient _client) : IRegisterService
+    public async Task<bool> RegisterAsync(
+        RegisterDto dto,
+        CancellationToken cancellationToken = default)
     {
-        public async Task<bool> RegisterAsync(RegisterDto dto)
+        // This payload intentionally matches IdentityService.RegisterDto.
+        var request = new
         {
-            var json = JsonSerializer.Serialize(dto);
-            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            dto.Name,
+            dto.Surname,
+            dto.Username,
+            dto.Email,
+            dto.Password,
+            dto.City
+        };
 
-            var response = await _client.PostAsync("https://localhost:7225/api/Registers", content);
+        using var response = await httpClient.PostAsJsonAsync(
+            "api/registers",
+            request,
+            cancellationToken);
 
-            return response.IsSuccessStatusCode;
-        }
+        return response.IsSuccessStatusCode;
     }
 }

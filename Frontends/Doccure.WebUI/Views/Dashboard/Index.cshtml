@@ -1,0 +1,189 @@
+﻿@model Doccure.WebUI.ViewModels.Dashboard.DashboardViewModel
+@{
+    Layout = "_DoctorLayout";
+    ViewData["Title"] = "Doktor Paneli";
+
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var displayName = User.Identity?.Name ?? "Doktor";
+    var initials = string.Concat(displayName
+        .Split(' ', StringSplitOptions.RemoveEmptyEntries)
+        .Take(2)
+        .Select(part => char.ToUpperInvariant(part[0])));
+    var todayAppointments = Model.Appointments
+        .Where(x => x.AppointmentDate.Date == DateTime.Today)
+        .OrderBy(x => x.AppointmentDate)
+        .ToList();
+}
+
+<div class="doctor-dashboard">
+    <section class="doctor-welcome-panel">
+        <div class="doctor-welcome-content">
+            <span class="doctor-eyebrow"><span class="doctor-eyebrow-dot"></span> DOC CURE / HEKİM ÇALIŞMA ALANI</span>
+            <h1>@Model.Greeting</h1>
+            <p>Gününüzü planlayın, randevularınızı yönetin ve hasta akışını tek ekrandan takip edin.</p>
+            <div class="doctor-welcome-meta">
+                <span class="doctor-meta-pill">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17" /></svg>
+                    @DateTime.Now.ToString("dddd, dd MMMM yyyy", culture)
+                </span>
+                <span class="doctor-meta-pill doctor-meta-pill-soft">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5" /><path d="M12 7v5l3.5 2M16 3.5h4.5V8" /></svg>
+                    Günlük çalışma özeti
+                </span>
+            </div>
+        </div>
+        <div class="doctor-welcome-art" aria-hidden="true">
+            <div class="doctor-art-ring doctor-art-ring-one"></div>
+            <div class="doctor-art-ring doctor-art-ring-two"></div>
+            <div class="doctor-art-cross">+</div>
+            <div class="doctor-art-card">
+                <span class="doctor-art-card-icon">
+                    <svg viewBox="0 0 24 24"><path d="M8 3.5h8M9 3.5v5l-4.5 8.2A2.5 2.5 0 0 0 6.7 20h10.6a2.5 2.5 0 0 0 2.2-3.3L15 8.5v-5" /><path d="M7 14h10" /></svg>
+                </span>
+                <span><strong>Doccure</strong><small>Sağlıklı bir gün diler</small></span>
+            </div>
+        </div>
+    </section>
+
+    @if (Model.HasDataWarnings)
+    {
+        <div class="doctor-data-alert" role="status">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.2a1 1 0 0 0 .9 1.5h16.6a1 1 0 0 0 .9-1.5L12 3.5Z" /><path d="M12 9v4.5M12 17h.01" /></svg>
+            <span>@Model.DataWarningMessage</span>
+        </div>
+    }
+
+    <section class="doctor-stats-grid" aria-label="Randevu istatistikleri">
+        <article class="doctor-stat-card stat-blue">
+            <div class="doctor-stat-top"><span class="doctor-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16h6" /></svg></span><span class="doctor-stat-caption">GENEL</span></div>
+            <div class="doctor-stat-value">@Model.AppointmentCount</div>
+            <div class="doctor-stat-label">Toplam randevu</div>
+            <div class="doctor-stat-foot"><span class="doctor-stat-foot-dot"></span> Hesabınıza bağlı kayıtlar</div>
+        </article>
+        <article class="doctor-stat-card stat-teal">
+            <div class="doctor-stat-top"><span class="doctor-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></svg></span><span class="doctor-stat-caption">BUGÜN</span></div>
+            <div class="doctor-stat-value">@Model.TodayAppointmentCount</div>
+            <div class="doctor-stat-label">Bugünkü randevular</div>
+            <div class="doctor-stat-foot"><span class="doctor-stat-foot-dot"></span> Günlük program</div>
+        </article>
+        <article class="doctor-stat-card stat-amber">
+            <div class="doctor-stat-top"><span class="doctor-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5M12 12l3 2" /><path d="m8.5 3.8 1.2-1M15.5 3.8l-1.2-1" /></svg></span><span class="doctor-stat-caption">AKSİYON</span></div>
+            <div class="doctor-stat-value">@Model.PendingAppointmentCount</div>
+            <div class="doctor-stat-label">Onay bekleyen</div>
+            <div class="doctor-stat-foot"><span class="doctor-stat-foot-dot"></span> İnceleme gerektiren kayıtlar</div>
+        </article>
+        <article class="doctor-stat-card stat-violet">
+            <div class="doctor-stat-top"><span class="doctor-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h2M13 13h3M8 16h2" /></svg></span><span class="doctor-stat-caption">PLAN</span></div>
+            <div class="doctor-stat-value">@Model.UpcomingAppointmentCount</div>
+            <div class="doctor-stat-label">Yaklaşan randevular</div>
+            <div class="doctor-stat-foot"><span class="doctor-stat-foot-dot"></span> Gelecek tarihli kayıtlar</div>
+        </article>
+    </section>
+
+    <section class="doctor-primary-grid">
+        <article class="doctor-panel-card doctor-appointments-card">
+            <div class="doctor-panel-heading">
+                <div>
+                    <span class="doctor-section-kicker">PROGRAMINIZ</span>
+                    <h2>Son randevularım</h2>
+                    <p>Randevularınızı ve işlem durumlarını takip edin.</p>
+                </div>
+                <a asp-area="" asp-controller="Appointment" asp-action="Index" class="doctor-text-link">Tüm randevular <span aria-hidden="true">→</span></a>
+            </div>
+
+            @if (Model.Appointments.Count == 0)
+            {
+                <div class="doctor-empty-state">
+                    <span class="doctor-empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M12 12v5M9.5 14.5h5" /></svg></span>
+                    <strong>Henüz randevunuz bulunmuyor</strong>
+                    <span>Size atanan yeni randevular burada listelenecek.</span>
+                </div>
+            }
+            else
+            {
+                <div class="doctor-table-wrap">
+                    <table class="doctor-appointments-table">
+                        <thead><tr><th>RANDEVU</th><th>TARİH VE SAAT</th><th>DURUM</th><th>ÜCRET</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var item in Model.Appointments.OrderByDescending(x => x.AppointmentDate))
+                            {
+                                var status = item.Status ?? string.Empty;
+                                var statusLabel = status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "Onaylandı"
+                                    : status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "Bekliyor"
+                                    : status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "İptal edildi"
+                                    : status.Equals("Completed", StringComparison.OrdinalIgnoreCase) ? "Tamamlandı" : status;
+                                var statusClass = status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "status-approved"
+                                    : status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "status-pending"
+                                    : status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "status-cancelled"
+                                    : status.Equals("Completed", StringComparison.OrdinalIgnoreCase) ? "status-completed" : "status-neutral";
+                                <tr>
+                                    <td><span class="doctor-appointment-id">#@item.AppointmentId</span><span class="doctor-appointment-type">Muayene randevusu</span></td>
+                                    <td><strong>@item.AppointmentDate.ToString("dd MMM yyyy", culture)</strong><span class="doctor-table-subtext">@item.AppointmentDate.ToString("HH:mm", culture)</span></td>
+                                    <td><span class="doctor-status @statusClass"><i></i>@statusLabel</span></td>
+                                    <td><strong class="doctor-price">@item.Price.ToString("N2", culture) ₺</strong></td>
+                                    <td class="doctor-table-action"><a asp-area="" asp-controller="Appointment" asp-action="Details" asp-route-id="@item.AppointmentId" class="doctor-view-link" aria-label="Randevu #@item.AppointmentId detayları">Detay <span aria-hidden="true">↗</span></a></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            <div class="doctor-panel-footer">
+                <span>Son 7 randevu kaydı gösteriliyor.</span>
+                <a asp-area="" asp-controller="Appointment" asp-action="Index">Randevu merkezine git <span aria-hidden="true">→</span></a>
+            </div>
+        </article>
+
+        <div class="doctor-side-column">
+            <article class="doctor-panel-card doctor-queue-card">
+                <div class="doctor-panel-heading doctor-panel-heading-compact">
+                    <div><span class="doctor-section-kicker">CANLI HASTA AKIŞI</span><h2>Hasta sırası</h2></div>
+                    <span class="doctor-live-indicator"><i></i> CANLI</span>
+                </div>
+                <div class="doctor-queue-metrics">
+                    <div class="doctor-queue-metric queue-waiting"><span>Bekleyen</span><strong>@Model.WaitingQueueCount</strong><small>Hasta</small></div>
+                    <div class="doctor-queue-metric queue-called"><span>Çağrılan</span><strong>@Model.CalledQueueCount</strong><small>Hasta</small></div>
+                </div>
+                <div class="doctor-current-patient">
+                    <span class="doctor-current-label">ŞU AN ÇAĞRILAN</span>
+                    @if (!string.IsNullOrWhiteSpace(Model.CurrentPatientName))
+                    {
+                        <div class="doctor-current-person"><span class="doctor-current-avatar">@(string.Concat(Model.CurrentPatientName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => char.ToUpperInvariant(x[0]))))</span><span><strong>@Model.CurrentPatientName</strong><small>Hasta çağrıldı</small></span><b>@(Model.CurrentQueueNumber?.ToString("000") ?? "—")</b></div>
+                    }
+                    else
+                    {
+                        <div class="doctor-no-current">Şu anda çağrılmış hasta bulunmuyor.</div>
+                    }
+                </div>
+                <a asp-area="Admin" asp-controller="Queue" asp-action="Index" class="doctor-primary-action">Sıra yönetimini aç <span aria-hidden="true">→</span></a>
+            </article>
+
+            <article class="doctor-panel-card doctor-quick-card">
+                <div class="doctor-panel-heading doctor-panel-heading-compact">
+                    <div><span class="doctor-section-kicker">KISAYOLLAR</span><h2>Hızlı işlemler</h2></div>
+                </div>
+                <a asp-area="" asp-controller="Appointment" asp-action="Index" class="doctor-quick-link">
+                    <span class="doctor-quick-icon quick-icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16h6" /></svg></span>
+                    <span><strong>Randevularım</strong><small>Listeyi ve randevu detaylarını görüntüle</small></span><b aria-hidden="true">→</b>
+                </a>
+                <a asp-area="Admin" asp-controller="Queue" asp-action="Index" class="doctor-quick-link">
+                    <span class="doctor-quick-icon quick-icon-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a2.5 2.5 0 0 1 0 5M17 14a4 4 0 0 1 3.5 4" /></svg></span>
+                    <span><strong>Hasta sırası</strong><small>Bekleyen hastaları ve çağrıları yönet</small></span><b aria-hidden="true">→</b>
+                </a>
+                <a asp-area="" asp-controller="DoctorPatients" asp-action="Index" class="doctor-quick-link">
+                    <span class="doctor-quick-icon quick-icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20a6 6 0 0 1 12 0M17 8h4M19 6v4" /></svg></span>
+                    <span><strong>Hastalarım</strong><small>Size bağlı hastaları ve geçmiş ziyaretleri görüntüle</small></span><b aria-hidden="true">→</b>
+                </a>
+                <a asp-area="" asp-controller="Prescription" asp-action="Index" class="doctor-quick-link">
+                    <span class="doctor-quick-icon quick-icon-amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a4.5 4.5 0 0 1 0 9H8a4.5 4.5 0 0 1 0-9Z" /><path d="m9 12 6-8M8 20.5h8a4.5 4.5 0 0 0 0-9H8a4.5 4.5 0 0 0 0 9Z" /></svg></span>
+                    <span><strong>Reçetelerim</strong><small>Oluşturduğunuz reçetelerin geçmişini görüntüle</small></span><b aria-hidden="true">→</b>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <footer class="doctor-dashboard-footer">
+        <span><strong>Doccure</strong> · Doktor çalışma alanı</span>
+        <span>Sağlıklı bir gün dileriz.</span>
+    </footer>
+</div>

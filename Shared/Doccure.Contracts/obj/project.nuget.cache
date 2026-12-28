@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "mO+ZJOc9QnM=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Contracts\\Doccure.Contracts.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\W11\\.nuget\\packages\\masstransit\\8.5.13\\masstransit.8.5.13.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\masstransit.abstractions\\8.5.13\\masstransit.abstractions.8.5.13.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\microsoft.extensions.diagnostics.healthchecks\\10.0.16\\microsoft.extensions.diagnostics.healthchecks.10.0.16.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\microsoft.extensions.diagnostics.healthchecks.abstractions\\10.0.16\\microsoft.extensions.diagnostics.healthchecks.abstractions.10.0.16.nupkg.sha512"
+  ],
+  "logs": []
+}

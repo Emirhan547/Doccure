@@ -24,6 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Doccure.Observability\Doccure.Observability.csproj" />
     <ProjectReference Include="..\..\..\Shared\Doccure.Shared\Doccure.Shared.csproj" />
   </ItemGroup>
 

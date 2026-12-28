@@ -1,8 +1,90 @@
-﻿@{
-   
+﻿@model Doccure.WebUI.ViewModels.Dashboard.DashboardViewModel
+@{
+    ViewData["Title"] = Model.Heading;
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="container-fluid py-4 dashboard-page">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+            <div class="text-primary text-uppercase small fw-semibold mb-1">Doccure · Yönetim</div>
+            <h1 class="h3 mb-1">@Model.Greeting</h1>
+            <p class="text-muted mb-0">Klinik operasyonlarının güncel özeti.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-area="" asp-controller="Appointment" asp-action="Create" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Randevu Oluştur</a>
+            <a asp-area="Admin" asp-controller="Queue" asp-action="Index" class="btn btn-outline-primary"><i class="bi bi-list-ol me-1"></i>Sıra Yönetimi</a>
+        </div>
+    </div>
+
+    @if (Model.HasDataWarnings)
+    {
+        <div class="alert alert-warning" role="status"><i class="bi bi-exclamation-triangle me-2"></i>@Model.DataWarningMessage</div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="dashboard-stat-icon text-primary"><i class="bi bi-calendar-check"></i></div><div class="text-muted small mt-3">Toplam Randevu</div><div class="display-6 fw-semibold">@Model.AppointmentCount</div><div class="small text-muted">Bugün: @Model.TodayAppointmentCount</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="dashboard-stat-icon text-success"><i class="bi bi-people"></i></div><div class="text-muted small mt-3">Hastalar</div><div class="display-6 fw-semibold">@Model.PatientCount</div><div class="small text-muted">Kayıtlı hasta profili</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="dashboard-stat-icon text-info"><i class="bi bi-person-badge"></i></div><div class="text-muted small mt-3">Doktorlar</div><div class="display-6 fw-semibold">@Model.DoctorCount</div><div class="small text-muted">Kayıtlı doktor</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="card border-0 shadow-sm h-100"><div class="card-body"><div class="dashboard-stat-icon text-warning"><i class="bi bi-receipt"></i></div><div class="text-muted small mt-3">Siparişler</div><div class="display-6 fw-semibold">@Model.OrderCount</div><div class="small text-muted">Toplam: @Model.OrderTotal.ToString("N2") ₺</div></div></div></div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Yaklaşan Randevular</div><div class="h3 mb-0">@Model.UpcomingAppointmentCount</div></div><i class="bi bi-calendar-event fs-2 text-primary"></i></div></div></div>
+        <div class="col-md-4"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Onay Bekleyen</div><div class="h3 mb-0">@Model.PendingAppointmentCount</div></div><i class="bi bi-hourglass-split fs-2 text-warning"></i></div></div></div>
+        <div class="col-md-4"><div class="card border-0 shadow-sm h-100"><div class="card-body d-flex justify-content-between align-items-center"><div><div class="text-muted small">Bekleyen Sıra</div><div class="h3 mb-0">@Model.WaitingQueueCount</div><div class="small text-muted">Çağrılan: @Model.CalledQueueCount</div></div><i class="bi bi-list-ol fs-2 text-success"></i></div></div></div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-xl-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 py-3"><h2 class="h6 mb-0">Son Randevular</h2><a asp-area="" asp-controller="Appointment" asp-action="Index" class="small text-decoration-none">Tümünü Gör</a></div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light"><tr><th>Randevu</th><th>Doktor</th><th>Tarih</th><th>Durum</th><th></th></tr></thead>
+                        <tbody>
+                            @if (Model.Appointments.Count == 0)
+                            {
+                                <tr><td colspan="5" class="text-center text-muted py-5">Randevu kaydı bulunamadı.</td></tr>
+                            }
+                            else
+                            {
+                                foreach (var item in Model.Appointments)
+                                {
+                                    var statusClass = item.Status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "text-bg-success" : item.Status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "text-bg-secondary" : "text-bg-warning";
+                                    <tr><td class="fw-semibold">#@item.AppointmentId</td><td>@item.DoctorName</td><td>@item.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td><td><span class="badge @statusClass">@item.Status</span></td><td class="text-end"><a asp-area="" asp-controller="Appointment" asp-action="Details" asp-route-id="@item.AppointmentId" class="btn btn-sm btn-outline-primary">Detay</a></td></tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3"><h2 class="h6 mb-0">Son Siparişler</h2><a asp-area="" asp-controller="Order" asp-action="OrderList" class="small text-decoration-none">Tümünü Gör</a></div>
+                <div class="list-group list-group-flush">
+                    @if (Model.Orders.Count == 0)
+                    {
+                        <div class="text-center text-muted py-5">Henüz sipariş kaydı bulunmuyor.</div>
+                    }
+                    else
+                    {
+                        foreach (var order in Model.Orders)
+                        {
+
+                            <div class="list-group-item px-3 py-3 d-flex justify-content-between gap-3"><div><div class="fw-semibold">Sipariş #@order.OrderId</div><div class="small text-muted">@order.PatientName · @order.OrderDate.ToString("dd.MM.yyyy HH:mm")</div></div><div class="text-end"><div class="fw-semibold">@order.TotalPrice.ToString("N2") ₺</div><span class="badge text-bg-light">@order.Status</span></div></div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mt-1">
+        <div class="col-6 col-md-3"><a class="dashboard-quick-link" asp-area="Admin" asp-controller="Branch" asp-action="BranchList"><i class="bi bi-diagram-3"></i><span>Branşlar</span></a></div>
+        <div class="col-6 col-md-3"><a class="dashboard-quick-link" asp-area="Admin" asp-controller="Doctor" asp-action="DoctorList"><i class="bi bi-person-badge"></i><span>Doktorlar</span></a></div>
+        <div class="col-6 col-md-3"><a class="dashboard-quick-link" asp-area="Admin" asp-controller="Patient" asp-action="PatientList"><i class="bi bi-people"></i><span>Hastalar</span></a></div>
+        <div class="col-6 col-md-3"><a class="dashboard-quick-link" asp-area="Admin" asp-controller="Product" asp-action="ProductList"><i class="bi bi-box-seam"></i><span>Ürün Yönetimi</span></a></div>
+    </div>
+</section>

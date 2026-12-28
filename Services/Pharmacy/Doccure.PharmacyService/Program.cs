@@ -1,26 +1,25 @@
 using Doccure.Shared.Errors;
-
 using Doccure.PharmacyService.Extensions;
+using Doccure.Observability;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseDoccureSerilog("Doccure.PharmacyService");
+builder.Services.AddDoccureHealthChecks();
 
 builder.Services.AddDoccureApiDefaults();
-
-// Add services to the container.
 builder.Services.AddPharmacyServiceExt(builder.Configuration);
-
 builder.Services.AddControllers();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+await app.InitializeDatabaseAsync<Doccure.PharmacyService.Context.PharmacyContext>();
 
 app.UseDoccureExceptionHandling();
-app.UseHttpsRedirection();
+app.UseDoccureRequestLogging();
+app.UseDoccureHttpsRedirection(builder.Configuration);
 app.UseAuthentication();
-
 app.UseAuthorization();
-
 app.MapControllers();
+app.MapDoccureHealthChecks();
 
 app.Run();

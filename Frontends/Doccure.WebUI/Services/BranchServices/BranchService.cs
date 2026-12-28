@@ -1,97 +1,64 @@
 ﻿using Doccure.WebUI.Dtos.BranchDtos;
+using Doccure.WebUI.Infrastructure.Http;
 using Newtonsoft.Json;
-using System.Net;
-using System.Net.Http.Headers;
 using System.Text;
-using System.Text.Json.Serialization;
 
-namespace Doccure.WebUI.Services.BranchServices
+namespace Doccure.WebUI.Services.BranchServices;
+
+public sealed class BranchService(HttpClient httpClient) : IBranchService
 {
-    public class BranchService : IBranchService
+    public async Task CreateBranchAsync(CreateBranchDto createBranchDto)
     {
-        private readonly HttpClient _httpClient;
-        private readonly IHttpContextAccessor _httpContextAccessor;
-        public BranchService(HttpClient httpClient, IHttpContextAccessor httpContextAccessor)
-        {
-            _httpClient = httpClient;
-            _httpContextAccessor = httpContextAccessor;
-        }
+        ArgumentNullException.ThrowIfNull(createBranchDto);
 
-        public async Task CreateBranchAsync(CreateBranchDto createBranchDto)
-        {
-            PrepareAuthorizationHeader();
-            var jsonData = JsonConvert.SerializeObject(createBranchDto);
-            StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var responseMessage = await _httpClient.PostAsync("https://localhost:5000/api/branches", stringContent);
-            await HandleResponseErrors(responseMessage);
-        }
+        using var content = CreateJsonContent(createBranchDto);
+        using var response = await httpClient.PostAsync("api/branches", content);
+        await response.EnsureGatewaySuccessAsync();
+    }
 
-        public async Task DeleteBranchAsync(string id)
-        {
-            PrepareAuthorizationHeader();
-            var responseMessage = await _httpClient.DeleteAsync($"https://localhost:5000/api/branches?id={id}");
-            await HandleResponseErrors(responseMessage);
-        }
+    public async Task DeleteBranchAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
-        public async Task<List<ResultBranchDto>> GetAllBranchesAsync()
-        {
-            PrepareAuthorizationHeader();
+        var encodedId = Uri.EscapeDataString(id);
+        using var response = await httpClient.DeleteAsync($"api/branches?id={encodedId}");
+        await response.EnsureGatewaySuccessAsync();
+    }
 
-            var responseMessage = await _httpClient.GetAsync("https://localhost:5000/api/branches");
+    public async Task<List<ResultBranchDto>> GetAllBranchesAsync()
+    {
+        using var response = await httpClient.GetAsync("api/branches");
+        await response.EnsureGatewaySuccessAsync();
 
-            await HandleResponseErrors(responseMessage);
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<List<ResultBranchDto>>(json) ?? [];
+    }
 
-            var jsonData = await responseMessage.Content.ReadAsStringAsync();
-            var values = JsonConvert.DeserializeObject<List<ResultBranchDto>>(jsonData);
-            return values;
-        }
+    public async Task<GetByIdBranchDto> GetBranchByIdAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
-        public async Task<GetByIdBranchDto> GetBranchByIdAsync(string id)
-        {
-            PrepareAuthorizationHeader();
-            var responseMessage = await _httpClient.GetAsync($"https://localhost:5000/api/branches/{id}");
-            await HandleResponseErrors(responseMessage);
-            var jsonData = await responseMessage.Content.ReadAsStringAsync();
-            var values = JsonConvert.DeserializeObject<GetByIdBranchDto>(jsonData);
-            return values;
-        }
+        var encodedId = Uri.EscapeDataString(id);
+        using var response = await httpClient.GetAsync($"api/branches/{encodedId}");
+        await response.EnsureGatewaySuccessAsync();
 
-        public async Task UpdateBranchAsync(UpdateBranchDto dto)
-        {
-            PrepareAuthorizationHeader();
-            var jsonData = JsonConvert.SerializeObject(dto); StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var responseMessage = await _httpClient.PutAsync("https://localhost:5000/api/branches", stringContent);
-            await HandleResponseErrors(responseMessage);
-        }
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<GetByIdBranchDto>(json)
+            ?? throw new InvalidOperationException("Branch API boş bir yanıt döndürdü.");
+    }
 
-        private void PrepareAuthorizationHeader()
-        {
-            var token = _httpContextAccessor.HttpContext.Session.GetString("JwtToken");
-            token = token?.Trim().Replace("\"", "");
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        }
+    public async Task UpdateBranchAsync(UpdateBranchDto dto)
+    {
+        ArgumentNullException.ThrowIfNull(dto);
 
-        private async Task HandleResponseErrors(HttpResponseMessage responseMessage)
-        {
-            if (responseMessage.StatusCode == HttpStatusCode.Forbidden)
-            {
-                throw new UnauthorizedAccessException("403");
-            }
+        using var content = CreateJsonContent(dto);
+        using var response = await httpClient.PutAsync("api/branches", content);
+        await response.EnsureGatewaySuccessAsync();
+    }
 
-            if (responseMessage.StatusCode == HttpStatusCode.Unauthorized)
-            {
-                throw new UnauthorizedAccessException("401");
-            }
-
-            if (responseMessage.StatusCode == HttpStatusCode.NotFound)
-            {
-                throw new Exception("404");
-            }
-
-            if (!responseMessage.IsSuccessStatusCode)
-            {
-                throw new Exception("Bir hata oluştu");
-            }
-        }
+    private static StringContent CreateJsonContent<T>(T value)
+    {
+        var json = JsonConvert.SerializeObject(value);
+        return new StringContent(json, Encoding.UTF8, "application/json");
     }
 }

@@ -1,0 +1,13 @@
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\bin\Release\net11.0\Doccure.Contracts.deps.json
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\bin\Release\net11.0\Doccure.Contracts.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\bin\Release\net11.0\Doccure.Contracts.pdb
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.AssemblyInfoInputs.cache
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.AssemblyInfo.cs
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.sourcelink.json
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\refint\Doccure.Contracts.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure.Contracts.pdb
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\ref\Doccure.Contracts.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Contracts\obj\Release\net11.0\Doccure..8FEC8F2F.Up2Date

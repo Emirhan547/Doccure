@@ -1,0 +1,78 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Doccure.Caching/1.0.0": {
+        "dependencies": {
+          "StackExchange.Redis": "4.0.196-alpha"
+        },
+        "runtime": {
+          "Doccure.Caching.dll": {}
+        }
+      },
+      "RESPite/4.0.196-alpha": {
+        "runtime": {
+          "lib/net10.0/RESPite.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.196.52597",
+            "localPath": "RESPite.dll"
+          }
+        }
+      },
+      "StackExchange.Redis/4.0.196-alpha": {
+        "dependencies": {
+          "RESPite": "4.0.196-alpha",
+          "System.IO.Hashing": "10.0.13"
+        },
+        "runtime": {
+          "lib/net10.0/StackExchange.Redis.dll": {
+            "assemblyVersion": "4.0.0.0",
+            "fileVersion": "4.0.196.52597",
+            "localPath": "StackExchange.Redis.dll"
+          }
+        }
+      },
+      "System.IO.Hashing/10.0.13": {
+        "runtime": {
+          "lib/net10.0/System.IO.Hashing.dll": {
+            "assemblyVersion": "10.0.0.13",
+            "fileVersion": "10.0.1326.50504",
+            "localPath": "System.IO.Hashing.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Doccure.Caching/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "RESPite/4.0.196-alpha": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZD0MMuX+gAUyEOYQsA/gGUXw5Rb8z5oC/VcfQ6IvnetnFYY3goHfsagM7NWT6BgesPlf4AwSRd87aOyyBi5RkQ==",
+      "path": "respite/4.0.196-alpha",
+      "hashPath": "respite.4.0.196-alpha.nupkg.sha512"
+    },
+    "StackExchange.Redis/4.0.196-alpha": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-js9xZHVfwaDdATJE2hEb6EQTmWxw48v00NH55HbK6g9Y7hIAXLmm91I7auJgWKAF9ceZOj0Mf9FEZTE7hxKLBw==",
+      "path": "stackexchange.redis/4.0.196-alpha",
+      "hashPath": "stackexchange.redis.4.0.196-alpha.nupkg.sha512"
+    },
+    "System.IO.Hashing/10.0.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-ZlcywyQ7FJmgOV2nctdfOEPGS0kRK8T2CdOoPr6F4HPYpmjSo6GQfj3yTyOzNO6B+2U84/JKSPkJJMWqLmVsMw==",
+      "path": "system.io.hashing/10.0.13",
+      "hashPath": "system.io.hashing.10.0.13.nupkg.sha512"
+    }
+  }
+}

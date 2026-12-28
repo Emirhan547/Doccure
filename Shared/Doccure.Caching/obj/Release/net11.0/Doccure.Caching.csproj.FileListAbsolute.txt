@@ -1,0 +1,14 @@
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\bin\Release\net11.0\Doccure.Caching.deps.json
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\bin\Release\net11.0\Doccure.Caching.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\bin\Release\net11.0\Doccure.Caching.pdb
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.csproj.AssemblyReference.cache
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.AssemblyInfoInputs.cache
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.AssemblyInfo.cs
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.csproj.CoreCompileInputs.cache
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.sourcelink.json
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\refint\Doccure.Caching.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure.Caching.pdb
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\ref\Doccure.Caching.dll
+C:\Users\W11\source\repos\Doccure\Services\Shared\Doccure.Caching\obj\Release\net11.0\Doccure..B922B8F0.Up2Date

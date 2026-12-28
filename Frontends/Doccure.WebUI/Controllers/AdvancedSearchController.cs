@@ -1,13 +1,17 @@
 ﻿using Doccure.WebUI.Services.AdvancedSearchServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Doccure.WebUI.Controllers
 {
+    [AllowAnonymous]
     public class AdvancedSearchController(IAdvancedSearchService _advancedSearchService) : Controller
     {
         [HttpGet]
-        public IActionResult Index()
+        public IActionResult Index(string? query, string? city)
         {
+            ViewBag.InitialQuery = query?.Trim();
+            ViewBag.InitialCity = city?.Trim();
             return View();
         }
 
@@ -69,11 +73,18 @@ namespace Doccure.WebUI.Controllers
                 await _advancedSearchService.SearchDoctorsAsync(
                     queryString
                 );
-             
+
             return Content(
                 content,
                 "application/json"
             );
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Aggregations()
+        {
+            var content = await _advancedSearchService.GetAggregationsAsync(HttpContext.RequestAborted);
+            return Content(content, "application/json");
         }
 
         [HttpGet]

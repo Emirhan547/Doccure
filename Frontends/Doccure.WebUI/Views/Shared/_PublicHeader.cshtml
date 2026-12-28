@@ -1,0 +1,98 @@
+﻿@{
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/");
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    var isAdmin = User.IsInRole("Admin");
+    var isDoctor = User.IsInRole("Doctor");
+    var isPatient = User.IsInRole("Patient");
+    var hasWorkspace = isAdmin || isDoctor || isPatient;
+    var displayName = User.Identity?.Name;
+    var isDiscoveryActive = currentController == "PublicDirectory";
+    var isHelpActive = currentController == "Home" && (currentAction == "About" || currentAction == "HowItWorks" || currentAction == "Faq");
+}
+<header class="header">
+    <nav class="navbar navbar-expand-lg header-nav">
+        <div class="navbar-header">
+            <a id="mobile_btn" href="javascript:void(0);" aria-label="Menüyü aç"><span class="bar-icon"><span></span><span></span><span></span></span></a>
+            <a asp-controller="Home" asp-action="Index" class="navbar-brand logo" aria-label="Doccure ana sayfa"><img src="@(themeRoot + "assets/img/logo.png")" class="img-fluid" alt="Doccure" /></a>
+        </div>
+        <div class="main-menu-wrapper">
+            <div class="menu-header">
+                <a asp-controller="Home" asp-action="Index" class="menu-logo"><img src="@(themeRoot + "assets/img/logo.png")" class="img-fluid" alt="Doccure" /></a>
+                <a id="menu_close" class="menu-close" href="javascript:void(0);" aria-label="Menüyü kapat"><i class="fas fa-times"></i></a>
+            </div>
+            <ul class="main-nav">
+                <li class="@(currentController == "Home" && currentAction == "Index" ? "active" : string.Empty)"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="@(currentController == "AdvancedSearch" || currentController == "Doctor" ? "active" : string.Empty)"><a asp-controller="AdvancedSearch" asp-action="Index">Doktor Bul</a></li>
+                <li class="has-submenu @(isDiscoveryActive ? "active" : string.Empty)">
+                    <a href="javascript:void(0);">Keşfet <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a asp-controller="PublicDirectory" asp-action="Specialities">Uzmanlık Alanları</a></li>
+                        <li><a asp-controller="PublicDirectory" asp-action="Branches">Kurumlar</a></li>
+                        <li><a asp-controller="PublicDirectory" asp-action="Cities">Şehirler</a></li>
+                    </ul>
+                </li>
+                <li class="@(currentController == "Product" ? "active" : string.Empty)"><a asp-controller="Product" asp-action="ProductList">Ürünler</a></li>
+                <li class="has-submenu @(isHelpActive ? "active" : string.Empty)">
+                    <a href="javascript:void(0);">Doccure <i class="fas fa-chevron-down"></i></a>
+                    <ul class="submenu">
+                        <li><a asp-controller="Home" asp-action="About">Hakkımızda</a></li>
+                        <li><a asp-controller="Home" asp-action="HowItWorks">Nasıl Çalışır?</a></li>
+                        <li><a asp-controller="Home" asp-action="Faq">Sıkça Sorulan Sorular</a></li>
+                    </ul>
+                </li>
+                @if (isPatient || isDoctor)
+                {
+                    <li><a asp-controller="Appointment" asp-action="Index">Randevularım</a></li>
+                }
+                @if (isPatient)
+                {
+                    <li><a asp-controller="Prescription" asp-action="Index">Reçetelerim</a></li>
+                    <li><a asp-controller="Order" asp-action="MyOrders">Siparişlerim</a></li>
+                }
+                @if (hasWorkspace)
+                {
+                    <li class="login-link">
+                        @if (isAdmin)
+                        {
+                            <a asp-area="Admin" asp-controller="Home" asp-action="Index">Yönetim Paneli</a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Dashboard" asp-action="Index">Panelim</a>
+                        }
+                    </li>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <li class="login-link"><a asp-controller="Login" asp-action="SignIn">Giriş Yap / Kayıt Ol</a></li>
+                }
+            </ul>
+        </div>
+        <ul class="nav header-navbar-rht doccure-public-account">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <li class="doccure-public-user d-none d-md-inline-flex"><span>@(string.IsNullOrWhiteSpace(displayName) ? "Hesabım" : displayName)</span></li>
+                @if (hasWorkspace)
+                {
+                    <li>
+                        @if (isAdmin)
+                        {
+                            <a class="header-login" asp-area="Admin" asp-controller="Home" asp-action="Index">Panele Git</a>
+                        }
+                        else
+                        {
+                            <a class="header-login" asp-controller="Dashboard" asp-action="Index">Panelim</a>
+                        }
+                    </li>
+                }
+                <li><form asp-controller="Login" asp-action="SignOut" method="post" class="doccure-public-signout"><button type="submit" class="header-login doccure-header-button">Çıkış</button></form></li>
+            }
+            else
+            {
+                <li><a class="header-login" asp-controller="Login" asp-action="SignIn">Giriş Yap</a></li>
+                <li><a class="doccure-header-register" asp-controller="Register" asp-action="SignUp">Kayıt Ol</a></li>
+            }
+        </ul>
+    </nav>
+</header>

@@ -1,0 +1,35 @@
+﻿@{
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/");
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Doccure</title>
+    <link rel="icon" href="@(themeRoot + "assets/img/favicon.png")" />
+    <link rel="stylesheet" href="@(themeRoot + "assets/css/bootstrap.min.css")" />
+    <link rel="stylesheet" href="@(themeRoot + "assets/plugins/fontawesome/css/fontawesome.min.css")" />
+    <link rel="stylesheet" href="@(themeRoot + "assets/plugins/fontawesome/css/all.min.css")" />
+    <link rel="stylesheet" href="@(themeRoot + "assets/css/style.css")" />
+    <link rel="stylesheet" href="~/css/doccure-public.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/doctor-carousel-uniform.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="main-wrapper">
+        <partial name="_PublicHeader" />
+        <main id="main-content">
+            <partial name="_FlashMessages" />
+            @RenderBody()
+        </main>
+        <partial name="_PublicFooter" />
+    </div>
+    <script src="@(themeRoot + "assets/js/jquery.min.js")"></script>
+    <script src="@(themeRoot + "assets/js/popper.min.js")"></script>
+    <script src="@(themeRoot + "assets/js/bootstrap.min.js")"></script>
+    <script src="@(themeRoot + "assets/js/slick.js")"></script>
+    <script src="@(themeRoot + "assets/js/script.js")"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

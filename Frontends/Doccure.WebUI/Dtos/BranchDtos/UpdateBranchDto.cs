@@ -1,8 +1,9 @@
 ﻿namespace Doccure.WebUI.Dtos.BranchDtos;
+
 public sealed record UpdateBranchDto(string BranchId,
                                      string BranchName,
-                                     string Description,
-                                     string ImageUrl,
+                                     string? Description,
+                                     string? ImageUrl,
                                      bool Status,
                                      string BranchCode,
                                      int DoctorCount,
@@ -10,5 +11,5 @@ public sealed record UpdateBranchDto(string BranchId,
                                      int BedCount,
                                      decimal Rating,
                                      int OccupancyRate,
-                                     string ThemeColor
+                                     string? ThemeColor
                                      );

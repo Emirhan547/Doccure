@@ -1,0 +1,152 @@
+﻿@model Doccure.WebUI.ViewModels.DoctorPatients.DoctorPatientDetailsViewModel
+@{
+    ViewData["Title"] = "Hasta Dosyası";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+    var patientName = string.IsNullOrWhiteSpace(Model.Patient.FullName) ? "Hasta" : Model.Patient.FullName;
+    var initials = string.Concat(patientName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
+    var prescriptionsByAppointment = Model.Prescriptions
+        .GroupBy(x => x.AppointmentId)
+        .ToDictionary(group => group.Key, group => group.OrderByDescending(x => x.CreatedDate).First());
+    var prescriptionEligibleAppointment = Model.Appointments.FirstOrDefault(appointment =>
+        (string.Equals(appointment.Status, "Approved", StringComparison.OrdinalIgnoreCase) ||
+         string.Equals(appointment.Status, "Completed", StringComparison.OrdinalIgnoreCase)) &&
+        !prescriptionsByAppointment.ContainsKey(appointment.AppointmentId));
+}
+
+<div class="doctor-patient-page">
+    <a asp-action="Index" class="doctor-back-link"><span aria-hidden="true">←</span> Hastalarıma dön</a>
+
+    <section class="doctor-patient-profile-hero">
+        <div class="doctor-patient-profile-main">
+            @if (!string.IsNullOrWhiteSpace(Model.Patient.ImageUrl))
+            {
+                <img class="doctor-patient-profile-avatar" src="@Model.Patient.ImageUrl" alt="@patientName" />
+            }
+            else
+            {
+                <span class="doctor-patient-profile-avatar doctor-patient-avatar-fallback">@initials</span>
+            }
+            <div>
+                <span class="doctor-content-eyebrow">HASTA DOSYASI</span>
+                <h1>@patientName</h1>
+                <p>@(Model.Patient.Email ?? "E-posta bilgisi bulunmuyor")</p>
+                <div class="doctor-patient-profile-chips">
+                    @if (!string.IsNullOrWhiteSpace(Model.Patient.BloodGroup))
+                    {
+                        <span>@Model.Patient.BloodGroup</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Patient.Gender))
+                    {
+                        <span>@Model.Patient.Gender</span>
+                    }
+                    @if (Model.Patient.BirthDate.HasValue)
+                    {
+                        <span>@Model.Patient.BirthDate.Value.ToString("dd.MM.yyyy", culture)</span>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="doctor-patient-profile-actions">
+            <a asp-controller="Appointment" asp-action="Index" class="doctor-button-secondary">Randevularım</a>
+            @if (prescriptionEligibleAppointment is not null)
+            {
+                <a asp-controller="Prescription" asp-action="Create" asp-route-appointmentId="@prescriptionEligibleAppointment.AppointmentId" class="doctor-button-primary">Reçete oluştur <span aria-hidden="true">↗</span></a>
+            }
+        </div>
+    </section>
+
+    <section class="doctor-patient-overview-grid">
+        <article class="doctor-patient-info-card">
+            <span class="doctor-patient-info-label">TELEFON</span>
+            <strong>@(Model.Patient.PhoneNumber ?? "Belirtilmedi")</strong>
+        </article>
+        <article class="doctor-patient-info-card">
+            <span class="doctor-patient-info-label">ŞEHİR</span>
+            <strong>@(Model.Patient.City ?? "Belirtilmedi")</strong>
+        </article>
+        <article class="doctor-patient-info-card">
+            <span class="doctor-patient-info-label">TOPLAM RANDEVU</span>
+            <strong>@Model.Appointments.Count</strong>
+        </article>
+        <article class="doctor-patient-info-card">
+            <span class="doctor-patient-info-label">REÇETE SAYISI</span>
+            <strong>@Model.Prescriptions.Count</strong>
+        </article>
+    </section>
+
+    <section class="doctor-patient-detail-columns">
+        <article class="doctor-patient-content-card">
+            <div class="doctor-patient-content-heading">
+                <div><span class="doctor-content-eyebrow">HASTA GEÇMİŞİ</span><h2>Randevular</h2><p>Bu hastayla sizin aranızdaki randevu kayıtları.</p></div>
+                <span class="doctor-patient-count-pill">@Model.Appointments.Count kayıt</span>
+            </div>
+            @if (Model.Appointments.Count == 0)
+            {
+                <div class="doctor-patient-empty-inline">Henüz randevu kaydı bulunmuyor.</div>
+            }
+            else
+            {
+                <div class="doctor-patient-appointment-list">
+                    @foreach (var appointment in Model.Appointments)
+                    {
+                        var status = appointment.Status ?? string.Empty;
+                        var statusClass = status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "is-approved"
+                            : status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "is-pending"
+                            : status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "is-cancelled"
+                            : "is-neutral";
+                        var statusLabel = status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "Onaylandı"
+                            : status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "Bekliyor"
+                            : status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "İptal edildi"
+                            : status;
+                        var hasPrescription = prescriptionsByAppointment.TryGetValue(appointment.AppointmentId, out var prescription);
+                        <div class="doctor-patient-appointment-row">
+                            <div class="doctor-patient-appointment-date"><strong>@appointment.AppointmentDate.ToString("dd", culture)</strong><span>@appointment.AppointmentDate.ToString("MMM yyyy", culture)</span></div>
+                            <div class="doctor-patient-appointment-copy"><strong>Randevu #@appointment.AppointmentId</strong><span>@appointment.AppointmentDate.ToString("HH:mm", culture) · @appointment.Price.ToString("N2", culture) ₺</span></div>
+                            <span class="doctor-patient-status @statusClass">@statusLabel</span>
+                            <div class="doctor-patient-appointment-actions">
+                                @if (hasPrescription)
+                                {
+                                    <a asp-controller="Prescription" asp-action="ByAppointment" asp-route-appointmentId="@appointment.AppointmentId">Reçeteyi aç</a>
+                                }
+                                else if (string.Equals(status, "Approved", StringComparison.OrdinalIgnoreCase) ||
+                                         string.Equals(status, "Completed", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <a asp-controller="Prescription" asp-action="Create" asp-route-appointmentId="@appointment.AppointmentId">Reçete yaz</a>
+                                }
+                                else if (string.Equals(status, "Pending", StringComparison.OrdinalIgnoreCase))
+                                {
+                                    <span class="doctor-patient-muted-action" title="Randevu onaylandıktan sonra reçete oluşturulabilir">Onay sonrası reçete</span>
+                                }
+                                <a asp-controller="Appointment" asp-action="Details" asp-route-id="@appointment.AppointmentId" class="doctor-patient-muted-action">Detay</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </article>
+
+        <article class="doctor-patient-content-card">
+            <div class="doctor-patient-content-heading">
+                <div><span class="doctor-content-eyebrow">TEDAVİ KAYITLARI</span><h2>Reçete geçmişi</h2><p>Bu hastaya sizin tarafınızdan oluşturulan reçeteler.</p></div>
+                <span class="doctor-patient-count-pill">@Model.Prescriptions.Count reçete</span>
+            </div>
+            @if (Model.Prescriptions.Count == 0)
+            {
+                <div class="doctor-patient-empty-inline">Bu hasta için henüz reçete oluşturulmamış.</div>
+            }
+            else
+            {
+                <div class="doctor-patient-prescription-list">
+                    @foreach (var prescription in Model.Prescriptions.OrderByDescending(x => x.CreatedDate))
+                    {
+                        <a asp-controller="Prescription" asp-action="ByAppointment" asp-route-appointmentId="@prescription.AppointmentId" class="doctor-patient-prescription-row">
+                            <span class="doctor-patient-prescription-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a4.5 4.5 0 0 1 0 9H8a4.5 4.5 0 0 1 0-9Z" /><path d="m9 12 6-8" /></svg></span>
+                            <span><strong>Reçete #@prescription.PrescriptionId</strong><small>Randevu #@prescription.AppointmentId · @prescription.CreatedDate.ToString("dd.MM.yyyy", culture)</small><small>@(prescription.PrescriptionItems?.Count ?? 0) ilaç</small></span>
+                            <b aria-hidden="true">↗</b>
+                        </a>
+                    }
+                </div>
+            }
+        </article>
+    </section>
+</div>

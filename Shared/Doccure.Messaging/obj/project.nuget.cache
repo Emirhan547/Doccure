@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "dgSpecHash": "0Pd+2GCUtAU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Messaging\\Doccure.Messaging.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\W11\\.nuget\\packages\\masstransit\\8.5.13\\masstransit.8.5.13.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\masstransit.abstractions\\8.5.13\\masstransit.abstractions.8.5.13.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\masstransit.rabbitmq\\8.5.13\\masstransit.rabbitmq.8.5.13.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\11.0.0\\microsoft.extensions.configuration.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\11.0.0\\microsoft.extensions.dependencyinjection.abstractions.11.0.0.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\microsoft.extensions.diagnostics.healthchecks\\10.0.16\\microsoft.extensions.diagnostics.healthchecks.10.0.16.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\microsoft.extensions.diagnostics.healthchecks.abstractions\\10.0.16\\microsoft.extensions.diagnostics.healthchecks.abstractions.10.0.16.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\rabbitmq.client\\7.3.0\\rabbitmq.client.7.3.0.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\system.threading.ratelimiting\\8.0.0\\system.threading.ratelimiting.8.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.Extensions.DependencyInjection.Abstractions will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.",
+      "projectPath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Messaging\\Doccure.Messaging.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Messaging\\Doccure.Messaging.csproj",
+      "libraryId": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    },
+    {
+      "code": "NU1510",
+      "level": "Warning",
+      "message": "PackageReference Microsoft.Extensions.Configuration.Abstractions will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.",
+      "projectPath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Messaging\\Doccure.Messaging.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Messaging\\Doccure.Messaging.csproj",
+      "libraryId": "Microsoft.Extensions.Configuration.Abstractions",
+      "targetGraphs": [
+        "net11.0"
+      ]
+    }
+  ]
+}

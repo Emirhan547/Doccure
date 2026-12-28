@@ -1,0 +1,72 @@
+﻿@model Doccure.WebUI.ViewModels.Prescription.AppointmentPrescriptionViewModel
+@{
+    ViewData["Title"] = "Randevu Reçetesi";
+}
+
+<div class="container py-4" style="max-width: 900px;">
+    <div class="mb-4">
+        <a asp-controller="Appointment" asp-action="Details" asp-route-id="@Model.Appointment.AppointmentId" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Randevuya dön</a>
+        <h1 class="h3 mt-2 mb-1">Randevu #@Model.Appointment.AppointmentId – Reçete</h1>
+        <p class="text-muted mb-0">@Model.Appointment.AppointmentDate.ToString("dd.MM.yyyy HH:mm") · @Model.Appointment.Status</p>
+        @if (!string.IsNullOrWhiteSpace(Model.PatientName))
+        {
+            <p class="mt-2 mb-0"><span class="text-muted">Hasta:</span> <strong>@Model.PatientName</strong></p>
+        }
+    </div>
+
+    @if (TempData["Success"] is string successMessage)
+    {
+        <div class="alert alert-success">@successMessage</div>
+    }
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+
+    @if (Model.Prescription is null)
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-prescription2 text-muted" style="font-size:2.2rem"></i>
+                <h2 class="h5 mt-3">Bu randevu için henüz reçete oluşturulmamış</h2>
+                @if (Model.CanCreate)
+                {
+                    <a asp-action="Create" asp-route-appointmentId="@Model.Appointment.AppointmentId" class="btn btn-primary mt-2">Reçete Oluştur</a>
+                }
+                else if (string.Equals(Model.Appointment.Status, "Pending", StringComparison.OrdinalIgnoreCase))
+                {
+                    <p class="text-muted mb-0">Randevu henüz onaylanmadı. Reçete, randevu onaylandıktan sonra oluşturulabilir.</p>
+                }
+                else if (string.Equals(Model.Appointment.Status, "Cancelled", StringComparison.OrdinalIgnoreCase))
+                {
+                    <p class="text-muted mb-0">İptal edilmiş bir randevu için reçete oluşturulamaz.</p>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">Reçete oluşturma işlemi bu randevu durumu için uygun değil.</p>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex flex-wrap justify-content-between gap-2 p-3">
+                <div><div class="text-muted small">Reçete numarası</div><div class="fw-semibold">#@Model.Prescription.PrescriptionId</div></div>
+                <div><div class="text-muted small">Oluşturulma tarihi</div><div class="fw-semibold">@Model.Prescription.CreatedDate.ToString("dd.MM.yyyy HH:mm")</div></div>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light"><tr><th>İlaç</th><th>Kullanım</th><th>Süre</th></tr></thead>
+                    <tbody>
+                        @foreach (var item in Model.Prescription.PrescriptionItems)
+                        {
+                            <tr><td class="fw-semibold">@item.MedicineName</td><td>@item.Usage</td><td>@item.Duration</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="text-muted small mt-3">İlaç ve kullanım bilgilerini doktorunun verdiği reçeteye göre uygula. Bu ekran yalnızca kayıtlı reçeteyi görüntüler.</div>
+    }
+</div>

@@ -1,0 +1,139 @@
+﻿@model Doccure.WebUI.Dtos.AdvancedSearchDtos.SearchDoctorDataDto
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = $"{Model.FullName} - Doktor Profili";
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/");
+    var safeImage = ResolvePublicImageUrl(Model.ImageUrl);
+    string? ResolvePublicImageUrl(string? imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl)) return null;
+        if (imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            imageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) return imageUrl;
+        var contentPath = imageUrl.StartsWith("~/", StringComparison.Ordinal)
+            ? imageUrl
+            : imageUrl.StartsWith("/", StringComparison.Ordinal) ? "~" + imageUrl : "~/" + imageUrl.TrimStart('/');
+        return Url.Content(contentPath);
+    }
+    var appointmentUrl = Url.Action("Create", "Appointment") ?? "/Appointment/Create";
+    var isPatient = User.Identity?.IsAuthenticated == true && User.IsInRole("Patient");
+    var isAdmin = User.Identity?.IsAuthenticated == true && User.IsInRole("Admin");
+    var rating = Math.Clamp(Model.Rating, 0, 5);
+}
+
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-12">
+                <nav aria-label="breadcrumb" class="page-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item"><a asp-controller="AdvancedSearch" asp-action="Index">Doktor Bul</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Doktor Profili</li>
+                    </ol>
+                </nav>
+                <h2 class="breadcrumb-title">Doktor Profili</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div class="container">
+        <!-- Doctor Widget: based on the original Doccure doctor-profile.html -->
+        <div class="card">
+            <div class="card-body">
+                <div class="doctor-widget">
+                    <div class="doc-info-left">
+                        <div class="doctor-img">
+                            @if (safeImage is not null)
+                            {
+                                <img src="@safeImage" class="img-fluid" alt="@Model.FullName" />
+                            }
+                            else
+                            {
+                                <img src="@(themeRoot + "assets/img/doctors/doctor-thumb-01.jpg")" class="img-fluid" alt="Doktor fotoğrafı bulunmuyor" />
+                            }
+                        </div>
+                        <div class="doc-info-cont">
+                            <h4 class="doc-name">@Model.FullName</h4>
+                            <p class="doc-speciality">@Model.Speciality</p>
+                            <p class="doc-department">
+                                <img src="@(themeRoot + "assets/img/specialities/specialities-05.png")" class="img-fluid" alt="" />
+                                @Model.BranchName
+                            </p>
+                            <div class="rating" aria-label="Puan @(rating.ToString("0.0")) / 5">
+                                @for (var star = 1; star <= 5; star++)
+                                {
+                                    <i class="fas fa-star @(rating >= star ? "filled" : string.Empty)"></i>
+                                }
+                                <span class="d-inline-block average-rating">@(rating.ToString("0.0")) / 5</span>
+                            </div>
+                            <div class="clinic-details">
+                                <p class="doc-location"><i class="fas fa-map-marker-alt"></i> @Model.City</p>
+                            </div>
+                            <div class="clinic-services">
+                                <span>@Model.Speciality</span>
+                                <span>@Model.ExperienceYear yıl deneyim</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doc-info-right">
+                        <div class="clini-infos">
+                            <ul>
+                                <li><i class="fas fa-star"></i> @(rating.ToString("0.0")) / 5 puan</li>
+                                <li><i class="fas fa-award"></i> @Model.ExperienceYear yıl deneyim</li>
+                                <li><i class="fas fa-map-marker-alt"></i> @Model.City</li>
+                                <li><i class="far fa-calendar-check"></i> @(Model.IsAvailable ? "Randevuya uygun" : "Uygunluk teyidi gerekli")</li>
+                            </ul>
+                        </div>
+                        <div class="clinic-booking">
+                            @if (isPatient || isAdmin)
+                            {
+                                <a class="apt-btn" href="@appointmentUrl">Randevu Oluştur</a>
+                            }
+                            else if (User.Identity?.IsAuthenticated != true)
+                            {
+                                <a class="apt-btn" asp-controller="Login" asp-action="SignIn" asp-route-returnUrl="@appointmentUrl">Giriş Yap ve Randevu Al</a>
+                            }
+                            else
+                            {
+                                <a class="view-pro-btn" asp-controller="Dashboard" asp-action="Index">Panele Git</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The original theme offers profile tabs. Only fields returned by SearchService are displayed here. -->
+        <div class="card mt-4">
+            <div class="card-body">
+                <nav class="user-tabs mb-4">
+                    <ul class="nav nav-tabs nav-tabs-bottom nav-justified">
+                        <li class="nav-item"><a class="nav-link active" href="#doc_overview" data-toggle="tab">Genel Bakış</a></li>
+                    </ul>
+                </nav>
+                <div class="tab-content pt-0">
+                    <div role="tabpanel" id="doc_overview" class="tab-pane fade show active">
+                        <div class="widget about-widget">
+                            <h4 class="widget-title">Profil Bilgileri</h4>
+                            <p>Bu profil, Doccure doktor arama kayıtlarında bulunan bilgilerden oluşturulur.</p>
+                            <div class="row mt-3">
+                                <div class="col-md-6 mb-3"><strong>Doktor</strong><div>@Model.FullName</div></div>
+                                <div class="col-md-6 mb-3"><strong>Uzmanlık</strong><div>@Model.Speciality</div></div>
+                                <div class="col-md-6 mb-3"><strong>Kurum / Branş</strong><div>@Model.BranchName</div></div>
+                                <div class="col-md-6 mb-3"><strong>Şehir</strong><div>@Model.City</div></div>
+                                <div class="col-md-6 mb-3"><strong>Deneyim</strong><div>@Model.ExperienceYear yıl</div></div>
+                                <div class="col-md-6 mb-3"><strong>Randevu Durumu</strong><div>@(Model.IsAvailable ? "Randevuya uygun" : "Uygunluk için bilgi alın")</div></div>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt-3 mb-0">Randevu oluştururken sistemdeki gerçek doktor kaydı seçilir. Arama profili kimliği, randevu servisinin doktor kimliği yerine kullanılmaz.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4 mb-3">
+            <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-outline-primary"><i class="fas fa-arrow-left mr-1"></i> Doktor Aramaya Dön</a>
+        </div>
+    </div>
+</div>

@@ -12,11 +12,18 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="11.0.0" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Doccure.Contracts\Doccure.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Doccure.Messaging\Doccure.Messaging.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Doccure.Observability\Doccure.Observability.csproj" />
     <ProjectReference Include="..\..\..\Shared\Doccure.Shared\Doccure.Shared.csproj" />
   </ItemGroup>
 

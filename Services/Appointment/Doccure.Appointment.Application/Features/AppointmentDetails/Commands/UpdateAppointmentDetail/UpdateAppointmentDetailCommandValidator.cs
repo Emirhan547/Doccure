@@ -1,9 +1,5 @@
 ﻿using Doccure.Appointment.Application.Features.AppointmentDetails.Commands.UpdateAppointmentDetail;
 using FluentValidation;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace Doccure.Appointment.Application.Features.AppointmentDetails.Commands.UpdateAppointmenteDetail;
 
 public sealed class UpdateAppointmentDetailCommandValidator : AbstractValidator<UpdateAppointmentDetailCommand>

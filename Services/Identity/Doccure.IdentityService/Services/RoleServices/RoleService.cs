@@ -4,9 +4,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Doccure.IdentityService.Services.RoleServices;
 
-public class RoleService(
-    RoleManager<IdentityRole> roleManager,
-    UserManager<AppUser> userManager) : IRoleService
+public class RoleService(RoleManager<IdentityRole> roleManager,UserManager<AppUser> userManager) : IRoleService
 {
     public async Task<bool> CreateRoleAsync(CreateRoleDto dto)
     {

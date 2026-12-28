@@ -1,102 +1,122 @@
 ﻿using Doccure.WebUI.Dtos.DoctorDtos;
+using Doccure.WebUI.Infrastructure.Http;
 using Newtonsoft.Json;
-using System.Net;
-using System.Net.Http.Headers;
+using Newtonsoft.Json.Linq;
 using System.Text;
 
-namespace Doccure.WebUI.Services.DoctorServices
+namespace Doccure.WebUI.Services.DoctorServices;
+
+public sealed class DoctorService(HttpClient httpClient) : IDoctorService
 {
-    public class DoctorService : IDoctorService
+    public async Task CreateDoctorAsync(CreateDoctorDto createDoctorDto)
     {
-        private readonly HttpClient _httpClient;
-        private readonly IHttpContextAccessor _httpContextAccessor;
-        public DoctorService(HttpClient httpClient, IHttpContextAccessor httpContextAccessor)
-        {
-            _httpClient = httpClient;
-            _httpContextAccessor = httpContextAccessor;
-        }
-        public async Task CreateDoctorAsync(CreateDoctorDto createDoctorDto)
-        {
-            PrepareAuthorizationHeader();
+        ArgumentNullException.ThrowIfNull(createDoctorDto);
 
-            // Geçici: tüm problematik alanları override et
-            createDoctorDto.Status = true;
-            createDoctorDto.PricePerHour = 1000;
-            createDoctorDto.ExperienceYear = createDoctorDto.ExperienceYear == 0 ? 1 : createDoctorDto.ExperienceYear;
+        // Backend sözleşmesindeki koleksiyon alanları null yerine boş liste alır.
+        createDoctorDto.Educations ??= [];
+        createDoctorDto.Experiences ??= [];
+        createDoctorDto.Awards ??= [];
+        createDoctorDto.Locations ??= [];
+        createDoctorDto.Services ??= [];
+        createDoctorDto.Specializations ??= [];
 
-            // Null list'leri boş listeye çevir (API [Required] validation'ı atlat)
-            createDoctorDto.Educations ??= new List<EducationDto>();
-            createDoctorDto.Experiences ??= new List<ExperienceDto>();
-            createDoctorDto.Awards ??= new List<AwardDto>();
-            createDoctorDto.Locations ??= new List<LocationDto>();
-            createDoctorDto.Services ??= new List<string>();
-            createDoctorDto.Specializations ??= new List<string>();
+        using var content = CreateJsonContent(createDoctorDto);
+        using var response = await httpClient.PostAsync("api/doctors", content);
+        await response.EnsureGatewaySuccessAsync();
+    }
 
-            var jsonData = JsonConvert.SerializeObject(createDoctorDto);
-            StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var responseMessage = await _httpClient.PostAsync("https://localhost:5000/api/doctors", stringContent);
-            await HandleResponseErrors(responseMessage);
-        }
-        public async Task DeleteDoctorAsync(string id)
-        {
-            PrepareAuthorizationHeader();
-            var responseMessage = await _httpClient.DeleteAsync($"https://localhost:5000/api/doctors?id={id}");
-            await HandleResponseErrors(responseMessage);
-        }
+    public async Task DeleteDoctorAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
 
-        public async Task<List<ResultDoctorDto>> GetAllDoctorsAsync()
+        var encodedId = Uri.EscapeDataString(id);
+        using var response = await httpClient.DeleteAsync($"api/doctors/{encodedId}");
+        await response.EnsureGatewaySuccessAsync();
+    }
+
+    public async Task<List<ResultDoctorDto>> GetAllDoctorsAsync()
+    {
+        using var response = await httpClient.GetAsync("api/doctors");
+        await response.EnsureGatewaySuccessAsync();
+
+        var json = await response.Content.ReadAsStringAsync();
+        if (string.IsNullOrWhiteSpace(json))
+            return [];
+
+        var records = JArray.Parse(json);
+        var doctors = new List<ResultDoctorDto>(records.Count);
+
+        foreach (var record in records.OfType<JObject>())
         {
-            PrepareAuthorizationHeader();
-            var responseMessage = await _httpClient.GetAsync("https://localhost:5000/api/doctors");
-            await HandleResponseErrors(responseMessage);
-            var jsonData = await responseMessage.Content.ReadAsStringAsync();
-            var values = JsonConvert.DeserializeObject<List<ResultDoctorDto>>(jsonData);
-            return values;
-        }
-        public async Task<GetByIdDoctorDto> GetDoctorByIdAsync(string id)
-        {
-            PrepareAuthorizationHeader();
-            var responseMessage = await _httpClient.GetAsync($"https://localhost:5000/api/doctors/GetDoctor?id={id}");
-            await HandleResponseErrors(responseMessage);
-            var jsonData = await responseMessage.Content.ReadAsStringAsync();
-            var values = JsonConvert.DeserializeObject<GetByIdDoctorDto>(jsonData);
-            return values;
-        }
-        public async Task UpdateDoctorAsync(UpdateDoctorDto updateDoctorDto)
-        {
-            PrepareAuthorizationHeader();
-            var jsonData = JsonConvert.SerializeObject(updateDoctorDto);
-            StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var responseMessage = await _httpClient.PutAsync("https://localhost:5000/api/doctors", stringContent);
-            await HandleResponseErrors(responseMessage);
-        }
-        private void PrepareAuthorizationHeader()
-        {
-            var token = _httpContextAccessor.HttpContext.Session.GetString("JwtToken");
-            token = token?.Trim().Replace("\"", "");
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        }
-        private async Task HandleResponseErrors(HttpResponseMessage responseMessage)
-        {
-            if (responseMessage.StatusCode == HttpStatusCode.Forbidden)
+            var doctor = record.ToObject<ResultDoctorDto>()
+                ?? throw new InvalidDataException("Doctor API geçersiz doktor kaydı döndürdü.");
+
+            // Current API contract uses doctorId. Older responses may expose id or MongoDB _id.
+            doctor.DoctorId = ReadDoctorId(record) ?? doctor.DoctorId;
+
+            if (string.IsNullOrWhiteSpace(doctor.DoctorId))
             {
-                throw new UnauthorizedAccessException("403");
+                throw new InvalidDataException(
+                    "Doctor API doktor kaydı döndürdü ancak doctorId/id alanı bulunamadı.");
             }
 
-            if (responseMessage.StatusCode == HttpStatusCode.Unauthorized)
-            {
-                throw new UnauthorizedAccessException("401");
-            }
-
-            if (responseMessage.StatusCode == HttpStatusCode.NotFound)
-            {
-                throw new Exception("404");
-            }
-
-            if (!responseMessage.IsSuccessStatusCode)
-            {
-                throw new Exception("Bir hata oluştu");
-            }
+            doctors.Add(doctor);
         }
+
+        return doctors;
+    }
+
+    private static string? ReadDoctorId(JObject record)
+    {
+        // Prefer the documented API field, then accept older aliases.
+        foreach (var fieldName in new[] { "doctorId", "id", "_id" })
+        {
+            var property = record.Properties().FirstOrDefault(candidate =>
+                string.Equals(candidate.Name, fieldName, StringComparison.OrdinalIgnoreCase));
+
+            if (property is null || property.Value.Type is JTokenType.Null or JTokenType.Undefined)
+                continue;
+
+            var value = property.Value.ToString();
+            if (!string.IsNullOrWhiteSpace(value))
+                return value;
+        }
+
+        return null;
+    }
+
+    public async Task<GetByIdDoctorDto> GetDoctorByIdAsync(string id)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+
+        var encodedId = Uri.EscapeDataString(id);
+        using var response = await httpClient.GetAsync($"api/doctors/{encodedId}");
+        await response.EnsureGatewaySuccessAsync();
+
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<GetByIdDoctorDto>(json)
+            ?? throw new InvalidOperationException("Doctor API boş bir yanıt döndürdü.");
+    }
+
+    public async Task UpdateDoctorAsync(UpdateDoctorDto updateDoctorDto)
+    {
+        ArgumentNullException.ThrowIfNull(updateDoctorDto);
+
+        updateDoctorDto.Educations ??= [];
+        updateDoctorDto.Experiences ??= [];
+        updateDoctorDto.Awards ??= [];
+        updateDoctorDto.Locations ??= [];
+        updateDoctorDto.Services ??= [];
+        updateDoctorDto.Specializations ??= [];
+
+        using var content = CreateJsonContent(updateDoctorDto);
+        using var response = await httpClient.PutAsync("api/doctors", content);
+        await response.EnsureGatewaySuccessAsync();
+    }
+
+    private static StringContent CreateJsonContent<T>(T value)
+    {
+        var json = JsonConvert.SerializeObject(value);
+        return new StringContent(json, Encoding.UTF8, "application/json");
     }
 }

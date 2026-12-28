@@ -1,0 +1,387 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\W11\\source\\repos\\Doccure\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\wwwroot\\doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\wwwroot\\doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\wwwroot\\css\\doctor-carousel-uniform.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\wwwroot\\css\\doctor-carousel-uniform.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\shared\\_publiclayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\shared\\_publiclayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\W11\\AppData\\Local\\Temp\\c056d970-778e-40e9-8886-87de8abdcc66_Doccure-Doctor-Appointment-403-Fix.zip.c66\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\publicdirectory\\branches.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\publicdirectory\\branches.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\publicdirectory\\branchdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\publicdirectory\\branchdetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\product\\productlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\product\\productlist.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\views\\doctor\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\views\\doctor\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\areas\\admin\\views\\doctor\\updatedoctor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\areas\\admin\\views\\doctor\\updatedoctor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\areas\\admin\\views\\doctor\\createdoctor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\areas\\admin\\views\\doctor\\createdoctor.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\areas\\admin\\views\\branch\\updatebranch.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\areas\\admin\\views\\branch\\updatebranch.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|c:\\users\\w11\\source\\repos\\doccure\\frontends\\doccure.webui\\areas\\admin\\views\\branch\\createbranch.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B711C96D-9F2B-47E9-8703-75CDC2215619}|Frontends\\Doccure.WebUI\\Doccure.WebUI.csproj|solutionrelative:frontends\\doccure.webui\\areas\\admin\\views\\branch\\createbranch.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4308E011-82FE-4AC8-B158-D34B4C3B4AEF}|Services\\Search\\Doccure.SearchService\\Doccure.SearchService.csproj|c:\\users\\w11\\source\\repos\\doccure\\services\\search\\doccure.searchservice\\seed\\searchdoctordataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4308E011-82FE-4AC8-B158-D34B4C3B4AEF}|Services\\Search\\Doccure.SearchService\\Doccure.SearchService.csproj|solutionrelative:services\\search\\doccure.searchservice\\seed\\searchdoctordataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\W11\\AppData\\Local\\Temp\\6671f50a-3ecf-4f95-bc93-84f483c3ccf7_Doccure-Doctor-Product-Branch-Image-Fix.zip.cf7\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C19E7B42-1215-4899-A607-53DE74712CF4}|Services\\Doctor\\Doccure.DoctorService\\Doccure.DoctorService.csproj|c:\\users\\w11\\source\\repos\\doccure\\services\\doctor\\doccure.doctorservice\\seed\\doctordataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C19E7B42-1215-4899-A607-53DE74712CF4}|Services\\Doctor\\Doccure.DoctorService\\Doccure.DoctorService.csproj|solutionrelative:services\\doctor\\doccure.doctorservice\\seed\\doctordataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\W11\\AppData\\Local\\Temp\\3430a8d2-d1bd-4fbc-996f-9707ed3f45c2_Doccure-Doctor-Product-Branch-Image-Fix.zip.5c2\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37D304E2-BF64-4228-DAE5-42A3CCBB0A21}|Services\\Branch\\Doccure.BranchService\\Doccure.BranchService.csproj|c:\\users\\w11\\source\\repos\\doccure\\services\\branch\\doccure.branchservice\\seed\\branchdataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37D304E2-BF64-4228-DAE5-42A3CCBB0A21}|Services\\Branch\\Doccure.BranchService\\Doccure.BranchService.csproj|solutionrelative:services\\branch\\doccure.branchservice\\seed\\branchdataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\W11\\AppData\\Local\\Temp\\c5a0187b-ba2a-4ce3-934e-ff068857c512_Doccure-Doctor-Product-Branch-Image-Fix.zip.512\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AE747B2A-BA30-48B2-B69B-AE10438162C0}|Services\\Appointment\\Doccure.AppointmentService\\Doccure.AppointmentService.csproj|c:\\users\\w11\\source\\repos\\doccure\\services\\appointment\\doccure.appointmentservice\\controllers\\appointmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AE747B2A-BA30-48B2-B69B-AE10438162C0}|Services\\Appointment\\Doccure.AppointmentService\\Doccure.AppointmentService.csproj|solutionrelative:services\\appointment\\doccure.appointmentservice\\controllers\\appointmentscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 778,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:3:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\wwwroot\\doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard\\index.html",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\wwwroot\\doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard\\index.html",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\wwwroot\\doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard\\index.html",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\wwwroot\\doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-12-28T10:40:51.332Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "doctor-carousel-uniform.css",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\wwwroot\\css\\doctor-carousel-uniform.css",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\wwwroot\\css\\doctor-carousel-uniform.css",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\wwwroot\\css\\doctor-carousel-uniform.css",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\wwwroot\\css\\doctor-carousel-uniform.css",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAwwJgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-27T22:13:25.885Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_PublicLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Shared\\_PublicLayout.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\Shared\\_PublicLayout.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Shared\\_PublicLayout.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\Shared\\_PublicLayout.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAwwCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T22:12:45.331Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Branches.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\Branches.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\Branches.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\Branches.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\Branches.cshtml",
+              "ViewState": "AgIAADcAAAAAAAAAAAAgwEwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:59:11.954Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BranchDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\BranchDetails.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\BranchDetails.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\BranchDetails.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\PublicDirectory\\BranchDetails.cshtml",
+              "ViewState": "AgIAADQAAAAAAAAAAAAcwEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:59:05.998Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProductList.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Product\\ProductList.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\Product\\ProductList.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Product\\ProductList.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\Product\\ProductList.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAcwFUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:58:54.151Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Product\\Details.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\Product\\Details.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Product\\Details.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\Product\\Details.cshtml",
+              "ViewState": "AgIAACgAAAAAAAAAAAAQwD8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:58:47.674Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAC8BAAAAAAAAAAAQwEYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:58:34.417Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Doctor\\Details.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Views\\Doctor\\Details.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Views\\Doctor\\Details.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Views\\Doctor\\Details.cshtml",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAAwIsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:58:22.568Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "UpdateDoctor.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\UpdateDoctor.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\UpdateDoctor.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\UpdateDoctor.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\UpdateDoctor.cshtml",
+              "ViewState": "AgIAABAAAAAAAAAAAAAAwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:57:57.97Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "CreateDoctor.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\CreateDoctor.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\CreateDoctor.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\CreateDoctor.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Doctor\\CreateDoctor.cshtml",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:57:51.104Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UpdateBranch.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\UpdateBranch.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\UpdateBranch.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\UpdateBranch.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\UpdateBranch.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAAACYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:57:39.132Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CreateBranch.cshtml",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\CreateBranch.cshtml",
+              "RelativeDocumentMoniker": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\CreateBranch.cshtml",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\CreateBranch.cshtml",
+              "RelativeToolTip": "Frontends\\Doccure.WebUI\\Areas\\Admin\\Views\\Branch\\CreateBranch.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAuwCUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-27T21:57:27.731Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SearchDoctorDataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs",
+              "RelativeDocumentMoniker": "Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs",
+              "RelativeToolTip": "Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAuwMAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T21:56:54.971Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "SearchDoctorDataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\AppData\\Local\\Temp\\6671f50a-3ecf-4f95-bc93-84f483c3ccf7_Doccure-Doctor-Product-Branch-Image-Fix.zip.cf7\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\6671f50a-3ecf-4f95-bc93-84f483c3ccf7_Doccure-Doctor-Product-Branch-Image-Fix.zip.cf7\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs",
+              "ToolTip": "C:\\Users\\W11\\AppData\\Local\\Temp\\6671f50a-3ecf-4f95-bc93-84f483c3ccf7_Doccure-Doctor-Product-Branch-Image-Fix.zip.cf7\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\6671f50a-3ecf-4f95-bc93-84f483c3ccf7_Doccure-Doctor-Product-Branch-Image-Fix.zip.cf7\\Services\\Search\\Doccure.SearchService\\Seed\\SearchDoctorDataSeeder.cs [Read Only]",
+              "ViewState": "AgIAAKQAAAAAAAAAAAAqwMAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T21:56:48.289Z",
+              "EditorCaption": " [Read Only]",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "DoctorDataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs",
+              "RelativeDocumentMoniker": "Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs",
+              "RelativeToolTip": "Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs",
+              "ViewState": "AgIAALYAAAAAAAAAAAAqwNIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T21:56:39.265Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DoctorDataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\AppData\\Local\\Temp\\3430a8d2-d1bd-4fbc-996f-9707ed3f45c2_Doccure-Doctor-Product-Branch-Image-Fix.zip.5c2\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\3430a8d2-d1bd-4fbc-996f-9707ed3f45c2_Doccure-Doctor-Product-Branch-Image-Fix.zip.5c2\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs",
+              "ToolTip": "C:\\Users\\W11\\AppData\\Local\\Temp\\3430a8d2-d1bd-4fbc-996f-9707ed3f45c2_Doccure-Doctor-Product-Branch-Image-Fix.zip.5c2\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\3430a8d2-d1bd-4fbc-996f-9707ed3f45c2_Doccure-Doctor-Product-Branch-Image-Fix.zip.5c2\\Services\\Doctor\\Doccure.DoctorService\\Seed\\DoctorDataSeeder.cs [Read Only]",
+              "ViewState": "AgIAALUAAAAAAAAAAAAmwNIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T21:56:37.156Z",
+              "EditorCaption": " [Read Only]",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "BranchDataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs",
+              "RelativeDocumentMoniker": "Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs",
+              "RelativeToolTip": "Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAmwMUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T21:56:22.907Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "BranchDataSeeder.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\AppData\\Local\\Temp\\c5a0187b-ba2a-4ce3-934e-ff068857c512_Doccure-Doctor-Product-Branch-Image-Fix.zip.512\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\c5a0187b-ba2a-4ce3-934e-ff068857c512_Doccure-Doctor-Product-Branch-Image-Fix.zip.512\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs",
+              "ToolTip": "C:\\Users\\W11\\AppData\\Local\\Temp\\c5a0187b-ba2a-4ce3-934e-ff068857c512_Doccure-Doctor-Product-Branch-Image-Fix.zip.512\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\c5a0187b-ba2a-4ce3-934e-ff068857c512_Doccure-Doctor-Product-Branch-Image-Fix.zip.512\\Services\\Branch\\Doccure.BranchService\\Seed\\BranchDataSeeder.cs [Read Only]",
+              "ViewState": "AgIAAKcAAAAAAAAAAAAiwMUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T21:56:20.274Z",
+              "EditorCaption": " [Read Only]",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AppointmentsController.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs",
+              "RelativeDocumentMoniker": "Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs",
+              "ToolTip": "C:\\Users\\W11\\source\\repos\\Doccure\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs",
+              "RelativeToolTip": "Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs",
+              "ViewState": "AgIAAMYAAAAAAAAAAAAkwNUAAABSAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T20:59:58.254Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AppointmentsController.cs",
+              "DocumentMoniker": "C:\\Users\\W11\\AppData\\Local\\Temp\\c056d970-778e-40e9-8886-87de8abdcc66_Doccure-Doctor-Appointment-403-Fix.zip.c66\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\c056d970-778e-40e9-8886-87de8abdcc66_Doccure-Doctor-Appointment-403-Fix.zip.c66\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs",
+              "ToolTip": "C:\\Users\\W11\\AppData\\Local\\Temp\\c056d970-778e-40e9-8886-87de8abdcc66_Doccure-Doctor-Appointment-403-Fix.zip.c66\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs [Read Only]",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\c056d970-778e-40e9-8886-87de8abdcc66_Doccure-Doctor-Appointment-403-Fix.zip.c66\\Services\\Appointment\\Doccure.AppointmentService\\Controllers\\AppointmentsController.cs [Read Only]",
+              "ViewState": "AgIAANIAAAAAAAAAAAAgwOcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-27T20:59:48.946Z",
+              "EditorCaption": " [Read Only]",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
-﻿using Doccure.SearchService.Context;
+﻿using Doccure.Observability;
+using Doccure.SearchService.Context;
 using Doccure.Shared.Security;
 using Elastic.Clients.Elasticsearch;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,9 @@ namespace Doccure.SearchService.Extensions
             var client = new ElasticsearchClient(settings);
 
             services.AddSingleton(client);
+            services.AddDoccureDbContextHealthCheck<SearchDbContext>("sqlserver");
+            services.AddDoccureElasticsearchHealthCheck(configuration);
+
             return services;
         }
     }

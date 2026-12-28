@@ -1,8 +1,13 @@
-﻿namespace Doccure.WebUI.Dtos.LoginDtos
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Doccure.WebUI.Dtos.LoginDtos;
+
+public sealed class LoginDto
 {
-    public class LoginDto
-    {
-        public string Email { get; set; }
-        public string Password { get; set; }
-    }
+    [Required(ErrorMessage = "E-posta adresi zorunludur.")]
+    [EmailAddress(ErrorMessage = "Geçerli bir e-posta adresi giriniz.")]
+    public string Email { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Şifre zorunludur.")]
+    public string Password { get; set; } = string.Empty;
 }

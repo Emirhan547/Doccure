@@ -1,0 +1,14 @@
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\bin\Release\net11.0\Doccure.Shared.deps.json
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\bin\Release\net11.0\Doccure.Shared.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\bin\Release\net11.0\Doccure.Shared.pdb
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.csproj.AssemblyReference.cache
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.AssemblyInfoInputs.cache
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.AssemblyInfo.cs
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.csproj.CoreCompileInputs.cache
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.sourcelink.json
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\refint\Doccure.Shared.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure.Shared.pdb
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\ref\Doccure.Shared.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Shared\obj\Release\net11.0\Doccure..4DFD6201.Up2Date

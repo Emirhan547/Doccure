@@ -1,0 +1,74 @@
+﻿@model Doccure.WebUI.Dtos.BranchDtos.GetByIdBranchDto
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = Model.BranchName;
+    var image = ResolvePublicImageUrl(Model.ImageUrl);
+    string? ResolvePublicImageUrl(string? imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl)) return null;
+        if (imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            imageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) return imageUrl;
+        var contentPath = imageUrl.StartsWith("~/", StringComparison.Ordinal)
+            ? imageUrl
+            : imageUrl.StartsWith("/", StringComparison.Ordinal) ? "~" + imageUrl : "~/" + imageUrl.TrimStart('/');
+        return Url.Content(contentPath);
+    }
+}
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb" class="page-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a asp-action="Branches">Kurumlar</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.BranchName</li>
+            </ol>
+        </nav>
+        <h2 class="breadcrumb-title">@Model.BranchName</h2>
+    </div>
+</div>
+<div class="content">
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <div class="doctor-widget">
+                    <div class="doc-info-left">
+                        <div class="doctor-img">
+                            @if (image is not null)
+                            {
+                                <img src="@image" class="img-fluid" alt="@Model.BranchName" style="width:100%;max-height:380px;object-fit:cover" />
+                            }
+                            else
+                            {
+                                <div class="text-center p-4 border rounded"><i class="fas fa-hospital fa-3x text-primary" aria-hidden="true"></i></div>
+                            }
+                        </div>
+                        <div class="doc-info-cont">
+                            <h3 class="doc-name">@Model.BranchName</h3>
+                            <p class="doc-speciality">Kurum Kodu: @Model.BranchCode</p>
+                            <p>@Model.Description</p>
+                            <div class="clinic-services">
+                                <span>@Model.DoctorCount doktor</span>
+                                <span>@Model.MonthlyAppointmentCount aylık randevu</span>
+                                <span>@Model.BedCount yatak</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="doc-info-right">
+                        <div class="clini-infos">
+                            <ul>
+                                <li><i class="fas fa-star"></i> @(Model.Rating > 0 ? Model.Rating.ToString("0.0") : "Puan bilgisi yok")</li>
+                                <li><i class="fas fa-bed"></i> @Model.BedCount yatak</li>
+                                <li><i class="fas fa-chart-pie"></i> @Model.OccupancyRate% doluluk</li>
+                                <li><i class="fas fa-check-circle"></i> @(Model.Status ? "Aktif kurum" : "Pasif kurum")</li>
+                            </ul>
+                        </div>
+                        <div class="clinic-booking">
+                            <a class="apt-btn" asp-controller="AdvancedSearch" asp-action="Index" asp-route-query="@Model.BranchName">İlişkili Doktorları Ara</a>
+                            <a class="view-pro-btn" asp-action="Branches">Tüm Kurumlar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

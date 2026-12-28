@@ -1,35 +1,31 @@
-﻿using Doccure.Appointment.Application.Abstractions.Doctors;
-using System.Net;
-
+﻿using System.Net;
+using System.Net.Http.Headers;
+using Doccure.Appointment.Application.Abstractions.Doctors;
 
 namespace Doccure.Appointment.Infrastructure.Services;
 
-public sealed class AppointmentDoctorDirectory(HttpClient httpClient) : IAppointmentDoctorDirectory
+public sealed class AppointmentDoctorDirectory(HttpClient httpClient): IAppointmentDoctorDirectory
 {
-    public async Task<string> GetBranchIdAsync(
-        string doctorId,
-        CancellationToken cancellationToken = default)
+    public async Task<DoctorAppointmentDetails?> GetDoctorAppointmentDetailsAsync(string doctorId,CancellationToken cancellationToken = default)
     {
-        using var response = await httpClient.GetAsync(
-            $"api/doctors/{Uri.EscapeDataString(doctorId)}/branch",
-            cancellationToken);
+        using var response = await httpClient.GetAsync($"api/doctors/{Uri.EscapeDataString(doctorId)}/branch", cancellationToken);
 
         if (response.StatusCode == HttpStatusCode.NotFound)
-        {
-            throw new KeyNotFoundException($"Doctor '{doctorId}' was not found.");
-        }
+            return null;
 
         response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<DoctorAppointmentDetails>(cancellationToken: cancellationToken);
+    }
 
-        var doctor = await response.Content.ReadFromJsonAsync<DoctorBranchLookupDto>(
-            cancellationToken: cancellationToken);
+    public async Task<AppointmentDoctorMembership?> GetCurrentDoctorMembershipAsync(string accessToken,CancellationToken cancellationToken = default)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "api/doctors/me/signalr-membership");
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 
-        if (doctor is null || string.IsNullOrWhiteSpace(doctor.BranchId))
-        {
-            throw new InvalidOperationException(
-                $"Doctor '{doctorId}' does not have a valid branch assignment.");
-        }
-
-        return doctor.BranchId;
+        using var response = await httpClient.SendAsync(request, cancellationToken);
+        if (response.StatusCode == HttpStatusCode.NotFound)
+            return null;
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadFromJsonAsync<AppointmentDoctorMembership>(cancellationToken: cancellationToken);
     }
 }

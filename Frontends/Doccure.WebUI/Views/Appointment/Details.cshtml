@@ -1,0 +1,177 @@
+﻿@model Doccure.WebUI.ViewModels.Appointments.AppointmentDetailsViewModel
+@{
+    var appointment = Model.Appointment;
+    var status = appointment.Status ?? string.Empty;
+    var isApproved = status.Equals("Approved", StringComparison.OrdinalIgnoreCase);
+    var isCancelled = status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase);
+    var isPending = status.Equals("Pending", StringComparison.OrdinalIgnoreCase);
+
+    var statusClass = isApproved
+        ? "text-bg-success"
+        : isCancelled
+            ? "text-bg-danger"
+            : "text-bg-warning";
+
+    var statusLabel = isApproved
+        ? "Onaylandı"
+        : isCancelled
+            ? "İptal Edildi"
+            : isPending
+                ? "Bekliyor"
+                : status;
+
+    ViewData["Title"] = $"Randevu #{appointment.AppointmentId}";
+}
+
+<div class="container py-4" style="max-width: 1000px;">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <a asp-action="Index" class="text-decoration-none small">
+                <i class="bi bi-arrow-left me-1"></i>Randevularıma dön
+            </a>
+            <div class="text-primary small fw-semibold text-uppercase mt-3 mb-1">Doccure · Randevu Detayı</div>
+            <h1 class="h3 mb-1">Randevu #@appointment.AppointmentId</h1>
+            <p class="text-muted mb-0">Randevu bilgilerini ve mevcut durumunu görüntüle.</p>
+        </div>
+        <span class="badge @statusClass fs-6 px-3 py-2">@statusLabel</span>
+    </div>
+
+    @if (TempData["Success"] is string successMessage)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @successMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h6 mb-0"><i class="bi bi-calendar2-check text-primary me-2"></i>Randevu Bilgileri</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row g-4">
+                        <div class="col-sm-6">
+                            <div class="text-muted small mb-1">Randevu numarası</div>
+                            <div class="fw-semibold">#@appointment.AppointmentId</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted small mb-1">Durum</div>
+                            <div><span class="badge @statusClass">@statusLabel</span></div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted small mb-1">Doktor</div>
+                            <div class="fw-semibold">@Model.DoctorName</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted small mb-1">Randevu tarihi</div>
+                            <div class="fw-semibold">@appointment.AppointmentDate.ToString("dd.MM.yyyy")</div>
+                            <div class="text-muted small">@appointment.AppointmentDate.ToString("HH:mm")</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted small mb-1">Randevu ücreti</div>
+                            <div class="fw-semibold">@appointment.Price.ToString("N2") ₺</div>
+                        </div>
+                        @if (Model.ShowPatientIdentifier && !string.IsNullOrWhiteSpace(appointment.PatientId))
+                        {
+                            <div class="col-sm-6">
+                                <div class="text-muted small mb-1">Hasta kullanıcı ID</div>
+                                <div class="fw-semibold text-break">@appointment.PatientId</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h6 mb-0"><i class="bi bi-info-circle text-primary me-2"></i>Bilgilendirme</h2>
+                </div>
+                <div class="card-body p-4">
+                    @if (isCancelled)
+                    {
+                        <p class="text-muted mb-0">Bu randevu iptal edilmiştir. Güncelleme veya iptal işlemi yapılamaz.</p>
+                    }
+                    else if (isApproved)
+                    {
+                        <p class="text-muted mb-0">Randevunuz onaylanmıştır. Ziyaret tarihinizi kontrol etmeyi unutmayın.</p>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Randevunuz oluşturulmuştur ve onay beklemektedir. Durum değişiklikleri bu sayfada görüntülenebilir.</p>
+                    }
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-list-ul me-1"></i>Randevu Listesi
+                        </a>
+                        @if (User.IsInRole("Patient") && !isCancelled)
+                        {
+                            <a asp-action="Create" class="btn btn-primary">
+                                <i class="bi bi-calendar-plus me-1"></i>Yeni Randevu
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.CanManage && !isCancelled)
+    {
+        <div class="card border-0 shadow-sm mt-4">
+            <div class="card-header bg-white py-3">
+                <h2 class="h6 mb-0"><i class="bi bi-sliders text-primary me-2"></i>Randevuyu Yönet</h2>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Update" method="post" class="row g-3 align-items-end">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="AppointmentId" value="@appointment.AppointmentId" />
+
+                    <div class="col-md-6">
+                        <label for="appointmentDate" class="form-label">Randevu tarihi</label>
+                        <input id="appointmentDate"
+                               name="AppointmentDate"
+                               type="datetime-local"
+                               class="form-control"
+                               value="@appointment.AppointmentDate.ToString("yyyy-MM-ddTHH:mm")"
+                               required />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label for="appointmentStatus" class="form-label">Durum</label>
+                        <select id="appointmentStatus" name="Status" class="form-select" required>
+                            <option value="Pending" selected="@(isPending)">Bekliyor</option>
+                            <option value="Approved" selected="@(isApproved)">Onaylandı</option>
+                            <option value="Cancelled" selected="@(isCancelled)">İptal Edildi</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary">Kaydet</button>
+                    </div>
+                </form>
+
+                <hr class="my-4" />
+
+                <form asp-action="Cancel" asp-route-id="@appointment.AppointmentId" method="post"
+                      onsubmit="return confirm('Bu randevuyu iptal etmek istediğine emin misin?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="bi bi-x-circle me-1"></i>Randevuyu İptal Et
+                    </button>
+                </form>
+            </div>
+        </div>
+    }
+</div>

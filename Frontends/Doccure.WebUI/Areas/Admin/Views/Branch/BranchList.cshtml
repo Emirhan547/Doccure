@@ -1,28 +1,15 @@
-﻿@* @model List<ResultBranchDto>
+﻿@using Doccure.WebUI.Dtos.BranchDtos
+@model List<ResultBranchDto>
+@Html.AntiForgeryToken()
 @{
-    ViewData["Title"] = "BranchList";
-    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+    ViewData["Title"] = "Branş Yönetimi";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
 
     // Toplam istatistikler
     int totalBranches = Model?.Count ?? 0;
     int totalDoctors = Model?.Sum(b => b.DoctorCount) ?? 0;
     int totalAppointments = Model?.Sum(b => b.MonthlyAppointmentCount) ?? 0;
     decimal avgRating = Model != null && Model.Any() ? Math.Round(Model.Average(b => b.Rating), 1) : 0;
-
-    // Kategori tespiti için yardımcı fonksiyon (ThemeColor veya BranchCode bazlı genişletilebilir)
-    // Şu an DTO'da kategori alanı yok; ThemeColor string'inden ya da BranchCode'dan türetebilirsiniz.
-    // Örnek: ilk karakter grubuna göre. Şimdilik "dahili" default.
-    // Gerçek projede Category alanını DTO'ya ekleyip aşağıdaki helper'ı kullanabilirsiniz.
-    string GetCategory(ResultBranchDto b)
-    {
-        // BranchCode veya harici mantıkla belirleyin; burada ThemeColor üzerinden örnek:
-        // Cerrahi → turuncu/sarı tonları, Tanı → mavi/indigo, Dahili → diğer
-        if (string.IsNullOrEmpty(b.ThemeColor)) return "dahili";
-        string tc = b.ThemeColor.ToLower();
-        if (tc.Contains("f59e0b") || tc.Contains("fcd34d") || tc.Contains("f97316")) return "cerrahi";
-        if (tc.Contains("6366f1") || tc.Contains("a5b4fc") || tc.Contains("0ea5e9") || tc.Contains("06b6d4")) return "tani";
-        return "dahili";
-    }
 
     string GetOccupancyColor(int rate)
     {
@@ -36,6 +23,18 @@
 }
 
 <main id="app-content">
+    @if (ViewBag.ApiError is string apiError)
+    {
+        <div class="alert alert-warning mx-3 mt-3" role="alert">@apiError</div>
+    }
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="alert alert-success mx-3 mt-3" role="alert">@successMessage</div>
+    }
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div class="alert alert-danger mx-3 mt-3" role="alert">@errorMessage</div>
+    }
 
     <style>
         /* ── Stat Grid ── */
@@ -315,6 +314,7 @@
         }
 
         .bc-card-icon {
+            position: relative;
             width: 50px;
             height: 50px;
             border-radius: 13px;
@@ -327,6 +327,9 @@
         }
 
             .bc-card-icon img {
+                position: absolute;
+                inset: 0;
+                z-index: 1;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
@@ -966,10 +969,10 @@
             <p class="bc-page-sub">Tüm tıbbi branşları yönetin, doktorları görüntüleyin ve randevu alın</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="bc-btn-outline" onclick="BC.exportList()">
+            <button class="bc-btn-outline" type="button" data-action="export-list">
                 <i class="bi bi-download"></i> Dışa Aktar
             </button>
-            <a class="bc-btn-primary" href="/Admin/Branch/CreateBranch">
+            <a class="bc-btn-primary" asp-area="Admin" asp-controller="Branch" asp-action="CreateBranch">
                 <i class="bi bi-plus-lg"></i> Yeni Branş
             </a>
         </div>
@@ -988,7 +991,7 @@
             <div class="bc-stat-icon bc-si-green"><i class="bi bi-person-badge"></i></div>
             <div>
                 <div class="bc-stat-val">@totalDoctors</div>
-                <div class="bc-stat-lbl">Aktif Doktor</div>
+                <div class="bc-stat-lbl">Kayıtlı Doktor</div>
             </div>
         </div>
         <div class="bc-stat-card">
@@ -1011,17 +1014,16 @@
     <div class="bc-toolbar">
         <div class="bc-local-search">
             <i class="bi bi-search"></i>
-            <input id="bc-search" placeholder="Branş ara..." oninput="BC.filter()">
+            <input id="bc-search" placeholder="Branş ara..." autocomplete="off">
         </div>
         <div class="bc-tabs">
-            <button class="bc-tab active" data-cat="all" onclick="BC.setTab(this)">Tümü</button>
-            <button class="bc-tab" data-cat="dahili" onclick="BC.setTab(this)">Dahili Tıp</button>
-            <button class="bc-tab" data-cat="cerrahi" onclick="BC.setTab(this)">Cerrahi</button>
-            <button class="bc-tab" data-cat="tani" onclick="BC.setTab(this)">Tanı</button>
+            <button class="bc-tab active" data-cat="all" type="button">Tümü</button>
+            <button class="bc-tab" data-cat="active" type="button">Aktif</button>
+            <button class="bc-tab" data-cat="inactive" type="button">Pasif</button>
         </div>
         <div class="bc-view-toggle" style="margin-left:auto">
-            <button class="bc-vbtn active" id="bc-vg" title="Kart" onclick="BC.setView('grid')"><i class="bi bi-grid-1x2"></i></button>
-            <button class="bc-vbtn" id="bc-vl" title="Liste" onclick="BC.setView('list')"><i class="bi bi-list-ul"></i></button>
+            <button class="bc-vbtn active" id="bc-vg" type="button" data-action="set-view" data-view="grid" title="Kart"><i class="bi bi-grid-1x2"></i></button>
+            <button class="bc-vbtn" id="bc-vl" type="button" data-action="set-view" data-view="list" title="Liste"><i class="bi bi-list-ul"></i></button>
         </div>
     </div>
 
@@ -1041,7 +1043,7 @@
             @for (int i = 0; i < Model.Count; i++)
             {
                 var b = Model[i];
-                var cat = GetCategory(b);
+                var cat = b.Status ? "active" : "inactive";
                 var dataName = b.BranchName?.ToLower(new System.Globalization.CultureInfo("tr-TR")) ?? "";
                 var occColor = GetOccupancyColor(b.OccupancyRate);
                 var statusClass = GetStatusClass(b.Status);
@@ -1055,14 +1057,17 @@
                 // İkon arka planı (ThemeColor'dan hafif ton)
                 var iconBg = "#EFF6FF";
 
-                // Serizalizasyon için JSON-safe string'ler
-                var jName = System.Text.Json.JsonSerializer.Serialize(b.BranchName ?? "");
-                var jDesc = System.Text.Json.JsonSerializer.Serialize(b.Description ?? "");
-                var jCode = System.Text.Json.JsonSerializer.Serialize(b.BranchCode ?? "");
-                var jId = System.Text.Json.JsonSerializer.Serialize(b.BranchId ?? "");
-                var jCat = System.Text.Json.JsonSerializer.Serialize(cat);
-
-                <div class="bc-card" data-cat="@cat" data-name="@dataName" data-id="@b.BranchId">
+                <div class="bc-card"
+                     data-cat="@cat"
+                     data-name="@dataName"
+                     data-id="@b.BranchId"
+                     data-code="@b.BranchCode"
+                     data-doctor-count="@b.DoctorCount"
+                     data-monthly-appointments="@b.MonthlyAppointmentCount"
+                     data-bed-count="@b.BedCount"
+                     data-rating="@b.Rating.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)"
+                     data-occupancy="@b.OccupancyRate"
+                     data-status="@statusLabel">
 
                     <!-- Accent bar -->
                     <div class="bc-card-accent" style="background:@accentColor"></div>
@@ -1072,13 +1077,10 @@
 
                             <!-- İkon / Görsel -->
                             <div class="bc-card-icon" style="background:@iconBg">
-                                @if (!string.IsNullOrEmpty(b.ImageUrl))
+                                <i class="bi bi-hospital" style="font-size:22px;color:#3B82F6"></i>
+                                @if (!string.IsNullOrWhiteSpace(b.ImageUrl))
                                 {
-                                    @b.ImageUrl
-                                }
-                                else
-                                {
-                                    <i class="bi bi-hospital" style="font-size:22px;color:#3B82F6"></i>
+                                    <img src="@b.ImageUrl" alt="@b.BranchName" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
                                 }
                             </div>
 
@@ -1127,30 +1129,8 @@
                             <span class="bc-occ-pct" style="color:@occColor">@(b.OccupancyRate)%</span>
                         </div>
 
-                        <!-- Doktor avatarları (sayıya göre dinamik) -->
                         <div class="bc-docs-row">
-                            @{
-                                // İlk 3 avatar için placeholder initials (gerçek doktor listesi ayrı endpoint'ten gelebilir)
-                                int avatarCount = Math.Min(b.DoctorCount, 3);
-                                int remaining = b.DoctorCount - avatarCount;
-                                string[] avatarColors = { "#3B82F6", "#60A5FA", "#93C5FD", "#7C3AED", "#10B981", "#F59E0B" };
-                                string avatarColor = avatarColors[i % avatarColors.Length];
-                            }
-
-                            @for (int a = 0; a < avatarCount; a++)
-                            {
-                                <div class="bc-av" style="background:@avatarColors[(i + a) % avatarColors.Length]">
-                                    <i class="bi bi-person-fill" style="font-size:11px"></i>
-                                </div>
-                            }
-
-                            @if (remaining > 0)
-                            {
-                                <div class="bc-av-more">+@remaining</div>
-                            }
-
-                            <span class="bc-docs-lbl">@b.DoctorCount doktor</span>
-
+                            <span class="bc-docs-lbl"><i class="bi bi-people me-1"></i>@b.DoctorCount kayıtlı doktor</span>
                             <div class="bc-rating">
                                 <i class="bi bi-star-fill"></i>@b.Rating.ToString("F1")
                             </div>
@@ -1158,8 +1138,7 @@
                     </div>
 
                     <!-- Doktor listesi expand paneli -->
-                    <!-- Not: Doktor detayları ayrı bir API/endpoint'ten yüklenecekse
-                         BC.loadDoctors(branchId) metodunu kullanın. -->
+                    <!-- Doktor listesi branş genişletme alanında yüklenir. -->
                     <div class="bc-expand" id="bc-exp-@i">
                         <div class="bc-expand-title">Doktorlar</div>
                         <div class="bc-doc-empty" style="text-align:center;padding:16px 0;color:var(--text-muted);font-size:13px">
@@ -1171,14 +1150,22 @@
                     <!-- Card footer -->
                     <div class="bc-card-footer">
                         <button class="bc-btn primary"
-                                onclick="BC.toggleDocs(@i, '@b.BranchId', this)">
+                                type="button"
+                                data-action="toggle-doctors"
+                                data-index="@i"
+                                data-branch-id="@b.BranchId">
                             <i class="bi bi-people"></i> Doktorlar
                         </button>
-                        <a href="/admin/Branch/UpdateBranch/@b.BranchId" class="bc-btn">
+                        <a asp-area="Admin" asp-controller="Branch" asp-action="UpdateBranch" asp-route-id="@b.BranchId" class="bc-btn">
                             <i class="bi bi-pencil"></i> Düzenle
                         </a>
                         <button class="bc-btn danger"
-                                onclick="BC.confirmDelete(@jName, @jId, this)">
+                                type="button"
+                                data-action="confirm-delete"
+                                data-branch-name="@b.BranchName"
+                                data-branch-id="@b.BranchId"
+                                disabled="@(b.DoctorCount > 0 ? "disabled" : null)"
+                                title="@(b.DoctorCount > 0 ? "Önce bu şubeye bağlı doktorları başka şubeye taşıyın." : "Branşı sil")">
                             <i class="bi bi-trash3"></i> Sil
                         </button>
                     </div>
@@ -1187,70 +1174,14 @@
         }
 
     </div><!-- /#bc-grid -->
-    <!-- ── MODALLER ── -->
-    <!-- Düzenle -->
-    <div class="bc-overlay" id="bc-m-edit" onclick="if(event.target===this)BC.close('bc-m-edit')">
-        <div class="bc-modal-box" style="max-width:520px">
-            <div class="bc-modal-header">
-                <div>
-                    <div class="bc-modal-title">
-                        <i class="bi bi-pencil-square me-2" style="color:var(--primary)"></i>Branşı Düzenle
-                    </div>
-                    <div class="bc-modal-subtitle" id="bc-edit-code"></div>
-                </div>
-                <button class="bc-modal-close" onclick="BC.close('bc-m-edit')">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-            </div>
-            <div class="bc-modal-body">
-                <input type="hidden" id="bc-edit-id">
-                <div class="bc-form-group">
-                    <label class="bc-form-label">Branş Adı</label>
-                    <input class="bc-form-control" id="bc-edit-name" placeholder="Örn: Kardiyoloji">
-                </div>
-                <div class="bc-form-group">
-                    <label class="bc-form-label">Açıklama</label>
-                    <textarea class="bc-form-control" id="bc-edit-desc" rows="3"></textarea>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-                    <div>
-                        <label class="bc-form-label">Kategori</label>
-                        <select class="bc-form-control" id="bc-edit-cat">
-                            <option value="dahili">Dahili Tıp</option>
-                            <option value="cerrahi">Cerrahi</option>
-                            <option value="tani">Tanı</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="bc-form-label">Doktor Sayısı</label>
-                        <input class="bc-form-control" type="number" id="bc-edit-docs" min="0">
-                    </div>
-                    <div>
-                        <label class="bc-form-label">Durum</label>
-                        <select class="bc-form-control" id="bc-edit-status">
-                            <option value="true">Aktif</option>
-                            <option value="false">Pasif</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-            <div class="bc-modal-footer">
-                <button class="bc-btn-outline" onclick="BC.close('bc-m-edit')">İptal</button>
-                <button class="bc-btn-primary" onclick="BC.saveEdit()">
-                    <i class="bi bi-floppy"></i> Kaydet
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sil onay -->
-    <div class="bc-overlay" id="bc-m-delete" onclick="if(event.target===this)BC.close('bc-m-delete')">
+    <!-- Silme onay modalı -->
+    <div class="bc-overlay" id="bc-m-delete">
         <div class="bc-modal-box" style="max-width:420px">
             <div class="bc-modal-header">
                 <div class="bc-modal-title" style="color:var(--danger)">
                     <i class="bi bi-exclamation-triangle-fill me-2"></i>Branşı Sil
                 </div>
-                <button class="bc-modal-close" onclick="BC.close('bc-m-delete')">
+                <button class="bc-modal-close" type="button" data-close-modal="bc-m-delete">
                     <i class="bi bi-x-lg"></i>
                 </button>
             </div>
@@ -1261,283 +1192,19 @@
                 </p>
                 <div class="bc-modal-danger-note">
                     <i class="bi bi-info-circle-fill"></i>
-                    Bu işlem geri alınamaz. Branşa ait randevu ve kayıtlar arşive taşınır.
+                    Bu işlem geri alınamaz. Yalnızca bağlı doktoru bulunmayan şubeler silinebilir.
                 </div>
             </div>
             <div class="bc-modal-footer">
-                <button class="bc-btn-outline" onclick="BC.close('bc-m-delete')">Vazgeç</button>
-                <button class="bc-btn-primary" style="background:var(--danger)" onclick="BC.execDelete()">
+                <button class="bc-btn-outline" type="button" data-close-modal="bc-m-delete">Vazgeç</button>
+                <button class="bc-btn-primary" type="button" style="background:var(--danger)" data-action="exec-delete">
                     <i class="bi bi-trash3"></i> Evet, Sil
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Yeni Branş -->
-    <div class="bc-overlay" id="bc-m-add" onclick="if(event.target===this)BC.close('bc-m-add')">
-        <div class="bc-modal-box" style="max-width:440px">
-            <div class="bc-modal-header">
-                <div class="bc-modal-title">
-                    <i class="bi bi-plus-circle me-2" style="color:var(--primary)"></i>Yeni Branş Ekle
-                </div>
-                <button class="bc-modal-close" onclick="BC.close('bc-m-add')">
-                    <i class="bi bi-x-lg"></i>
-                </button>
-            </div>
-            <div class="bc-modal-body" style="text-align:center;padding:36px 24px">
-                <i class="bi bi-layout-text-window-reverse"
-                   style="font-size:44px;color:var(--primary);opacity:.2;display:block;margin-bottom:14px"></i>
-                <div style="font-size:15px;font-weight:700;margin-bottom:6px">Sayfa henüz bağlanmadı</div>
-                <p style="font-size:13px;color:var(--text-muted);line-height:1.7">
-                    Yeni branş ekleme sayfanızı oluşturup<br>bu modal içeriğini kendi formunuzla değiştirin.
-                </p>
-            </div>
-            <div class="bc-modal-footer">
-                <button class="bc-btn-outline" onclick="BC.close('bc-m-add')">Kapat</button>
-                <button class="bc-btn-primary"
-                        onclick="BC.close('bc-m-add');Shell.toast('Ekleme sayfasına yönlendiriliyor...','info','bi-arrow-right-circle')">
-                    <i class="bi bi-box-arrow-up-right"></i> Sayfaya Git
-                </button>
-            </div>
-        </div>
-    </div>
+    <!-- Branch list behavior -->
+    <script src="~/js/admin-branch-list.js" asp-append-version="true"></script>
 
-    <!-- ── PAGE JS ── -->
-    <script>
-        const BC = (() => {
-            let _cat = 'all';
-            let _delName = '';
-            let _delId = '';
-            let _delCard = null;
-
-            /* ─ View ─ */
-            function setView(v) {
-                document.getElementById('bc-grid').classList.toggle('list-mode', v === 'list');
-                document.getElementById('bc-vg').classList.toggle('active', v === 'grid');
-                document.getElementById('bc-vl').classList.toggle('active', v === 'list');
-                if (v === 'list') _closeAllExpand();
-            }
-
-            /* ─ Tab ─ */
-            function setTab(el) {
-                document.querySelectorAll('.bc-tab').forEach(t => t.classList.remove('active'));
-                el.classList.add('active');
-                _cat = el.dataset.cat;
-                filter();
-            }
-
-            /* ─ Filter ─ */
-            function filter() {
-                const q = (document.getElementById('bc-search').value || '').toLowerCase().trim();
-                let n = 0;
-                document.querySelectorAll('#bc-grid .bc-card').forEach(c => {
-                    const show = (_cat === 'all' || c.dataset.cat === _cat)
-                        && (c.dataset.name || '').includes(q);
-                    c.style.display = show ? '' : 'none';
-                    if (show) n++;
-                });
-
-                // Stat sayacını güncelle
-                const cnt = document.getElementById('bc-count');
-                if (cnt) cnt.textContent = n;
-
-                // Empty state
-                let empty = document.getElementById('bc-empty-dyn');
-                if (n === 0 && !empty) {
-                    empty = document.createElement('div');
-                    empty.id = 'bc-empty-dyn';
-                    empty.className = 'bc-empty';
-                    empty.innerHTML = '<i class="bi bi-search"></i>'
-                        + '<div class="bc-empty-title">Sonuç bulunamadı</div>'
-                        + '<div style="font-size:13px">Farklı arama terimi veya kategori deneyin.</div>';
-                    document.getElementById('bc-grid').appendChild(empty);
-                } else if (n > 0 && empty) {
-                    empty.remove();
-                }
-            }
-
-            /* ─ Docs expand ─ */
-            function toggleDocs(i, branchId, btn) {
-                const panel = document.getElementById('bc-exp-' + i);
-                const open = panel.classList.contains('open');
-                _closeAllExpand();
-                if (!open) {
-                    panel.classList.add('open');
-                    btn.innerHTML = '<i class="bi bi-chevron-up"></i> Gizle';
-                    // Doktor listesi zaten yüklenmediyse fetch et
-                    if (!panel.dataset.loaded) {
-                        _loadDoctors(panel, branchId);
-                    }
-                }
-            }
-
-            function _loadDoctors(panel, branchId) {
-                // Gerçek endpoint'inize göre URL'yi güncelleyin
-                // Örnek: /Admin/Branch/GetDoctors?branchId=...
-                fetch(`/Admin/Branch/GetDoctors?branchId=${branchId}`)
-                    .then(r => {
-                        if (!r.ok) throw new Error('HTTP ' + r.status);
-                        return r.json();
-                    })
-                    .then(doctors => {
-                        panel.dataset.loaded = 'true';
-                        if (!doctors || doctors.length === 0) {
-                            panel.innerHTML = '<div class="bc-expand-title">Doktorlar</div>'
-                                + '<div style="text-align:center;padding:16px 0;color:var(--text-muted);font-size:13px">'
-                                + 'Bu branşa kayıtlı doktor bulunamadı.</div>';
-                            return;
-                        }
-
-                        let html = '<div class="bc-expand-title">Doktorlar</div>';
-                        const colors = ['#3B82F6', '#10B981', '#F59E0B', '#7C3AED', '#06B6D4', '#6366F1'];
-                        doctors.forEach((d, idx) => {
-                            const initials = (d.fullName || 'Dr')
-                                .split(' ').filter(Boolean)
-                                .slice(0, 2).map(w => w[0].toUpperCase()).join('');
-                            const color = colors[idx % colors.length];
-                            const avail = d.isAvailable !== false;
-                            const badgeCls = avail ? 'on' : 'off';
-                            const badgeTxt = avail ? 'Müsait' : 'Meşgul';
-                            const btnHtml = avail
-                                ? `<button class="bc-appt-btn" onclick="BC.book('${d.fullName}')"><i class="bi bi-calendar-plus"></i> Randevu</button>`
-                                : `<button class="bc-appt-btn" disabled><i class="bi bi-clock"></i> Dolu</button>`;
-                            html += `<div class="bc-doc-row">
-                                        <div class="bc-doc-av" style="background:${color}">${initials}</div>
-                                        <div>
-                                            <div class="bc-doc-name">${d.fullName || ''}</div>
-                                            <div class="bc-doc-spec">${d.specialty || ''}</div>
-                                        </div>
-                                        <span class="bc-doc-badge ${badgeCls}">${badgeTxt}</span>
-                                        ${btnHtml}
-                                    </div>`;
-                        });
-
-                        panel.innerHTML = html;
-                    })
-                    .catch(() => {
-                        panel.innerHTML = '<div class="bc-expand-title">Doktorlar</div>'
-                            + '<div style="text-align:center;padding:16px 0;color:var(--danger);font-size:13px">'
-                            + '<i class="bi bi-exclamation-circle" style="display:block;margin-bottom:6px"></i>'
-                            + 'Doktorlar yüklenemedi.</div>';
-                    });
-            }
-
-            function _closeAllExpand() {
-                document.querySelectorAll('.bc-expand.open').forEach(p => p.classList.remove('open'));
-                document.querySelectorAll('.bc-btn.primary').forEach(b => {
-                    if (b.textContent.includes('Gizle')) {
-                        b.innerHTML = '<i class="bi bi-people"></i> Doktorlar';
-                    }
-                });
-            }
-
-            /* ─ Appointment ─ */
-            function book(doc) {
-                Shell.toast(`${doc} için randevu talebi oluşturuldu!`, 'success', 'bi-calendar-check');
-            }
-
-            /* ─ Modal helpers ─ */
-            function open(id) {
-                document.getElementById(id).classList.add('show');
-                document.body.style.overflow = 'hidden';
-            }
-            function close(id) {
-                document.getElementById(id).classList.remove('show');
-                document.body.style.overflow = '';
-            }
-
-            /* ─ Add ─ */
-            function openAdd() { open('bc-m-add'); }
-
-            /* ─ Edit ─ */
-            function openEdit(d) {
-                document.getElementById('bc-edit-id').value = d.id || '';
-                document.getElementById('bc-edit-name').value = d.name || '';
-                document.getElementById('bc-edit-desc').value = d.desc || '';
-                document.getElementById('bc-edit-docs').value = d.docs || '';
-                document.getElementById('bc-edit-code').textContent = 'Kod: ' + (d.code || '');
-                document.getElementById('bc-edit-cat').value = d.cat || 'dahili';
-                open('bc-m-edit');
-            }
-
-            function saveEdit() {
-                const n = document.getElementById('bc-edit-name').value.trim();
-                const id = document.getElementById('bc-edit-id').value;
-                if (!n) {
-                    Shell.toast('Branş adı boş olamaz!', 'danger', 'bi-exclamation-circle');
-                    return;
-                }
-
-                // Gerçek API çağrısı için:
-                // fetch('/Admin/Branch/Update', { method:'POST', headers:{'Content-Type':'application/json'},
-                //   body: JSON.stringify({ BranchId: id, BranchName: n, ... }) })
-                // .then(r => r.json()).then(res => { if(res.success) { close('bc-m-edit'); location.reload(); } });
-
-                close('bc-m-edit');
-                Shell.toast(`"${n}" branşı güncellendi.`, 'success', 'bi-check-circle');
-            }
-
-            /* ─ Delete ─ */
-            function confirmDelete(name, id, btn) {
-                _delName = name;
-                _delId = id;
-                _delCard = btn.closest('.bc-card');
-                document.getElementById('bc-del-name').textContent = name;
-                open('bc-m-delete');
-            }
-
-            function execDelete() {
-                close('bc-m-delete');
-
-                fetch(`/admin/Branch/deletebranch/${_delId}`, {
-                    method: 'POST',
-                    redirect: 'manual'
-                })
-                    .then(r => {
-                        if (r.ok || r.type === 'opaqueredirect') {
-                            _removeCard();
-                            Shell.toast(`"${_delName}" branşı silindi.`, 'danger', 'bi-trash3');
-                        } else {
-                            Shell.toast('Silme işlemi başarısız.', 'warning', 'bi-exclamation-circle');
-                        }
-                    })
-                    .catch(err => {
-                        Shell.toast('Bir hata oluştu.', 'danger', 'bi-x-circle');
-                    });
-            }
-
-            function _removeCard() {
-                if (_delCard) {
-                    _delCard.style.transition = 'opacity .3s ease, transform .3s ease';
-                    _delCard.style.opacity = '0';
-                    _delCard.style.transform = 'scale(.94)';
-                    setTimeout(() => { _delCard?.remove(); _delCard = null; filter(); }, 320);
-                }
-            }
-
-            /* ─ Export ─ */
-            function exportList() {
-                // Gerçek export endpoint'i:
-                // window.location.href = '/Admin/Branch/Export';
-                Shell.toast('Branş listesi Excel olarak hazırlanıyor...', 'info', 'bi-file-earmark-spreadsheet');
-            }
-
-            /* ─ ESC ─ */
-            document.addEventListener('keydown', e => {
-                if (e.key === 'Escape')
-                    document.querySelectorAll('.bc-overlay.show').forEach(m => close(m.id));
-            });
-
-            /* ─ Topbar başlığını güncelle ─ */
-            if (typeof Shell !== 'undefined' && Shell.setPage)
-                Shell.setPage('Branşlar', 'Admin Paneli / Klinik / Branşlar');
-
-            return {
-                setView, setTab, filter, toggleDocs,
-                book, openAdd, openEdit, saveEdit,
-                confirmDelete, execDelete, exportList, close
-            };
-        })();
-    </script>
-
-</main> *@
+</main> 

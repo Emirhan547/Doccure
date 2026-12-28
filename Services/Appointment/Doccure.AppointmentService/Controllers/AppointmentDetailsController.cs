@@ -13,27 +13,21 @@ namespace Doccure.AppointmentService.Controllers;
 public sealed class AppointmentDetailsController(ISender sender) : ControllerBase
 {
     [HttpPost]
-    public async Task<IActionResult> CreateAppointmentDetail(
-        [FromBody] CreateAppointmentDetailCommand command,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> CreateAppointmentDetail([FromBody] CreateAppointmentDetailCommand command,CancellationToken cancellationToken)
     {
         await sender.Send(command, cancellationToken);
         return Ok("Ekleme başarılı");
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAppointmentDetail(
-        [FromQuery] int id,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> GetAppointmentDetail([FromQuery] int id,CancellationToken cancellationToken)
     {
         var detail = await sender.Send(new GetAppointmentDetailQuery(id), cancellationToken);
         return detail is null ? NotFound() : Ok(detail);
     }
 
     [HttpPut]
-    public async Task<IActionResult> UpdateAppointmentDetail(
-        [FromBody] UpdateAppointmentDetailCommand command,
-        CancellationToken cancellationToken)
+    public async Task<IActionResult> UpdateAppointmentDetail([FromBody] UpdateAppointmentDetailCommand command,CancellationToken cancellationToken)
     {
         await sender.Send(command, cancellationToken);
         return Ok("Güncelleme başarılı");

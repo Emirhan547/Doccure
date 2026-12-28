@@ -1,0 +1,85 @@
+﻿@model Doccure.WebUI.ViewModels.DoctorPatients.DoctorPatientIndexViewModel
+@{
+    ViewData["Title"] = "Hastalarım";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<div class="doctor-patient-page">
+    <header class="doctor-content-heading">
+        <div>
+            <span class="doctor-content-eyebrow">HEKİM ÇALIŞMA ALANI</span>
+            <h1>Hastalarım</h1>
+            <p>Randevu oluşturduğunuz ve takip ettiğiniz hastaların kayıtları.</p>
+        </div>
+        <div class="doctor-heading-count">
+            <span>Listelenen hasta</span>
+            <strong>@Model.Patients.Count</strong>
+        </div>
+    </header>
+
+    <section class="doctor-patient-toolbar">
+        <form asp-controller="DoctorPatients" asp-action="Index" method="get" class="doctor-patient-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
+            <input type="search" name="q" value="@Model.SearchTerm" placeholder="Hasta adı, e-posta veya telefon ara" aria-label="Hasta ara" />
+            @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+            {
+                <a asp-action="Index" class="doctor-search-clear">Temizle</a>
+            }
+            <button type="submit">Ara</button>
+        </form>
+        <span class="doctor-patient-toolbar-note">Yalnızca size bağlı hastalar görüntülenir.</span>
+    </section>
+
+    @if (Model.Patients.Count == 0)
+    {
+        <section class="doctor-patient-empty">
+            <span class="doctor-patient-empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M17 8h4M19 6v4" /></svg></span>
+            <h2>@(string.IsNullOrWhiteSpace(Model.SearchTerm) ? "Henüz hastanız bulunmuyor" : "Aramanızla eşleşen hasta bulunamadı")</h2>
+            <p>@(string.IsNullOrWhiteSpace(Model.SearchTerm) ? "Size atanmış bir randevu oluştuğunda ilgili hasta burada listelenecek." : "Farklı bir ad, e-posta veya telefon numarasıyla aramayı deneyin.")</p>
+            @if (!string.IsNullOrWhiteSpace(Model.SearchTerm))
+            {
+                <a asp-action="Index" class="doctor-button-secondary">Tüm hastaları göster</a>
+            }
+        </section>
+    }
+    else
+    {
+        <section class="doctor-patient-grid" aria-label="Hasta listesi">
+            @foreach (var patient in Model.Patients)
+            {
+                var fullName = string.IsNullOrWhiteSpace(patient.FullName) ? "Hasta" : patient.FullName;
+                var initials = string.Concat(fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
+                <article class="doctor-patient-card">
+                    <div class="doctor-patient-card-head">
+                        @if (!string.IsNullOrWhiteSpace(patient.ImageUrl))
+                        {
+                            <img class="doctor-patient-avatar" src="@patient.ImageUrl" alt="@fullName" />
+                        }
+                        else
+                        {
+                            <span class="doctor-patient-avatar doctor-patient-avatar-fallback">@initials</span>
+                        }
+                        <div class="doctor-patient-card-identity">
+                            <h2>@fullName</h2>
+                            <span>@(patient.Email ?? "E-posta bilgisi yok")</span>
+                        </div>
+                        <span class="doctor-patient-status-dot" title="Aktif hasta"></span>
+                    </div>
+                    <div class="doctor-patient-card-contact">
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.4 4-2 1.5a15 15 0 0 0 6.1 6.1l1.5-2 4 1.4v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" /></svg>@(patient.PhoneNumber ?? "Telefon bilgisi yok")</span>
+                        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" /><circle cx="12" cy="9" r="2.2" /></svg>@(patient.City ?? "Şehir bilgisi yok")</span>
+                    </div>
+                    <div class="doctor-patient-card-stats">
+                        <div><strong>@patient.AppointmentCount</strong><span>Randevu</span></div>
+                        <div><strong>@(patient.LastAppointmentDate?.ToString("dd.MM.yyyy", culture) ?? "—")</strong><span>Son randevu</span></div>
+                        <div><strong>@(string.IsNullOrWhiteSpace(patient.BloodGroup) ? "—" : patient.BloodGroup)</strong><span>Kan grubu</span></div>
+                    </div>
+                    <div class="doctor-patient-card-footer">
+                        <span>Hasta kaydı</span>
+                        <a asp-action="Details" asp-route-appUserId="@patient.AppUserId">Hasta dosyasını aç <span aria-hidden="true">→</span></a>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+</div>

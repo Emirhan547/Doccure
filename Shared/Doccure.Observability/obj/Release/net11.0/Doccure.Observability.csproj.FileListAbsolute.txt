@@ -1,0 +1,14 @@
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\bin\Release\net11.0\Doccure.Observability.deps.json
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\bin\Release\net11.0\Doccure.Observability.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\bin\Release\net11.0\Doccure.Observability.pdb
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.csproj.AssemblyReference.cache
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.AssemblyInfoInputs.cache
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.AssemblyInfo.cs
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.csproj.CoreCompileInputs.cache
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.sourcelink.json
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\refint\Doccure.Observability.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure.Observability.pdb
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\ref\Doccure.Observability.dll
+C:\Users\W11\source\repos\Doccure\Shared\Doccure.Observability\obj\Release\net11.0\Doccure..9054AD04.Up2Date

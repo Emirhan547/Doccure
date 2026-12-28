@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "FfpImhZziJY=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\W11\\source\\repos\\Doccure\\Shared\\Doccure.Caching\\Doccure.Caching.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\W11\\.nuget\\packages\\respite\\4.0.196-alpha\\respite.4.0.196-alpha.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\stackexchange.redis\\4.0.196-alpha\\stackexchange.redis.4.0.196-alpha.nupkg.sha512",
+    "C:\\Users\\W11\\.nuget\\packages\\system.io.hashing\\10.0.13\\system.io.hashing.10.0.13.nupkg.sha512"
+  ],
+  "logs": []
+}

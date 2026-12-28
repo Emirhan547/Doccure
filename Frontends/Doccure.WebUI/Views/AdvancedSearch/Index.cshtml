@@ -1,777 +1,251 @@
 ﻿@{
-    Layout = null;
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Doktor Bul";
+    var initialQuery = ViewBag.InitialQuery as string ?? string.Empty;
+    var initialCity = ViewBag.InitialCity as string ?? string.Empty;
+    var isPatient = User.Identity?.IsAuthenticated == true && User.IsInRole("Patient");
+    var isAdmin = User.Identity?.IsAuthenticated == true && User.IsInRole("Admin");
 }
 
-<!DOCTYPE html>
-<html lang="en">
-
-@await Component.InvokeAsync("_ElasticHeadComponentPartial")
-
-<body>
-
-    <!-- ============================================================
-         BREADCRUMB
-         ============================================================ -->
-    <div class="page-breadcrumb">
-        <div class="container">
-            <h1 class="font-head">Find Doctors</h1>
-            <div class="crumb">
-                <a href="#">Home</a>
-                <span class="sep">/</span>
-                Find Doctors
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-8 col-12">
+                <nav aria-label="breadcrumb" class="page-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Doktor Bul</li>
+                    </ol>
+                </nav>
+                <h2 class="breadcrumb-title">Size uygun doktoru bulun</h2>
+            </div>
+            <div class="col-md-4 col-12 d-md-block d-none text-md-right">
+                <span class="text-muted"><i class="fas fa-user-md mr-1"></i> Doccure Doktor Rehberi</span>
             </div>
         </div>
     </div>
-
-
-    <!-- ============================================================
-         SEARCH HERO
-         ============================================================ -->
-    <section class="search-hero">
-        <div class="container">
-
-            <h2 class="font-head">
-                Find the right doctor for your needs
-            </h2>
-
-            <p class="sub">
-                Search doctors, specialties, branches and locations.
-            </p>
-
-            <div class="search-shell">
-
-                <div class="search-box">
-
-                    <span class="lead">
-                        <i class="bi bi-search"></i>
-                    </span>
-
-                    <input id="searchInput"
-                           type="text"
-                           autocomplete="off"
-                           placeholder="Search doctor, specialty, branch or location...">
-
-                    <button class="btn-go"
-                            id="searchBtn">
-
-                        <i class="bi bi-search"></i>
-                        Search
-
-                    </button>
-
-                </div>
-
-                <div class="autocomplete"
-                     id="autocomplete">
-                </div>
-
-            </div>
-
-        </div>
-    </section>
-
-
-    <!-- ============================================================
-         CATEGORY TABS
-         ============================================================ -->
-    <div class="cat-tabs-wrap">
-
-        <div class="container">
-
-            <div class="cat-tabs"
-                 id="catTabs">
-
-                <button class="cat-tab active"
-                        data-tab="doctors">
-
-                    <i class="bi bi-person-badge"></i>
-                    Doctors
-
-                </button>
-
-                <button class="cat-tab"
-                        data-tab="specialties">
-
-                    <i class="bi bi-heart-pulse"></i>
-                    Specialties
-
-                </button>
-
-                <button class="cat-tab"
-                        data-tab="branches">
-
-                    <i class="bi bi-hospital"></i>
-                    Branches
-
-                </button>
-
-                <button class="cat-tab"
-                        data-tab="locations">
-
-                    <i class="bi bi-geo-alt"></i>
-                    Locations
-
-                </button>
-
-                <button class="cat-tab"
-                        data-tab="treatments">
-
-                    <i class="bi bi-clipboard2-pulse"></i>
-                    Treatments
-
-                </button>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ============================================================
-         QUICK DISCOVERY
-         ============================================================ -->
-    <div class="discovery">
-
-        <div class="container">
-
-            <div class="chip-row"
-                 id="specChips">
-
-                <span class="d-label">
-                    Popular searches
-                </span>
-
-            </div>
-
-            <div class="chip-row"
-                 id="locChips">
-
-                <span class="d-label">
-                    Popular locations
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ============================================================
-         MAIN
-         ============================================================ -->
-    <div class="main-wrap">
-
-        <div class="container">
-
-
-            <!-- ====================================================
-                 INSIGHT STRIP
-                 ==================================================== -->
-            <div class="insight-strip"
-                 id="insightStrip">
-
-                <div class="ins">
-
-                    <i class="bi bi-activity"></i>
-
-                    Most searched this week:
-
-                    <b class="hot">
-                        Cardiology · Dermatology · Pediatrics
-                    </b>
-
-                </div>
-
-                <div class="ins">
-
-                    <i class="bi bi-geo-alt-fill"></i>
-
-                    Top locations:
-
-                    <b class="hot">
-                        Istanbul · Ankara · Izmir
-                    </b>
-
-                </div>
-
-            </div>
-
-
-            <div class="row g-4">
-
-
-                <!-- =================================================
-                     FILTER PANEL
-                     ================================================= -->
-                <div class="col-lg-3 filter-col"
-                     id="filterCol">
-
-                    <div class="filter-card">
-
-
-                        <div class="filter-head">
-
-                            <h3 class="font-head">
-
-                                <i class="bi bi-sliders"></i>
-                                Filter Doctors
-
-                            </h3>
-
-                            <button class="btn-clear"
-                                    id="clearBtn">
-
-                                <i class="bi bi-arrow-counterclockwise"></i>
-                                Clear Filters
-
-                            </button>
-
+</div>
+
+<div class="content">
+    <div class="container-fluid">
+        <div class="card mb-4">
+            <div class="card-body">
+                <form id="doctorSearchForm" class="row align-items-end" autocomplete="off" data-is-patient="@isPatient.ToString().ToLowerInvariant()" data-is-admin="@isAdmin.ToString().ToLowerInvariant()">
+                    <div class="col-lg-5 col-md-5">
+                        <div class="form-group mb-md-0">
+                            <label for="searchInput">Doktor, uzmanlık veya kurum</label>
+                            <div class="position-relative">
+                                <input id="searchInput" type="search" class="form-control" value="@initialQuery" placeholder="Doktor adı veya uzmanlık alanı yazın" aria-label="Doktor ara" />
+                                <div id="autocomplete" class="doccure-search-autocomplete" hidden></div>
+                            </div>
                         </div>
-
-
-                        <!-- CITY -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Location
-                            </div>
-
-                            <select class="form-select"
-                                    id="fLocation">
-
-                                <option value="">
-                                    All locations
-                                </option>
-
-                                <option value="Istanbul">
-                                    Istanbul
-                                </option>
-
-                                <option value="Ankara">
-                                    Ankara
-                                </option>
-
-                                <option value="Izmir">
-                                    Izmir
-                                </option>
-
-                                <option value="Bursa">
-                                    Bursa
-                                </option>
-
-                                <option value="Antalya">
-                                    Antalya
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- SPECIALTY -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Specialty
-                            </div>
-
-                            <div id="specFilterList">
-                            </div>
-
-                            <button class="show-more"
-                                    id="specShowMore">
-
-                                Show more
-
-                            </button>
-
-                        </div>
-
-
-                        <!-- BRANCH - FUTURE BACKEND FILTER -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Branch
-                            </div>
-
-                            <select class="form-select"
-                                    id="fBranch"
-                                    disabled>
-
-                                <option value="">
-                                    All branches
-                                </option>
-
-                                <option>
-                                    Doccure Ataşehir
-                                </option>
-
-                                <option>
-                                    Doccure Kadıköy
-                                </option>
-
-                                <option>
-                                    Doccure Beşiktaş
-                                </option>
-
-                                <option>
-                                    Doccure Çankaya
-                                </option>
-
-                                <option>
-                                    Doccure Bornova
-                                </option>
-
-                                <option>
-                                    Doccure Nilüfer
-                                </option>
-
-                                <option>
-                                    Doccure Lara
-                                </option>
-
-                            </select>
-
-                            <div class="future-note">
-                                Branch filtering will be available soon.
-                            </div>
-
-                        </div>
-
-
-                        <!-- MINIMUM RATING -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Minimum Rating
-                            </div>
-
-                            <div class="rating-opts">
-
-                                <label class="rating-opt">
-
-                                    <input type="radio"
-                                           name="rating"
-                                           value=""
-                                           checked>
-
-                                    Any rating
-
-                                </label>
-
-                                <label class="rating-opt">
-
-                                    <input type="radio"
-                                           name="rating"
-                                           value="4.5">
-
-                                    <span class="stars">
-                                        ★★★★★
-                                    </span>
-
-                                    4.5+
-
-                                </label>
-
-                                <label class="rating-opt">
-
-                                    <input type="radio"
-                                           name="rating"
-                                           value="4.0">
-
-                                    <span class="stars">
-                                        ★★★★
-                                    </span>
-
-                                    4.0+
-
-                                </label>
-
-                                <label class="rating-opt">
-
-                                    <input type="radio"
-                                           name="rating"
-                                           value="3.5">
-
-                                    <span class="stars">
-                                        ★★★
-                                    </span>
-
-                                    3.5+
-
-                                </label>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- AVAILABILITY -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Availability
-                            </div>
-
-                            <div class="form-check">
-
-                                <input class="form-check-input"
-                                       type="checkbox"
-                                       id="fAvailable">
-
-                                <label class="form-check-label"
-                                       for="fAvailable">
-
-                                    Available doctors only
-
-                                </label>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- EXPERIENCE -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Experience
-                            </div>
-
-                            <select class="form-select"
-                                    id="fExperience">
-
-                                <option value="">
-                                    Any experience
-                                </option>
-
-                                <option value="5">
-                                    5+ years
-                                </option>
-
-                                <option value="10">
-                                    10+ years
-                                </option>
-
-                                <option value="15">
-                                    15+ years
-                                </option>
-
-                                <option value="20">
-                                    20+ years
-                                </option>
-
-                            </select>
-
-                        </div>
-
-
-                        <!-- FUTURE: GENDER -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Gender
-                            </div>
-
-                            <select class="form-select"
-                                    id="fGender"
-                                    disabled>
-
-                                <option value="">
-                                    Any
-                                </option>
-
-                                <option>
-                                    Male
-                                </option>
-
-                                <option>
-                                    Female
-                                </option>
-
-                            </select>
-
-                            <div class="future-note">
-                                Optional future filter
-                            </div>
-
-                        </div>
-
-
-                        <!-- FUTURE: LANGUAGE -->
-                        <div class="f-group">
-
-                            <div class="f-title">
-                                Language
-                            </div>
-
-                            <select class="form-select"
-                                    id="fLanguage"
-                                    disabled>
-
-                                <option value="">
-                                    Any language
-                                </option>
-
-                                <option>
-                                    Turkish
-                                </option>
-
-                                <option>
-                                    English
-                                </option>
-
-                                <option>
-                                    German
-                                </option>
-
-                                <option>
-                                    Arabic
-                                </option>
-
-                            </select>
-
-                            <div class="future-note">
-                                Optional future filter
-                            </div>
-
-                        </div>
-
                     </div>
-
-                </div>
-
-
-                <!-- =================================================
-                     RESULTS
-                     ================================================= -->
-                <div class="col-lg-9">
-
-
-                    <!-- TOOLBAR -->
-                    <div class="results-toolbar">
-
-                        <div class="count-txt"
-                             id="toolbarCount">
-
-                            Loading doctors...
-
+                    <div class="col-lg-4 col-md-4">
+                        <div class="form-group mb-md-0">
+                            <label for="fLocation">Şehir</label>
+                            <select id="fLocation" class="form-control">
+                                <option value="">Tüm şehirler</option>
+                            </select>
                         </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 mt-3 mt-md-0">
+                        <button id="searchBtn" type="button" class="btn btn-primary btn-block"><i class="fas fa-search mr-1"></i> Doktor Ara</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
+        <div id="insightStrip" class="alert alert-light border d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <span><i class="fas fa-heartbeat text-primary mr-2"></i> Uzmanlık alanları: <strong class="hot">Yükleniyor...</strong></span>
+            <span><i class="fas fa-map-marker-alt text-primary mr-2"></i> Şehirler: <strong class="hot">Yükleniyor...</strong></span>
+        </div>
 
-                        <div class="d-flex align-items-center gap-2">
+        <div class="row">
+            <div class="col-md-12 col-lg-4 col-xl-3 theiaStickySidebar" id="filterCol">
+                <div class="card search-filter">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="card-title mb-0">Doktorları Filtrele</h4>
+                        <button id="clearBtn" type="button" class="btn btn-sm btn-link p-0">Temizle</button>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-widget">
+                            <h4>Uzmanlık Alanı</h4>
+                            <div id="specFilterList" class="doccure-speciality-filter">
+                                <span class="text-muted small">Uzmanlıklar yükleniyor...</span>
+                            </div>
+                            <button id="specShowMore" type="button" class="btn btn-link btn-sm p-0 mt-2" hidden>Daha fazla göster</button>
+                        </div>
+                        <div class="filter-widget">
+                            <h4>Minimum Puan</h4>
+                            <div class="custom_check"><input type="radio" name="rating" id="ratingAny" value="" checked /><label for="ratingAny">Tüm puanlar</label></div>
+                            <div class="custom_check"><input type="radio" name="rating" id="rating4" value="4" /><label for="rating4">4.0 ve üzeri</label></div>
+                            <div class="custom_check"><input type="radio" name="rating" id="rating45" value="4.5" /><label for="rating45">4.5 ve üzeri</label></div>
+                        </div>
+                        <div class="filter-widget">
+                            <h4>Deneyim</h4>
+                            <select id="fExperience" class="form-control">
+                                <option value="">Tüm deneyim seviyeleri</option>
+                                <option value="2">En az 2 yıl</option>
+                                <option value="5">En az 5 yıl</option>
+                                <option value="10">En az 10 yıl</option>
+                            </select>
+                        </div>
+                        <div class="filter-widget">
+                            <div class="custom_check">
+                                <input type="checkbox" id="fAvailable" />
+                                <label for="fAvailable">Randevuya uygun doktorlar</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-
-                            <button class="btn btn-light btn-sm filter-toggle-mobile"
-                                    id="mobileFilterBtn">
-
-                                <i class="bi bi-sliders"></i>
-                                Filters
-
-                            </button>
-
-
-                            <div class="sort-wrap">
-
-                                <i class="bi bi-sort-down"></i>
-
-                                <span>
-                                    Sort by
-                                </span>
-
-                                <select class="form-select form-select-sm"
-                                        id="sortSelect">
-
-                                    <option value="score">
-                                        Best Match
-                                    </option>
-
-                                    <option value="rating">
-                                        Highest Rated
-                                    </option>
-
-                                    <option value="experience">
-                                        Most Experienced
-                                    </option>
-
-                                    <option value="name">
-                                        Name A–Z
-                                    </option>
-
+            <div class="col-md-12 col-lg-8 col-xl-9">
+                <div class="row align-items-center mb-3">
+                    <div class="col-md-7 col-12"><div id="toolbarCount" class="text-muted">Doktorlar yükleniyor...</div></div>
+                    <div class="col-md-5 col-12 mt-2 mt-md-0">
+                        <div class="sort-by justify-content-md-end">
+                            <span class="sort-title">Sıralama</span>
+                            <span class="sortby-fliter">
+                                <select id="sortSelect" class="select">
+                                    <option value="score">Önerilen</option>
+                                    <option value="rating">En yüksek puan</option>
+                                    <option value="name">Ada göre</option>
                                 </select>
-
-                            </div>
-
+                            </span>
                         </div>
-
                     </div>
-
-
-                    <!-- ACTIVE FILTERS -->
-                    <div class="active-chips"
-                         id="activeChips">
-                    </div>
-
-
-                    <!-- REAL ELASTICSEARCH RESULTS -->
-                    <div id="resultsArea">
-                    </div>
-
-
-                    <!-- REAL PAGINATION -->
-                    <div class="pager"
-                         id="pager">
-                    </div>
-
-
-                    <!-- =================================================
-                         POPULAR SPECIALTIES
-                         ================================================= -->
-                    <div class="discovery-section">
-
-                        <div class="section-head">
-
-                            <div>
-
-                                <h3 class="section-title font-head">
-                                    Popular Specialties
-                                </h3>
-
-                                <p class="section-sub">
-                                    Browse doctors by the most searched areas of care
-                                </p>
-
-                            </div>
-
-                            <a href="#"
-                               class="link-all">
-
-                                View all specialties
-
-                            </a>
-
-                        </div>
-
-                        <div class="mini-grid spec-grid"
-                             id="specialtyGrid">
-                        </div>
-
-                    </div>
-
-
-                    <!-- =================================================
-                         POPULAR LOCATIONS
-                         ================================================= -->
-                    <div class="discovery-section">
-
-                        <div class="section-head">
-
-                            <div>
-
-                                <h3 class="section-title font-head">
-                                    Popular Locations
-                                </h3>
-
-                                <p class="section-sub">
-                                    Find trusted doctors across our network cities
-                                </p>
-
-                            </div>
-
-                            <a href="#"
-                               class="link-all">
-
-                                View all locations
-
-                            </a>
-
-                        </div>
-
-                        <div class="mini-grid loc-grid"
-                             id="locationGrid">
-                        </div>
-
-                    </div>
-
-
-                    <!-- =================================================
-                         FEATURED BRANCHES
-                         ================================================= -->
-                    <div class="discovery-section">
-
-                        <div class="section-head">
-
-                            <div>
-
-                                <h3 class="section-title font-head">
-                                    Featured Branches
-                                </h3>
-
-                                <p class="section-sub">
-                                    Our hospitals and clinics near you
-                                </p>
-
-                            </div>
-
-                            <a href="#"
-                               class="link-all">
-
-                                View all branches
-
-                            </a>
-
-                        </div>
-
-                        <div class="mini-grid branch-grid"
-                             id="branchGrid">
-                        </div>
-
-                    </div>
-
                 </div>
 
+                <div id="activeChips" class="mb-3" aria-live="polite"></div>
+                <div id="resultsArea" aria-live="polite">
+                    <div class="card"><div class="card-body text-center py-5"><i class="fas fa-spinner fa-spin fa-2x text-primary"></i><p class="mt-3 mb-0">Doktorlar yükleniyor...</p></div></div>
+                </div>
+                <nav id="pager" aria-label="Doktor sonuç sayfaları" class="mt-4"></nav>
             </div>
-
         </div>
-
     </div>
+</div>
 
+@section Styles {
+    <style>
+        .doccure-search-autocomplete {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            box-shadow: 0 8px 22px rgba(0,0,0,.12);
+            max-height: 320px;
+            overflow: auto
+        }
 
-    <!-- ============================================================
-         MOBILE FILTER OFFCANVAS
-         ============================================================ -->
-    <div class="offcanvas offcanvas-start"
-         tabindex="-1"
-         id="filterOffcanvas">
+            .doccure-search-autocomplete[hidden] {
+                display: none
+            }
 
-        <div class="offcanvas-header">
+            .doccure-search-autocomplete button {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+                padding: 10px 14px;
+                border: 0;
+                background: #fff;
+                text-align: left
+            }
 
-            <h5 class="offcanvas-title font-head">
+                .doccure-search-autocomplete button:hover, .doccure-search-autocomplete button:focus {
+                    background: #f5f7fa
+                }
 
-                <i class="bi bi-sliders"></i>
-                Filter Doctors
+            .doccure-search-autocomplete img {
+                width: 42px;
+                height: 42px;
+                border-radius: 50%;
+                object-fit: cover
+            }
 
-            </h5>
+        .doccure-speciality-filter .custom_check {
+            margin-bottom: 9px
+        }
 
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="offcanvas">
-            </button>
+        .doccure-speciality-filter .spec-hidden {
+            display: none
+        }
 
-        </div>
+        .doccure-filter-chip {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 7px 7px 0;
+            padding: 5px 10px;
+            border-radius: 18px;
+            background: #eef5fb;
+            color: #15558d;
+            font-size: 12px
+        }
 
-        <div class="offcanvas-body"
-             id="offcanvasBody">
-        </div>
+            .doccure-filter-chip button {
+                border: 0;
+                background: transparent;
+                color: inherit;
+                margin-left: 6px;
+                padding: 0
+            }
 
-    </div>
+        .doccure-result-empty {
+            padding: 42px 20px;
+            text-align: center
+        }
 
+            .doccure-result-empty i {
+                font-size: 38px;
+                color: #9aa8b5;
+                margin-bottom: 12px
+            }
 
-    @await Component.InvokeAsync("_ElasticScriptComponentPartial")
+            .doccure-result-empty h4 {
+                margin-bottom: 8px
+            }
 
-</body>
+        .doccure-result-card .doctor-img img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px
+        }
 
-</html>
+        .doccure-result-card .doc-info-right {
+            min-width: 185px
+        }
+
+        .doccure-result-card .doc-info-cont {
+            min-width: 0
+        }
+
+        .doccure-result-card .doc-name {
+            overflow-wrap: anywhere
+        }
+
+        @@media(max-width:767px) {
+            .doccure-result-card .doc-info-left {
+                display: block
+            }
+
+            .doccure-result-card .doctor-img {
+                margin-bottom: 14px
+            }
+
+            .doccure-result-card .doc-info-right {
+                margin-top: 18px
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="~/js/elastic-search.js" asp-append-version="true"></script>
+}

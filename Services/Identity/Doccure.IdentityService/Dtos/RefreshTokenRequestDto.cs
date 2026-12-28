@@ -1,7 +1,6 @@
-﻿namespace Doccure.IdentityService.Dtos
+﻿namespace Doccure.IdentityService.Dtos;
+
+public sealed class RefreshTokenRequestDto
 {
-    public sealed class RefreshTokenRequestDto
-    {
-        public string RefreshToken { get; set; } = string.Empty;
-    }
+    public string RefreshToken { get; set; } = string.Empty;
 }

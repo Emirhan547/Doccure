@@ -1,50 +1,105 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@inject IConfiguration Configuration
+@{
+    var gatewayBaseUrl = Configuration["ApiGateway:BaseUrl"];
+    var queueHubUrl = string.IsNullOrWhiteSpace(gatewayBaseUrl)
+        ? string.Empty
+        : new Uri(new Uri(gatewayBaseUrl, UriKind.Absolute), "queueHub").ToString();
+    var realtimeEnabled = User.Identity?.IsAuthenticated == true &&
+        (User.IsInRole("Admin") || User.IsInRole("Doctor") || User.IsInRole("Patient"));
+}
+<!DOCTYPE html>
+<html lang="tr">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Doccure.WebUI</title>
+    <title>@ViewData["Title"] - Doccure</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Doccure.WebUI.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Doccure.WebUI</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">Doccure</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Product" asp-action="ProductList">Ürünler</a></li>
+                        @if (User.IsInRole("Doctor") || User.IsInRole("Patient"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Panelim</a></li>
+                        }
+                        @if (User.IsInRole("Patient") || User.IsInRole("Doctor") || User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Appointment" asp-action="Index">Randevular</a></li>
+                        }
+                        @if (User.IsInRole("Patient"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Prescription" asp-action="Index">Reçetelerim</a></li>
+                        }
+                        @if (User.IsInRole("Doctor"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Queue" asp-action="Index">Sıra Yönetimi</a></li>
+                        }
+                        @if (User.IsInRole("Patient"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Cart" asp-action="Index">Sepetim</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="MyOrders">Siparişlerim</a></li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Home" asp-action="Index">Yönetim Paneli</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="OrderList">Siparişler</a></li>
+                        }
                     </ul>
+                    <div class="d-flex align-items-center gap-2">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <span class="small text-muted d-none d-md-inline">@User.Identity.Name</span>
+                            <form asp-controller="Login" asp-action="SignOut" method="post"><button type="submit" class="btn btn-outline-secondary btn-sm">Çıkış</button></form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Login" asp-action="SignIn" class="btn btn-primary btn-sm">Giriş Yap</a>
+                            <a asp-controller="Register" asp-action="SignUp" class="btn btn-outline-primary btn-sm">Kayıt Ol</a>
+                        }
+                    </div>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Doccure.WebUI - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <main role="main" class="pb-4">
+        <partial name="_FlashMessages" />
+        @RenderBody()
+    </main>
+    @if (realtimeEnabled)
+    {
+        <div id="doccureRealtimeRoot"
+             data-hub-url="@queueHubUrl"
+             data-token-url="@Url.Content("~/Notifications/HubAccessToken")"></div>
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+            <div id="doccureRealtimeToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body" id="doccureRealtimeToastText">Canlı bildirim</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button>
+                </div>
+            </div>
         </div>
-    </footer>
+    }
+    <footer class="border-top text-muted py-3"><div class="container small">© @DateTime.Now.Year Doccure</div></footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    @if (realtimeEnabled)
+    {
+        <script src="https://unpkg.com/%40microsoft/signalr@11.0.0/dist/browser/signalr.min.js"></script>
+        <script src="~/js/realtime-notifications.js" asp-append-version="true"></script>
+    }
     @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/form-loading.js" asp-append-version="true"></script>
 </body>
 </html>

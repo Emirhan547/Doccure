@@ -1,0 +1,46 @@
+﻿@model List<Doccure.WebUI.Dtos.AdvancedSearchDtos.PublicSearchAggregationBucketDto>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Şehirlere Göre Doktorlar";
+}
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb" class="page-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Şehirler</li>
+            </ol>
+        </nav>
+        <h2 class="breadcrumb-title">Şehre Göre Doktor Bulun</h2>
+    </div>
+</div>
+<div class="content">
+    <div class="container-fluid">
+        <div class="section-header">
+            <h2>Doktor Bulunan Şehirler</h2>
+            <p class="sub-title ml-0">Arama indeksinde doktor profili bulunan şehirleri seçerek sonuçları daraltın.</p>
+        </div>
+        @if (ViewBag.ApiError is string apiError)
+        {
+            <div class="alert alert-warning" role="alert">@apiError</div>
+        }
+        else if (Model.Count == 0)
+        {
+            <div class="alert alert-info">Henüz şehir bilgisi bulunmuyor.</div>
+        }
+        <div class="row">
+            @foreach (var city in Model)
+            {
+                <div class="col-sm-6 col-md-4 col-lg-3 mb-3">
+                    <a class="card h-100 text-center" asp-controller="AdvancedSearch" asp-action="Index" asp-route-city="@city.Name">
+                        <div class="card-body">
+                            <i class="fas fa-map-marker-alt fa-2x text-primary mb-3" aria-hidden="true"></i>
+                            <h3 class="h5 mb-1">@city.Name</h3>
+                            <span class="text-muted">@city.Count doktor</span>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

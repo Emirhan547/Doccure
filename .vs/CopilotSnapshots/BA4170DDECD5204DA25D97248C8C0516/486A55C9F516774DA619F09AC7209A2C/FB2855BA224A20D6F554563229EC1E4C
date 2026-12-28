@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+		<PackageReference Include="NSubstitute" Version="6.2.0" />
+		<PackageReference Include="Testcontainers.MsSql" Version="4.17.0" />
+		<PackageReference Include="Testcontainers.RabbitMq" Version="4.17.0" />
+		<PackageReference Include="xunit.v3" Version="4.0.4" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../../Services/Appointment/Doccure.Appointment.Application/Doccure.Appointment.Application.csproj" />
+		<ProjectReference Include="../../Services/Appointment/Doccure.Appointment.Infrastructure/Doccure.Appointment.Infrastructure.csproj" />
+		<ProjectReference Include="../../Services/Queue/Doccure.QueueService/Doccure.QueueService.csproj" />
+	</ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

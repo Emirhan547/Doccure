@@ -2,15 +2,13 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Doccure.IdentityService.Context
-{
-    public class DoccureContext : IdentityDbContext<AppUser>
-    {
-        public DoccureContext(DbContextOptions<DoccureContext> options) : base(options)
-        {
-        }
+namespace Doccure.IdentityService.Context;
 
-       
+public class DoccureContext : IdentityDbContext<AppUser>
+{
+    public DoccureContext(DbContextOptions<DoccureContext> options) : base(options)
+    {
     }
+
+   
 }
- 

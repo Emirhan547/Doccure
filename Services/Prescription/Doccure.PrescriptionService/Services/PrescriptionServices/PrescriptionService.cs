@@ -29,22 +29,48 @@ public class PrescriptionService(PrescriptionContext context) : IPrescriptionSer
         await context.SaveChangesAsync();
     }
 
-    public async Task<ResultPrescriptionDto> GetByAppointmentIdAsync(int appointmentId)
+    public async Task<ResultPrescriptionDto?> GetByAppointmentIdAsync(int appointmentId)
     {
-        var value = await context.Prescriptions.Include(x => x.PrescriptionItems).FirstOrDefaultAsync(x => x.AppointmentId == appointmentId);
-        return value.Adapt<ResultPrescriptionDto>();
+        var value = await context.Prescriptions
+            .AsNoTracking()
+            .Include(x => x.PrescriptionItems)
+            .FirstOrDefaultAsync(x => x.AppointmentId == appointmentId);
+        return value?.Adapt<ResultPrescriptionDto>();
     }
 
-    public async Task<ResultPrescriptionDto> GetByIdAsync(int id)
+    public async Task<ResultPrescriptionDto?> GetByIdAsync(int id)
     {
-        var value = await context.Prescriptions.Include(x => x.PrescriptionItems).FirstOrDefaultAsync(x => x.PrescriptionId == id);
-        return value.Adapt<ResultPrescriptionDto>();
+        var value = await context.Prescriptions
+            .AsNoTracking()
+            .Include(x => x.PrescriptionItems)
+            .FirstOrDefaultAsync(x => x.PrescriptionId == id);
+        return value?.Adapt<ResultPrescriptionDto>();
     }
 
     public async Task<List<ResultPrescriptionDto>> GetByPatientIdAsync(string patientId)
     {
-        var values = await context.Prescriptions.Include(x => x.PrescriptionItems).Where(x => x.PatientId == patientId).ToListAsync();
-        return values.Adapt<List<ResultPrescriptionDto>>();
+        var values = await context.Prescriptions
+            .AsNoTracking()
+            .Include(x => x.PrescriptionItems)
+            .Where(x => x.PatientId == patientId)
+            .OrderByDescending(x => x.CreatedDate)
+            .ToListAsync();
 
+        return values.Adapt<List<ResultPrescriptionDto>>();
+    }
+
+    public async Task<List<ResultPrescriptionDto>> GetByDoctorIdAsync(string doctorId)
+    {
+        if (string.IsNullOrWhiteSpace(doctorId))
+            return [];
+
+        var values = await context.Prescriptions
+            .AsNoTracking()
+            .Include(x => x.PrescriptionItems)
+            .Where(x => x.DoctorId == doctorId)
+            .OrderByDescending(x => x.CreatedDate)
+            .ToListAsync();
+
+        return values.Adapt<List<ResultPrescriptionDto>>();
     }
 }

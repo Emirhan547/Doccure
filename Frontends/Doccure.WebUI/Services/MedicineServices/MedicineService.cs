@@ -1,40 +1,59 @@
 ﻿using Doccure.WebUI.Dtos.PharmacyDtos;
+using Doccure.WebUI.Infrastructure.Http;
 using Newtonsoft.Json;
 using System.Text;
 
-namespace Doccure.WebUI.Services.MedicineServices
-{
-    public class MedicineService(HttpClient _httpClient) : IMedicineService
-    {
-        public async Task CreateMedicineAsync(CreateMedicineDto createMedicineDto)
-        {
-            var jsonData = JsonConvert.SerializeObject(createMedicineDto);
-            StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var responseMessage = await _httpClient.PostAsync("https://localhost:7294/api/Medicines", stringContent);
-        }
-        public async Task DeleteMedicineAsync(string id)
-        {
-            var responseMessage = await _httpClient.DeleteAsync($"https://localhost:5000/api/Medicinees?id={id}");
-        }
-        public async Task<List<ResultMedicineDto>> GetAllMedicinesAsync()
-        {
-            var responseMessage = await _httpClient.GetAsync("https://localhost:7294/api/Medicines");
-            var jsonData = await responseMessage.Content.ReadAsStringAsync();
-            var values = JsonConvert.DeserializeObject<List<ResultMedicineDto>>(jsonData);
-            return values;
-        }
+namespace Doccure.WebUI.Services.MedicineServices;
 
-        public async Task<GetByIdMedicineDto> GetMedicineByIdAsync(string id)
-        {
-            var responseMessage = await _httpClient.GetAsync($"https://localhost:5000/api/Medicinees/GetMedicine?id={id}");
-            var jsonData = await responseMessage.Content.ReadAsStringAsync();
-            var values = JsonConvert.DeserializeObject<GetByIdMedicineDto>(jsonData);
-            return values;
-        }
-        public async Task UpdateMedicineAsync(UpdateMedicineDto dto)
-        {
-            var jsonData = JsonConvert.SerializeObject(dto); StringContent stringContent = new StringContent(jsonData, Encoding.UTF8, "application/json");
-            var responseMessage = await _httpClient.PutAsync("https://localhost:5000/api/Medicinees", stringContent);
-        }
+public sealed class MedicineService(HttpClient httpClient) : IMedicineService
+{
+    public async Task<List<ResultMedicineDto>> GetAllMedicinesAsync()
+    {
+        using var response = await httpClient.GetAsync("api/medicines");
+        await response.EnsureGatewaySuccessAsync();
+
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<List<ResultMedicineDto>>(json) ?? [];
+    }
+
+    public async Task<GetByIdMedicineDto> GetMedicineByIdAsync(int id)
+    {
+        if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));
+
+        using var response = await httpClient.GetAsync($"api/medicines/{id}");
+        await response.EnsureGatewaySuccessAsync();
+
+        var json = await response.Content.ReadAsStringAsync();
+        return JsonConvert.DeserializeObject<GetByIdMedicineDto>(json)
+            ?? throw new InvalidOperationException("Medicine API boş bir yanıt döndürdü.");
+    }
+
+    public async Task CreateMedicineAsync(CreateMedicineDto dto)
+    {
+        ArgumentNullException.ThrowIfNull(dto);
+        using var content = CreateJsonContent(dto);
+        using var response = await httpClient.PostAsync("api/medicines", content);
+        await response.EnsureGatewaySuccessAsync();
+    }
+
+    public async Task UpdateMedicineAsync(UpdateMedicineDto dto)
+    {
+        ArgumentNullException.ThrowIfNull(dto);
+        using var content = CreateJsonContent(dto);
+        using var response = await httpClient.PutAsync("api/medicines", content);
+        await response.EnsureGatewaySuccessAsync();
+    }
+
+    public async Task DeleteMedicineAsync(int id)
+    {
+        if (id <= 0) throw new ArgumentOutOfRangeException(nameof(id));
+        using var response = await httpClient.DeleteAsync($"api/medicines/{id}");
+        await response.EnsureGatewaySuccessAsync();
+    }
+
+    private static StringContent CreateJsonContent<T>(T value)
+    {
+        var json = JsonConvert.SerializeObject(value);
+        return new StringContent(json, Encoding.UTF8, "application/json");
     }
 }

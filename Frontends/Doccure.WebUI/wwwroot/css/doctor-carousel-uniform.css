@@ -1,0 +1,152 @@
+﻿/* Doccure home page - uniform featured doctor cards.
+   Scoped to the home page doctor carousel so search/detail cards are unaffected. */
+
+.section-doctor .doctor-slider .slick-track {
+    display: flex !important;
+    align-items: stretch !important;
+}
+
+.section-doctor .doctor-slider .slick-slide {
+    display: flex !important;
+    float: none !important;
+    height: auto !important;
+    align-items: stretch !important;
+}
+
+    .section-doctor .doctor-slider .slick-slide > div {
+        display: flex;
+        width: 100%;
+        height: 100%;
+    }
+
+.section-doctor .doctor-slider .profile-widget {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    height: 500px;
+    min-height: 500px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+/* A fixed image frame prevents portrait, landscape and square source files
+   from changing the height of an individual card. */
+.section-doctor .doctor-slider .doc-img {
+    flex: 0 0 220px;
+    height: 220px;
+    min-height: 220px;
+    overflow: hidden;
+}
+
+    .section-doctor .doctor-slider .doc-img > a {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .section-doctor .doctor-slider .doc-img img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%;
+    }
+
+.section-doctor .doctor-slider .pro-content {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    padding: 14px 0 0;
+}
+
+    .section-doctor .doctor-slider .pro-content .title {
+        display: -webkit-box;
+        min-height: 23px;
+        max-height: 23px;
+        margin: 0 0 5px;
+        overflow: hidden;
+        line-height: 23px;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+    }
+
+    .section-doctor .doctor-slider .pro-content p.speciality {
+        display: -webkit-box;
+        min-height: 36px;
+        max-height: 36px;
+        margin: 0 0 7px;
+        overflow: hidden;
+        line-height: 18px;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+.section-doctor .doctor-slider .profile-widget .rating {
+    display: flex;
+    flex: 0 0 25px;
+    align-items: center;
+    min-height: 25px;
+    margin: 0 0 8px;
+    white-space: nowrap;
+}
+
+    .section-doctor .doctor-slider .profile-widget .rating .average-rating {
+        margin-left: 4px;
+    }
+
+.section-doctor .doctor-slider .available-info {
+    flex: 0 0 78px;
+    min-height: 78px;
+    max-height: 78px;
+    margin: 0 0 10px;
+    padding: 0;
+    overflow: hidden;
+}
+
+    .section-doctor .doctor-slider .available-info li {
+        height: 21px;
+        min-height: 21px;
+        margin: 0 !important;
+        overflow: hidden;
+        line-height: 21px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+        .section-doctor .doctor-slider .available-info li i {
+            display: inline-block;
+        }
+
+.section-doctor .doctor-slider .pro-content > .row.row-sm {
+    flex: 0 0 auto;
+    margin-top: auto;
+}
+
+    .section-doctor .doctor-slider .pro-content > .row.row-sm > div {
+        display: flex;
+    }
+
+    .section-doctor .doctor-slider .pro-content > .row.row-sm .btn {
+        display: flex;
+        width: 100%;
+        min-height: 38px;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 4px;
+        white-space: nowrap;
+    }
+
+@media (max-width: 575.98px) {
+    .section-doctor .doctor-slider .profile-widget {
+        height: 490px;
+        min-height: 490px;
+    }
+
+    .section-doctor .doctor-slider .doc-img {
+        flex-basis: 210px;
+        height: 210px;
+        min-height: 210px;
+    }
+}

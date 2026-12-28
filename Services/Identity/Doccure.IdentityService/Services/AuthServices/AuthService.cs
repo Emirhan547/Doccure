@@ -13,11 +13,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace Doccure.IdentityService.Services.AuthServices;
 
-public class AuthService(
-    UserManager<AppUser> userManager,
-    SignInManager<AppUser> signInManager,
-    DoccureContext context,
-    IConfiguration configuration) : IAuthService
+public class AuthService(UserManager<AppUser> userManager,SignInManager<AppUser> signInManager,DoccureContext context,IConfiguration configuration) : IAuthService
 {
     private const string RefreshTokenLoginProvider = "Doccure";
     private const string RefreshTokenNamePrefix = "RefreshToken:";
@@ -39,21 +35,17 @@ public class AuthService(
             return false;
         }
 
-        // Self-registration creates a Patient account. Privileged roles are assigned separately.
         var roleResult = await userManager.AddToRoleAsync(user, "Patient");
         if (roleResult.Succeeded)
         {
             return true;
         }
 
-        // Avoid leaving a partially registered account without its default role.
         await userManager.DeleteAsync(user);
         return false;
     }
 
-    public async Task<AuthTokenResponseDto?> LoginAsync(
-        LoginDto dto,
-        CancellationToken cancellationToken = default)
+    public async Task<AuthTokenResponseDto?> LoginAsync(LoginDto dto,CancellationToken cancellationToken = default)
     {
         var user = await userManager.FindByEmailAsync(dto.Email.Trim());
         if (user is null)
@@ -72,9 +64,7 @@ public class AuthService(
         return await CreateTokenPairAsync(user, cancellationToken);
     }
 
-    public async Task<AuthTokenResponseDto?> RefreshTokenAsync(
-        string refreshToken,
-        CancellationToken cancellationToken = default)
+    public async Task<AuthTokenResponseDto?> RefreshTokenAsync(string refreshToken,CancellationToken cancellationToken = default)
     {
         if (!TryParseRefreshToken(refreshToken, out var tokenId, out var secret))
         {
@@ -85,9 +75,7 @@ public class AuthService(
             System.Data.IsolationLevel.Serializable, cancellationToken);
 
         var tokenName = $"{RefreshTokenNamePrefix}{tokenId:N}";
-        var storedToken = await context.UserTokens.SingleOrDefaultAsync(
-            token => token.LoginProvider == RefreshTokenLoginProvider && token.Name == tokenName,
-            cancellationToken);
+        var storedToken = await context.UserTokens.SingleOrDefaultAsync(token => token.LoginProvider == RefreshTokenLoginProvider && token.Name == tokenName,cancellationToken);
 
         if (storedToken is null || !IsRefreshTokenValid(storedToken.Value, secret))
         {
@@ -102,8 +90,6 @@ public class AuthService(
             await transaction.CommitAsync(cancellationToken);
             return null;
         }
-
-        // Rotation: the old refresh token is removed in the same transaction that stores its replacement.
         context.UserTokens.Remove(storedToken);
         var tokenResponse = await CreateTokenPairAsync(user, cancellationToken);
         await transaction.CommitAsync(cancellationToken);
@@ -111,9 +97,7 @@ public class AuthService(
         return tokenResponse;
     }
 
-    public async Task<bool> RevokeRefreshTokenAsync(
-        string refreshToken,
-        CancellationToken cancellationToken = default)
+    public async Task<bool> RevokeRefreshTokenAsync(string refreshToken,CancellationToken cancellationToken = default)
     {
         if (!TryParseRefreshToken(refreshToken, out var tokenId, out var secret))
         {
@@ -124,9 +108,7 @@ public class AuthService(
             System.Data.IsolationLevel.Serializable, cancellationToken);
 
         var tokenName = $"{RefreshTokenNamePrefix}{tokenId:N}";
-        var storedToken = await context.UserTokens.SingleOrDefaultAsync(
-            token => token.LoginProvider == RefreshTokenLoginProvider && token.Name == tokenName,
-            cancellationToken);
+        var storedToken = await context.UserTokens.SingleOrDefaultAsync(token => token.LoginProvider == RefreshTokenLoginProvider && token.Name == tokenName,cancellationToken);
 
         if (storedToken is null || !IsRefreshTokenValid(storedToken.Value, secret))
         {
@@ -139,9 +121,7 @@ public class AuthService(
         return true;
     }
 
-    private async Task<AuthTokenResponseDto> CreateTokenPairAsync(
-        AppUser user,
-        CancellationToken cancellationToken)
+    private async Task<AuthTokenResponseDto> CreateTokenPairAsync(AppUser user,CancellationToken cancellationToken)
     {
         var jwtSettings = configuration.GetSection("Jwt");
         var signingKey = jwtSettings["Key"]

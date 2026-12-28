@@ -1,5 +1,5 @@
-﻿﻿@{
-Layout = null;
+﻿@{
+    Layout = null;
 }
 
 <!DOCTYPE html>
@@ -7,7 +7,7 @@ Layout = null;
 
 @await Component.InvokeAsync("_AdminLayoutStyleComponentPartial")
 
-<body>
+<body class="doccure-admin-body">
     <div class="layout">
 
         @await Component.InvokeAsync("_AdminLayoutSidebarComponentPartial")
@@ -16,14 +16,18 @@ Layout = null;
 
             @await Component.InvokeAsync("_AdminLayoutTopbarComponentPartial")
 
-            @RenderBody()
-
+            <div id="admin-page-content">
+                <partial name="/Views/Shared/_FlashMessages.cshtml" />
+                @RenderBody()
+            </div>
 
         </div>
 
     </div>
 
     @await Component.InvokeAsync("_AdminLayoutScriptsComponentPartial")
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/form-loading.js" asp-append-version="true"></script>
 
 </body>
 </html>

@@ -1,13 +1,12 @@
 ﻿using Doccure.WebUI.Dtos.DoctorDtos;
 
-namespace Doccure.WebUI.Services.DoctorServices
+namespace Doccure.WebUI.Services.DoctorServices;
+
+public interface IDoctorService
 {
-    public interface IDoctorService
-    {
-        Task<List<ResultDoctorDto>> GetAllDoctorsAsync();
-        Task<GetByIdDoctorDto> GetDoctorByIdAsync(string id);
-        Task CreateDoctorAsync(CreateDoctorDto createDoctorDto);
-        Task UpdateDoctorAsync(UpdateDoctorDto updateDoctorDto);
-        Task DeleteDoctorAsync(string id);
-    }
+    Task CreateDoctorAsync(CreateDoctorDto createDoctorDto);
+    Task DeleteDoctorAsync(string id);
+    Task<List<ResultDoctorDto>> GetAllDoctorsAsync();
+    Task<GetByIdDoctorDto> GetDoctorByIdAsync(string id);
+    Task UpdateDoctorAsync(UpdateDoctorDto updateDoctorDto);
 }

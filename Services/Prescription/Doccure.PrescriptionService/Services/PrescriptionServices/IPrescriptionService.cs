@@ -5,7 +5,8 @@ namespace Doccure.PrescriptionService.Services.PrescriptionServices;
 public interface IPrescriptionService
 {
     Task CreateAsync(CreatePrescriptionDto dto);
-    Task<ResultPrescriptionDto> GetByAppointmentIdAsync(int appointmentId);
+    Task<ResultPrescriptionDto?> GetByAppointmentIdAsync(int appointmentId);
     Task<List<ResultPrescriptionDto>> GetByPatientIdAsync(string patientId);
-    Task<ResultPrescriptionDto> GetByIdAsync(int id);
+    Task<List<ResultPrescriptionDto>> GetByDoctorIdAsync(string doctorId);
+    Task<ResultPrescriptionDto?> GetByIdAsync(int id);
 }

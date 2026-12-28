@@ -1,0 +1,9 @@
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.csproj.AssemblyReference.cache
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\rpswa.dswa.cache.json
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.AssemblyInfoInputs.cache
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.AssemblyInfo.cs
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.csproj.CoreCompileInputs.cache
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\W11\source\repos\Doccure\Services\Appointment\Doccure.AppointmentService\obj\Release\net11.0\Doccure.AppointmentService.sourcelink.json

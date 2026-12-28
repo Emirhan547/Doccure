@@ -1,0 +1,9 @@
+BACKUP DATABASE [DoccureIdentityDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccureIdentityDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccurePatientDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccurePatientDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccureAppointmentDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccureAppointmentDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccurePrescriptionDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccurePrescriptionDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [PharmacyDb] TO DISK = N'/var/opt/mssql/data/doccure-PharmacyDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccureMarketDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccureMarketDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccureOrderDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccureOrderDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccureQueueDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccureQueueDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;
+BACKUP DATABASE [DoccureSearchDb] TO DISK = N'/var/opt/mssql/data/doccure-DoccureSearchDb-20261227_225131.bak' WITH COPY_ONLY, INIT, STATS=5;

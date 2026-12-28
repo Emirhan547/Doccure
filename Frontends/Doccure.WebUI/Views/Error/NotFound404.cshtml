@@ -887,25 +887,25 @@
         <!-- Quick links -->
         <p class="ql-title">Hızlı Bağlantılar</p>
         <div class="ql-grid">
-            <a href="/dashboard" class="ql-item">
+            <a href="/AdvancedSearch" class="ql-item">
                 <div class="ql-dot" style="background:var(--cyan);"></div>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" /><rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" /></svg>
-                Kontrol Paneli
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+                Doktor Ara
             </a>
-            <a href="/patients" class="ql-item">
+            <a href="/Product/ProductList" class="ql-item">
                 <div class="ql-dot" style="background:var(--teal);"></div>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                Hasta Listesi
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z" /><path d="M3 9h18M9 21V9" /></svg>
+                Ürün Kataloğu
             </a>
-            <a href="/appointments" class="ql-item">
+            <a href="/Login/SignIn" class="ql-item">
                 <div class="ql-dot" style="background:var(--blue);"></div>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
-                Randevular
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3" /><path d="M21 3v18" /></svg>
+                Giriş Yap
             </a>
-            <a href="/reports" class="ql-item">
+            <a href="/" class="ql-item">
                 <div class="ql-dot" style="background:var(--purple);"></div>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></svg>
-                Raporlar
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+                Ana Sayfa
             </a>
         </div>
 
@@ -941,85 +941,7 @@
         <div class="bar-item" id="bar-time"></div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-   @*  <script>
-        /* ── Show current URL path ── */
-        (function () {
-            const el = document.getElementById('url-path');
-            if (el) el.textContent = window.location.pathname || '/hastane/bilinmeyen-sayfa';
-        })();
-
-        /* ── Live clock ── */
-        function tick() {
-            const now = new Date();
-            const fmt = now.toLocaleString('tr-TR', {
-                day: '2-digit', month: '2-digit', year: 'numeric',
-                hour: '2-digit', minute: '2-digit', second: '2-digit'
-            });
-            const bt = document.getElementById('bar-time');
-            if (bt) bt.textContent = fmt;
-            const dt = document.getElementById('diag-time');
-            if (dt) dt.textContent = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-        }
-        tick(); setInterval(tick, 1000);
-
-        /* ── Floating medical emoji items ── */
-        (function () {
-            const icons = ['🩺', '💊', '🩹', '🧬', '💉', '🏥', '🩻', '❤️‍🩹', '🫀', '🧪'];
-            const container = document.getElementById('floatItems');
-            for (let i = 0; i < 14; i++) {
-                const el = document.createElement('div');
-                el.className = 'fi';
-                el.textContent = icons[Math.floor(Math.random() * icons.length)];
-                const size = 14 + Math.random() * 14;
-                const dur = 12 + Math.random() * 14;
-                const del = Math.random() * 12;
-                Object.assign(el.style, {
-                    left: (Math.random() * 100) + 'vw',
-                    bottom: '-60px',
-                    fontSize: size + 'px',
-                    animationDuration: dur + 's',
-                    animationDelay: del + 's',
-                    opacity: '0'
-                });
-                container.appendChild(el);
-            }
-        })();
-
-        /* ── Mouse parallax on orbs ── */
-        document.addEventListener('mousemove', function (e) {
-            const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-            const dx = (e.clientX - cx) / cx, dy = (e.clientY - cy) / cy;
-            document.querySelector('.orb-1').style.transform = `translate(${dx * 20}px,${dy * 14}px)`;
-            document.querySelector('.orb-2').style.transform = `translate(${-dx * 16}px,${-dy * 11}px)`;
-            document.querySelector('.orb-3').style.transform = `translate(${dx * 10}px,${-dy * 8}px)`;
-        });
-
-        /* ── Button ripple ── */
-        document.querySelectorAll('.btn-main,.btn-alt').forEach(btn => {
-            btn.addEventListener('click', function (e) {
-                const r = document.createElement('span');
-                const rect = btn.getBoundingClientRect();
-                const size = Math.max(rect.width, rect.height);
-                Object.assign(r.style, {
-                    position: 'absolute', borderRadius: '50%',
-                    width: size + 'px', height: size + 'px',
-                    left: (e.clientX - rect.left - size / 2) + 'px',
-                    top: (e.clientY - rect.top - size / 2) + 'px',
-                    background: 'rgba(255,255,255,0.28)',
-                    transform: 'scale(0)', animation: 'rpl .55s linear',
-                    pointerEvents: 'none'
-                });
-                btn.style.position = 'relative';
-                btn.style.overflow = 'hidden';
-                btn.appendChild(r);
-                setTimeout(() => r.remove(), 570);
-            });
-        });
-
-        const s = document.createElement('style');
-        s.textContent = '@@keyframes rpl { to { transform:scale(2.8); opacity:0; } }';
-        document.head.appendChild(s);
-    </script> *@
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/error-not-found.js" asp-append-version="true"></script>
 </body>
 </html>

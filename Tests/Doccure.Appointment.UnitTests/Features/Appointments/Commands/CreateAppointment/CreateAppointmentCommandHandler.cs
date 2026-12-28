@@ -2,10 +2,8 @@
 using Doccure.Appointment.Application.Abstractions.Messaging;
 using Doccure.Appointment.Application.Abstractions.Persistence;
 using Doccure.Appointment.Application.Features.Appointments.Commands.CreateAppointment;
-using Doccure.Appointment.Domain.Entities;
 using Doccure.Contracts.Appointments;
 using NSubstitute;
-using System.Numerics.Colors;
 
 namespace Doccure.Appointment.UnitTests.Features.Appointments.Commands.CreateAppointment;
 
@@ -27,8 +25,9 @@ public sealed class CreateAppointmentCommandHandlerTests
         var appointmentDate = DateTime.UtcNow.AddDays(3);
 
         doctorDirectory
-            .GetBranchIdAsync(doctorId, Arg.Any<CancellationToken>())
-            .Returns(Task.FromResult(branchId));
+            .GetDoctorAppointmentDetailsAsync(doctorId, Arg.Any<CancellationToken>())
+            .Returns(Task.FromResult<DoctorAppointmentDetails?>(
+                new DoctorAppointmentDetails(doctorId, branchId, 325m)));
 
         appointmentRepository
             .AddAsync(Arg.Any<Domain.Entities.Appointment>(), Arg.Any<CancellationToken>())
@@ -70,8 +69,7 @@ public sealed class CreateAppointmentCommandHandlerTests
         var command = new CreateAppointmentCommand(
             doctorId,
             patientId,
-            appointmentDate,
-            325m);
+            appointmentDate);
 
         // Act
         var result = await handler.Handle(command, CancellationToken.None);

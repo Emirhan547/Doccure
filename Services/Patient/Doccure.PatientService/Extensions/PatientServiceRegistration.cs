@@ -1,4 +1,5 @@
-﻿using Doccure.PatientService.Context;
+﻿using Doccure.Observability;
+using Doccure.PatientService.Context;
 using Doccure.Shared.Security;
 using Doccure.PatientService.Services.PatientServices;
 using Microsoft.EntityFrameworkCore;
@@ -12,6 +13,7 @@ public static class PatientServiceRegistration
         services.AddDoccureJwtAuthentication(configuration);
         services.AddDbContext<PatientContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("SqlServer")));
+        services.AddDoccureDbContextHealthCheck<PatientContext>("sqlserver");
 
         services.AddScoped<IPatientService, Services.PatientServices.PatientService>();
         services.AddHttpContextAccessor();

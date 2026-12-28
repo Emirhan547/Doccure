@@ -1,0 +1,59 @@
+﻿@model List<Doccure.WebUI.Dtos.AdvancedSearchDtos.PublicSearchAggregationBucketDto>
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Uzmanlık Alanları";
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/");
+    var specialityImages = new[] { "specialities-01.png", "specialities-02.png", "specialities-03.png", "specialities-04.png", "specialities-05.png" };
+}
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb" class="page-breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Uzmanlık Alanları</li>
+            </ol>
+        </nav>
+        <h2 class="breadcrumb-title">Uzmanlık Alanları</h2>
+    </div>
+</div>
+<section class="section section-specialities">
+    <div class="container-fluid">
+        <div class="section-header text-center">
+            <h2>Uzmanlık Alanına Göre Doktor Bulun</h2>
+            <p class="sub-title">Arama sisteminde kayıtlı uzmanlık alanlarından birini seçerek doktorları görüntüleyin.</p>
+        </div>
+        @if (ViewBag.ApiError is string apiError)
+        {
+            <div class="alert alert-warning" role="alert">@apiError</div>
+        }
+        else if (Model.Count == 0)
+        {
+            <div class="alert alert-info text-center">Henüz uzmanlık alanı bulunmuyor.</div>
+        }
+        else
+        {
+            <div class="row justify-content-center">
+                <div class="col-md-10">
+                    <div class="specialities-slider slider">
+                        @for (var index = 0; index < Model.Count; index++)
+                        {
+                            var item = Model[index];
+                            var image = specialityImages[index % specialityImages.Length];
+                            <a class="speicality-item text-center d-block" asp-controller="AdvancedSearch" asp-action="Index" asp-route-query="@item.Name">
+                                <div class="speicality-img">
+                                    <img src="@(themeRoot + "assets/img/specialities/" + image)" class="img-fluid" alt="@item.Name" loading="lazy" />
+                                    <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                                </div>
+                                <p>@item.Name</p>
+                                <small class="text-muted">@item.Count doktor</small>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="text-center mt-4">
+            <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-primary">Tüm Doktorları Görüntüle</a>
+        </div>
+    </div>
+</section>

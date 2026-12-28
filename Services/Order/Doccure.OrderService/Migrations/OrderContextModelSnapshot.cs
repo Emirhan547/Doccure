@@ -16,16 +16,16 @@ partial class OrderContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208113246_mig1";
+    public override string LastMigrationId => "20261225121834_InitialCreate";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
 #pragma warning disable 612, 618
         modelBuilder
-            .HasAnnotation("ProductVersion", "11.0.0")
-            .HasAnnotation("Relational:MaxIdentifierLength", 64);
+            .HasAnnotation("ProductVersion", "11.0.1")
+            .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
-        MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
+        SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
         modelBuilder.Entity("Doccure.OrderService.Entities.Order", b =>
             {
@@ -33,36 +33,42 @@ partial class OrderContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(orderId);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(orderId);
 
                 b.Property<string>("BlockNo")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
                 b.Property<string>("FloorNo")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
                 b.Property<DateTime>("OrderDate")
-                    .HasColumnType("datetime(6)");
+                    .HasColumnType("datetime2");
 
                 b.Property<int>("PatientId")
                     .HasColumnType("int");
 
                 b.Property<string>("PatientName")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasMaxLength(200)
+                    .HasColumnType("nvarchar(200)");
 
                 b.Property<string>("RoomNo")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
                 b.Property<string>("Status")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasMaxLength(40)
+                    .HasColumnType("nvarchar(40)");
 
                 b.Property<decimal>("TotalPrice")
-                    .HasColumnType("decimal(65,30)");
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
 
                 b.HasKey("OrderId");
 
@@ -75,7 +81,7 @@ partial class OrderContextModelSnapshot : ModelSnapshot
                     .ValueGeneratedOnAdd()
                     .HasColumnType("int");
 
-                MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(orderDetailId);
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(orderDetailId);
 
                 b.Property<int>("OrderId")
                     .HasColumnType("int");
@@ -85,22 +91,72 @@ partial class OrderContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ProductName")
                     .IsRequired()
-                    .HasColumnType("longtext");
+                    .HasMaxLength(250)
+                    .HasColumnType("nvarchar(250)");
 
                 b.Property<int>("Quantity")
                     .HasColumnType("int");
 
                 b.Property<decimal>("TotalPrice")
-                    .HasColumnType("decimal(65,30)");
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
 
                 b.Property<decimal>("UnitPrice")
-                    .HasColumnType("decimal(65,30)");
+                    .HasPrecision(18, 2)
+                    .HasColumnType("decimal(18,2)");
 
                 b.HasKey("OrderDetailId");
 
                 b.HasIndex("OrderId");
 
                 b.ToTable("OrderDetails");
+            });
+
+        modelBuilder.Entity("Doccure.OrderService.Entities.OrderOutboxMessage", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime?>("DeadLetteredOnUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("EventType")
+                    .IsRequired()
+                    .HasMaxLength(512)
+                    .HasColumnType("nvarchar(512)");
+
+                b.Property<string>("LastError")
+                    .HasMaxLength(4000)
+                    .HasColumnType("nvarchar(4000)");
+
+                b.Property<Guid?>("LockToken")
+                    .HasColumnType("uniqueidentifier");
+
+                b.Property<DateTime?>("LockedUntilUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("NextAttemptOnUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("OccurredOnUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("Payload")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<DateTime?>("ProcessedOnUtc")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("RetryCount")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ProcessedOnUtc", "DeadLetteredOnUtc", "NextAttemptOnUtc");
+
+                b.ToTable("OutboxMessages");
             });
 
         modelBuilder.Entity("Doccure.OrderService.Entities.OrderDetail", b =>

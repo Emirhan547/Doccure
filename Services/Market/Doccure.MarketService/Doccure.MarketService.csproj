@@ -22,6 +22,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Doccure.Caching\Doccure.Caching.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Doccure.Contracts\Doccure.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Doccure.Messaging\Doccure.Messaging.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Doccure.Observability\Doccure.Observability.csproj" />
     <ProjectReference Include="..\..\..\Shared\Doccure.Shared\Doccure.Shared.csproj" />
   </ItemGroup>
 

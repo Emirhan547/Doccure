@@ -1,0 +1,36 @@
+# Local/demo-only opt-in. Do not use this override in production.
+# Run Reset-And-Seed-DemoData.ps1 first for a backed-up clean reset. Seeders remain idempotent.
+services:
+  identity-service:
+    environment:
+      DemoData__SeedEnabled: "true"
+      DemoData__DoctorPassword: "${DEMO_DOCTOR_PASSWORD:-Doctor.Demo2026!}"
+      DemoData__PatientPassword: "${DEMO_PATIENT_PASSWORD:-Patient.Demo2026!}"
+
+  patient-service:
+    environment:
+      DemoData__SeedEnabled: "true"
+
+  branch-service:
+    environment:
+      DemoData__SeedEnabled: "true"
+
+  doctor-service:
+    environment:
+      DemoData__SeedEnabled: "true"
+
+  search-service:
+    environment:
+      DemoData__SeedEnabled: "true"
+
+  # The SQL seed script creates appointment-linked prescriptions and queue rows
+  # after all relevant databases have passed their readiness checks.
+  prescription-service:
+    depends_on:
+      appointment-service:
+        condition: service_healthy
+
+  queue-service:
+    depends_on:
+      appointment-service:
+        condition: service_healthy

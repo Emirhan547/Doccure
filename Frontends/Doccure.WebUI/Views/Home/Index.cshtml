@@ -1,8 +1,326 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model Doccure.WebUI.ViewModels.Public.PublicHomeViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Ana Sayfa";
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/");
+    var specialityImages = new[] { "specialities-01.png", "specialities-02.png", "specialities-03.png", "specialities-04.png", "specialities-05.png" };
+    var doctorAppointmentUrl = Url.Action("Create", "Appointment") ?? "/Appointment/Create";
+    var isPatient = User.Identity?.IsAuthenticated == true && User.IsInRole("Patient");
+    var canBookAsAdmin = User.Identity?.IsAuthenticated == true && User.IsInRole("Admin");
+
+    string? ResolvePublicImageUrl(string? imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl)) return null;
+        if (imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            imageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) return imageUrl;
+        var contentPath = imageUrl.StartsWith("~/", StringComparison.Ordinal)
+            ? imageUrl
+            : imageUrl.StartsWith("/", StringComparison.Ordinal) ? "~" + imageUrl : "~/" + imageUrl.TrimStart('/');
+        return Url.Content(contentPath);
+    }
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Home Banner: native Doccure index.html section -->
+<section class="section section-search">
+    <div class="container-fluid">
+        <div class="banner-wrapper">
+            <div class="banner-header text-center">
+                <h1>Sağlığınız için doğru doktoru bulun</h1>
+                <p>Size uygun doktorları, klinikleri ve uzmanlık alanlarını keşfedin; randevu sürecinizi başlatın.</p>
+            </div>
+            <div class="search-box">
+                <form asp-controller="AdvancedSearch" asp-action="Index" method="get" role="search">
+                    <div class="form-group search-location">
+                        <input type="text" class="form-control" name="city" placeholder="Şehir" aria-label="Şehir" />
+                        <span class="form-text">Bulunduğunuz şehre göre arayın</span>
+                    </div>
+                    <div class="form-group search-info">
+                        <input type="text" class="form-control" name="query" placeholder="Doktor, klinik veya uzmanlık alanı ara" aria-label="Doktor, klinik veya uzmanlık alanı ara" />
+                        <span class="form-text">Örn. Kardiyoloji, Diş Hekimi veya doktor adı</span>
+                    </div>
+                    <button type="submit" class="btn btn-primary search-btn"><i class="fas fa-search"></i> <span>Ara</span></button>
+                </form>
+            </div>
+            <div class="text-center mt-3">
+                <a asp-controller="AdvancedSearch" asp-action="Index">Tüm doktorları görüntüle <i class="fas fa-arrow-right ml-1"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Clinic and Specialities: original Doccure speciality carousel -->
+<section class="section section-specialities" id="specialities">
+    <div class="container-fluid">
+        <div class="section-header text-center">
+            <h2>Uzmanlık Alanları</h2>
+            <p class="sub-title">İhtiyacınıza uygun uzmanlık alanını seçerek ilgili doktorları görüntüleyin.</p>
+        </div>
+        @if (Model.Specialities.Count > 0)
+        {
+            <div class="row justify-content-center">
+                <div class="col-md-9">
+                    <div class="specialities-slider slider">
+                        @for (var index = 0; index < Model.Specialities.Count; index++)
+                        {
+                            var speciality = Model.Specialities[index];
+                            var image = specialityImages[index % specialityImages.Length];
+                            <a class="speicality-item text-center d-block" asp-controller="AdvancedSearch" asp-action="Index" asp-route-query="@speciality.Name">
+                                <div class="speicality-img">
+                                    <img src="@(themeRoot + "assets/img/specialities/" + image)" class="img-fluid" alt="@speciality.Name" />
+                                    <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+                                </div>
+                                <p>@speciality.Name</p>
+                                <small class="text-muted">@speciality.Count doktor</small>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else if (ViewBag.DiscoveryUnavailable == true)
+        {
+            <div class="alert alert-warning text-center">Uzmanlık bilgileri şu anda yüklenemiyor. Lütfen daha sonra tekrar deneyin.</div>
+        }
+        else
+        {
+            <div class="text-center text-muted">Henüz uzmanlık alanı eklenmemiş.</div>
+        }
+    </div>
+</section>
+
+<!-- Popular Section: original Doccure doctor-slider and profile-widget -->
+<section class="section section-doctor">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="section-header">
+                    <h2>Doktorlarımız</h2>
+                    <p>Arama sisteminde kayıtlı doktor profillerini keşfedin.</p>
+                </div>
+                <div class="about-content">
+                    <p>Uzmanlık alanı ve konum bilgilerine göre doktor arayın. Doktor profillerini inceleyerek randevu sürecinize devam edin.</p>
+                    <p>Profil bilgilerinde yalnızca sistemde kayıtlı veriler gösterilir. Randevu için hasta hesabınızla giriş yapmanız gerekir.</p>
+                    <a asp-controller="AdvancedSearch" asp-action="Index">Tüm doktorları görüntüle <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                @if (Model.FeaturedDoctors.Count > 0)
+                {
+                    <div class="doctor-slider slider">
+                        @foreach (var doctor in Model.FeaturedDoctors)
+                        {
+                            var safeImage = ResolvePublicImageUrl(doctor.ImageUrl);
+                            <article class="profile-widget">
+                                <div class="doc-img">
+                                    <a asp-controller="Doctor" asp-action="Details" asp-route-id="@doctor.DoctorId">
+                                        @if (safeImage is not null)
+                                        {
+                                            <img class="img-fluid" alt="@doctor.FullName" src="@safeImage" loading="lazy" />
+                                        }
+                                        else
+                                        {
+                                            <img class="img-fluid" alt="Doktor fotoğrafı bulunmuyor" src="@(themeRoot + "assets/img/doctors/doctor-thumb-01.jpg")" />
+                                        }
+                                    </a>
+                                </div>
+                                <div class="pro-content">
+                                    <h3 class="title">
+                                        <a asp-controller="Doctor" asp-action="Details" asp-route-id="@doctor.DoctorId">@doctor.FullName</a>
+                                    </h3>
+                                    <p class="speciality">@doctor.Speciality</p>
+                                    <div class="rating" aria-label="Puan: @(doctor.Rating.ToString("0.0")) / 5">
+                                        @for (var star = 1; star <= 5; star++)
+                                        {
+                                            <i class="fas fa-star @(doctor.Rating >= star ? "filled" : string.Empty)"></i>
+                                        }
+                                        <span class="d-inline-block average-rating">@(doctor.Rating.ToString("0.0")) / 5</span>
+                                    </div>
+                                    <ul class="available-info">
+                                        @if (!string.IsNullOrWhiteSpace(doctor.City))
+                                        {
+                                            <li><i class="fas fa-map-marker-alt"></i> @doctor.City</li>
+                                        }
+                                        <li><i class="far fa-clock"></i> @(doctor.IsAvailable ? "Randevu için uygun" : "Uygunluk bilgisi şu anda yok")</li>
+                                        <li><i class="fas fa-award"></i> @doctor.ExperienceYear yıl deneyim</li>
+                                    </ul>
+                                    <div class="row row-sm">
+                                        <div class="col-6">
+                                            <a asp-controller="Doctor" asp-action="Details" asp-route-id="@doctor.DoctorId" class="btn view-btn">Profili Gör</a>
+                                        </div>
+                                        <div class="col-6">
+                                            @if (isPatient || canBookAsAdmin)
+                                            {
+                                                <a href="@doctorAppointmentUrl" class="btn book-btn">Randevu Al</a>
+                                            }
+                                            else if (User.Identity?.IsAuthenticated != true)
+                                            {
+                                                <a asp-controller="Login" asp-action="SignIn" asp-route-returnUrl="@doctorAppointmentUrl" class="btn book-btn">Randevu Al</a>
+                                            }
+                                            else
+                                            {
+                                                <a asp-controller="Dashboard" asp-action="Index" class="btn book-btn">Panele Git</a>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+                else if (ViewBag.DiscoveryUnavailable == true)
+                {
+                    <div class="alert alert-warning">Doktor listesi şu anda yüklenemiyor.</div>
+                }
+                else
+                {
+                    <div class="alert alert-info">Henüz listelenecek doktor profili bulunmuyor.</div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Available Features: original Doccure feature carousel with Doccure platform copy -->
+<section class="section section-features">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-5 features-img">
+                <img src="@(themeRoot + "assets/img/features/feature.png")" class="img-fluid" alt="Doccure sağlık hizmetleri" />
+            </div>
+            <div class="col-md-7">
+                <div class="section-header">
+                    <h2 class="mt-2">Sağlık süreçlerinizi tek yerden yönetin</h2>
+                    <p>Doccure; doktor keşfi, randevu, reçete ve sağlık ürünleri süreçlerini tek platformda buluşturur.</p>
+                </div>
+                <div class="features-slider slider">
+                    <div class="feature-item text-center"><img src="@(themeRoot + "assets/img/features/feature-01.jpg")" class="img-fluid" alt="Doktor keşfi" /><p>Doktor Keşfi</p></div>
+                    <div class="feature-item text-center"><img src="@(themeRoot + "assets/img/features/feature-02.jpg")" class="img-fluid" alt="Randevu işlemleri" /><p>Randevu İşlemleri</p></div>
+                    <div class="feature-item text-center"><img src="@(themeRoot + "assets/img/features/feature-03.jpg")" class="img-fluid" alt="Hasta kayıtları" /><p>Hasta Kayıtları</p></div>
+                    <div class="feature-item text-center"><img src="@(themeRoot + "assets/img/features/feature-04.jpg")" class="img-fluid" alt="Sağlık hizmetleri" /><p>Sağlık Hizmetleri</p></div>
+                    <div class="feature-item text-center"><img src="@(themeRoot + "assets/img/features/feature-05.jpg")" class="img-fluid" alt="Reçete takibi" /><p>Reçete Takibi</p></div>
+                    <div class="feature-item text-center"><img src="@(themeRoot + "assets/img/features/feature-06.jpg")" class="img-fluid" alt="Sağlık ürünleri" /><p>Sağlık Ürünleri</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+@if (Model.Cities.Count > 0)
+{
+    <section class="section section-specialities" id="cities">
+        <div class="container-fluid">
+            <div class="section-header text-center">
+                <h2>Şehre Göre Doktor Bulun</h2>
+                <p class="sub-title">Arama sisteminde doktor profili bulunan şehirlerden birini seçin.</p>
+            </div>
+            <div class="row justify-content-center">
+                @foreach (var city in Model.Cities)
+                {
+                    <div class="col-6 col-md-4 col-lg-3 mb-3">
+                        <a class="card h-100 text-center" asp-controller="AdvancedSearch" asp-action="Index" asp-route-city="@city.Name">
+                            <div class="card-body">
+                                <i class="fas fa-map-marker-alt text-primary mb-2" aria-hidden="true"></i>
+                                <h5 class="mb-1">@city.Name</h5>
+                                <small class="text-muted">@city.Count doktor</small>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+            <div class="text-center mt-2">
+                <a asp-controller="PublicDirectory" asp-action="Cities" class="btn btn-outline-primary">Tüm Şehirler</a>
+            </div>
+        </div>
+    </section>
+}
+
+<section class="section section-doctor" id="public-directories">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <div class="section-header">
+                    <h2>Doccure Rehberi</h2>
+                    <p>Platformdaki uzmanlık alanlarını, kurumları ve sağlık hizmetlerinin kullanım adımlarını keşfedin.</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h4 class="card-title"><i class="fas fa-stethoscope text-primary mr-2"></i>Uzmanlıklar</h4>
+                                <p class="text-muted">Doktor arama sisteminde bulunan uzmanlık alanlarını inceleyin.</p>
+                                <a asp-controller="PublicDirectory" asp-action="Specialities">Uzmanlıkları Görüntüle <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h4 class="card-title"><i class="fas fa-hospital text-primary mr-2"></i>Kurumlar</h4>
+                                <p class="text-muted">Sistemde aktif olarak listelenen kurum kayıtlarına göz atın.</p>
+                                <a asp-controller="PublicDirectory" asp-action="Branches">Kurumları Görüntüle <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body">
+                                <h4 class="card-title"><i class="fas fa-route text-primary mr-2"></i>Nasıl Çalışır?</h4>
+                                <p class="text-muted">Doktor keşfi ve hasta hesabı adımlarını öğrenin.</p>
+                                <a asp-controller="Home" asp-action="HowItWorks">Süreci İncele <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h3>Doccure Hakkında</h3>
+                        <p class="text-muted">Doktor profillerini keşfetmek ve sağlık süreçlerinizi takip etmek için tasarlanan platformu tanıyın.</p>
+                        <a asp-controller="Home" asp-action="About" class="btn btn-outline-primary">Hakkımızda</a>
+                        <a asp-controller="Home" asp-action="Faq" class="btn btn-link">Sıkça Sorulan Sorular</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.TotalDoctors > 0 || Model.AverageRating.HasValue)
+{
+    <section class="section pt-0">
+        <div class="container-fluid">
+            <div class="section-header text-center">
+                <h2>Doccure'daki Güncel Kayıtlar</h2>
+                <p class="sub-title">Bu göstergeler doktor arama sistemindeki mevcut kayıtlardan alınır.</p>
+            </div>
+            <div class="row justify-content-center">
+                @if (Model.TotalDoctors > 0)
+                {
+                    <div class="col-md-4 mb-3"><div class="card text-center"><div class="card-body"><h2 class="text-primary mb-1">@Model.TotalDoctors.ToString("N0")</h2><p class="mb-0">Doktor Profili</p></div></div></div>
+                }
+                @if (Model.Specialities.Count > 0)
+                {
+                    <div class="col-md-4 mb-3"><div class="card text-center"><div class="card-body"><h2 class="text-primary mb-1">@Model.Specialities.Count</h2><p class="mb-0">Uzmanlık Alanı</p></div></div></div>
+                }
+                @if (Model.AverageRating.HasValue)
+                {
+                    <div class="col-md-4 mb-3"><div class="card text-center"><div class="card-body"><h2 class="text-primary mb-1">@Model.AverageRating.Value.ToString("0.0") / 5</h2><p class="mb-0">Ortalama Profil Puanı</p></div></div></div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="section section-search pt-0 pb-5">
+    <div class="container-fluid text-center">
+        <div class="section-header">
+            <h2>Doccure ile tanışın</h2>
+            <p class="sub-title">Doktorları inceleyin veya hasta hesabı oluşturarak kişisel sağlık süreçlerinizi takip edin.</p>
+        </div>
+        <a asp-controller="Register" asp-action="SignUp" class="btn btn-primary btn-lg mr-2">Hasta Hesabı Oluştur</a>
+        <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-outline-primary btn-lg">Doktor Bul</a>
+    </div>
+</section>

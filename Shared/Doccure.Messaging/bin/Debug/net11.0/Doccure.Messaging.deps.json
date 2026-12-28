@@ -1,0 +1,152 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Doccure.Messaging/1.0.0": {
+        "dependencies": {
+          "MassTransit.RabbitMQ": "8.5.13"
+        },
+        "runtime": {
+          "Doccure.Messaging.dll": {}
+        }
+      },
+      "MassTransit/8.5.13": {
+        "dependencies": {
+          "MassTransit.Abstractions": "8.5.13",
+          "Microsoft.Extensions.Diagnostics.HealthChecks": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/MassTransit.dll": {
+            "assemblyVersion": "8.5.13.0",
+            "fileVersion": "8.5.13.0",
+            "localPath": "MassTransit.dll"
+          }
+        }
+      },
+      "MassTransit.Abstractions/8.5.13": {
+        "runtime": {
+          "lib/net10.0/MassTransit.Abstractions.dll": {
+            "assemblyVersion": "8.5.13.0",
+            "fileVersion": "8.5.13.0",
+            "localPath": "MassTransit.Abstractions.dll"
+          }
+        }
+      },
+      "MassTransit.RabbitMQ/8.5.13": {
+        "dependencies": {
+          "MassTransit": "8.5.13",
+          "RabbitMQ.Client": "7.3.0"
+        },
+        "runtime": {
+          "lib/net10.0/MassTransit.RabbitMqTransport.dll": {
+            "assemblyVersion": "8.5.13.0",
+            "fileVersion": "8.5.13.0",
+            "localPath": "MassTransit.RabbitMqTransport.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.HealthChecks/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.HealthChecks.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010",
+            "localPath": "Microsoft.Extensions.Diagnostics.HealthChecks.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/10.0.16": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010",
+            "localPath": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll"
+          }
+        }
+      },
+      "RabbitMQ.Client/7.3.0": {
+        "dependencies": {
+          "System.Threading.RateLimiting": "8.0.0"
+        },
+        "runtime": {
+          "lib/net8.0/RabbitMQ.Client.dll": {
+            "assemblyVersion": "7.0.0.0",
+            "fileVersion": "7.3.0.0",
+            "localPath": "RabbitMQ.Client.dll"
+          }
+        }
+      },
+      "System.Threading.RateLimiting/8.0.0": {
+        "runtime": {
+          "lib/net8.0/System.Threading.RateLimiting.dll": {
+            "assemblyVersion": "8.0.0.0",
+            "fileVersion": "8.0.23.53103",
+            "localPath": "System.Threading.RateLimiting.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Doccure.Messaging/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MassTransit/8.5.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cKF2HQG3ehu/rQtNk2jAkwZW26dhI7zR/TDAPJ6EAtH7Blg3ft588WmZ1xuKncLRtRVTOHgP1ySe68YKfn8FCA==",
+      "path": "masstransit/8.5.13",
+      "hashPath": "masstransit.8.5.13.nupkg.sha512"
+    },
+    "MassTransit.Abstractions/8.5.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-M0jVKg2Udst9SvyngGcGNqLL9Jchi4WaNzyWIZg1WTaUBowOldQKA/PpET5LceUmPMUNtKWIyqplvq3n4skscg==",
+      "path": "masstransit.abstractions/8.5.13",
+      "hashPath": "masstransit.abstractions.8.5.13.nupkg.sha512"
+    },
+    "MassTransit.RabbitMQ/8.5.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-n8GebRvfn/3JyISJJHxr2ABmTS8wvn8ya5Vj0jGJ96xNAhVyfB/JVYgE6KM1sIT+eN9N45Kknqyrabm8Mue0Zw==",
+      "path": "masstransit.rabbitmq/8.5.13",
+      "hashPath": "masstransit.rabbitmq.8.5.13.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Diagnostics.HealthChecks/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gaCTgRsUgbhv6pyeKUMUj0Xh2fblIlb1ClJa9ZGX6/R1R5/uouS+6TK5LGilyCpwKfHsQKNE//kS3FcFQOhY+g==",
+      "path": "microsoft.extensions.diagnostics.healthchecks/10.0.16",
+      "hashPath": "microsoft.extensions.diagnostics.healthchecks.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-d+aFcFS/QAa+FQO/5VX/uTl31qmYvR1kV7M+5+30pnB3jen+YgY2C3gEDWJiv8Yh9duEkPeAiP4Adq2mGU3UyQ==",
+      "path": "microsoft.extensions.diagnostics.healthchecks.abstractions/10.0.16",
+      "hashPath": "microsoft.extensions.diagnostics.healthchecks.abstractions.10.0.16.nupkg.sha512"
+    },
+    "RabbitMQ.Client/7.3.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-6bAg8jxUdOw6exxmaOIpE9QiNr8+rUAaJZrAezxf3RaRJ+YnHgOh7pqqsMaTNHPL7wj8FSNAOtzGoWxSHuqsqw==",
+      "path": "rabbitmq.client/7.3.0",
+      "hashPath": "rabbitmq.client.7.3.0.nupkg.sha512"
+    },
+    "System.Threading.RateLimiting/8.0.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-7mu9v0QDv66ar3DpGSZHg9NuNcxDaaAcnMULuZlaTpP9+hwXhrxNGsF5GmLkSHxFdb5bBc1TzeujsRgTrPWi+Q==",
+      "path": "system.threading.ratelimiting/8.0.0",
+      "hashPath": "system.threading.ratelimiting.8.0.0.nupkg.sha512"
+    }
+  }
+}

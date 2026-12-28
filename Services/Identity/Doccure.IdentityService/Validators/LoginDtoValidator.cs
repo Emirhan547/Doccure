@@ -7,8 +7,7 @@ public sealed class LoginDtoValidator : AbstractValidator<LoginDto>
 {
     public LoginDtoValidator()
     {
-        RuleFor(x => x.Email)
-            .NotEmpty()
+        RuleFor(x => x.Email).NotEmpty()
             .EmailAddress()
             .MaximumLength(256);
 

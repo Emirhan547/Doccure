@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/.config/">
+    <File Path="dotnet-tools.json" />
+  </Folder>
   <Folder Name="/ApiGateway/">
     <Project Path="ApiGateway/Doccure.Gateway/Doccure.Gateway.csproj" Id="63c9c6b9-c8c2-4a69-979c-00f1aca5c86c" />
   </Folder>
@@ -46,9 +49,23 @@
     <Project Path="Services/Search/Doccure.SearchService/Doccure.SearchService.csproj" Id="4308e011-82fe-4ac8-b158-d34b4c3b4aef" />
   </Folder>
   <Folder Name="/Shared/">
+    <Project Path="Shared/Doccure.Caching/Doccure.Caching.csproj" />
+    <Project Path="Shared/Doccure.Contracts/Doccure.Contracts.csproj" />
+    <Project Path="Shared/Doccure.Messaging/Doccure.Messaging.csproj" />
+    <Project Path="Shared/Doccure.Observability/Doccure.Observability.csproj" />
     <Project Path="Shared/Doccure.Shared/Doccure.Shared.csproj" Id="4756b0e8-8220-4c46-a42d-50912176a723" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path="compose.demo-seed.override.yaml" />
     <File Path="Directory.Build.props" />
+    <File Path="editorconfig" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Doccure.Appointment.UnitTests/Doccure.Appointment.UnitTests.csproj" />
+    <Project Path="Tests/Doccure.EndToEndTests/Doccure.EndToEndTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <File Path="Generate-InitialMigrations.ps1" />
+    <File Path="Start-Doccure.ps1" />
   </Folder>
 </Solution>

@@ -8,6 +8,7 @@
         public string FloorNo { get; set; }
         public string RoomNo { get; set; }
         public decimal TotalPrice { get; set; }
+        public long CartVersion { get; set; }
         public List<CreateOrderDetailDto> OrderDetails { get; set; }
     }
 }

@@ -1,0 +1,40 @@
+﻿@model Doccure.WebUI.ViewModels.Cart.CheckoutViewModel
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+}
+<div class="container py-5">
+    <div class="mb-4"><h1 class="h2 mb-1">Siparişi Tamamla</h1><p class="text-muted mb-0">Teslimat konumunu girin.</p></div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form asp-action="Checkout" method="post" class="card border-0 shadow-sm">
+                
+                <div class="card-body p-4">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                    <h2 class="h5 mb-3">Teslimat Bilgileri</h2>
+                    <div class="row g-3">
+                        <div class="col-md-4"><label asp-for="BlockNo" class="form-label"></label><input asp-for="BlockNo" class="form-control" /><span asp-validation-for="BlockNo" class="text-danger small"></span></div>
+                        <div class="col-md-4"><label asp-for="FloorNo" class="form-label"></label><input asp-for="FloorNo" class="form-control" /><span asp-validation-for="FloorNo" class="text-danger small"></span></div>
+                        <div class="col-md-4"><label asp-for="RoomNo" class="form-label"></label><input asp-for="RoomNo" class="form-control" /><span asp-validation-for="RoomNo" class="text-danger small"></span></div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between p-3"><a asp-action="Index" class="btn btn-light">Sepete dön</a><button class="btn btn-primary" type="submit">Siparişi oluştur</button></div>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Sipariş Özeti</h2>
+                    @foreach (var item in Model.Items)
+                    {
+                        <div class="d-flex justify-content-between gap-3 mb-2"><span>@item.ProductName × @item.Quantity</span><span class="text-nowrap">@((item.Price * item.Quantity).ToString("N2")) ₺</span></div>
+                    }
+                    <hr /><div class="d-flex justify-content-between fw-bold"><span>Toplam</span><span>@Model.TotalPrice.ToString("N2") ₺</span></div>
+                    <p class="text-muted small mt-3 mb-0">Ürün fiyatları ve stok durumu sipariş oluşturulurken sunucu tarafında yeniden doğrulanır.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

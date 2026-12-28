@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Doccure.Observability;
+using FluentValidation;
 using Doccure.IdentityService.Context;
 using Doccure.Shared.Security;
 using Doccure.IdentityService.Entities;
@@ -14,8 +15,8 @@ public static class IdentityServiceRegistration
 {
     public static void AddIdentityServiceExt(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddDbContext<DoccureContext>(options =>
-            options.UseSqlServer(configuration.GetConnectionString("SqlServer")));
+        services.AddDbContext<DoccureContext>(options =>options.UseSqlServer(configuration.GetConnectionString("SqlServer")));
+        services.AddDoccureDbContextHealthCheck<DoccureContext>("sqlserver");
 
         services
             .AddIdentity<AppUser, IdentityRole>(options =>

@@ -1,0 +1,155 @@
+﻿@inject IConfiguration Configuration
+@{
+    var gatewayBaseUrl = Configuration["ApiGateway:BaseUrl"];
+    var queueHubUrl = string.IsNullOrWhiteSpace(gatewayBaseUrl)
+        ? string.Empty
+        : new Uri(new Uri(gatewayBaseUrl, UriKind.Absolute), "queueHub").ToString();
+    var realtimeEnabled = User.Identity?.IsAuthenticated == true && User.IsInRole("Doctor");
+    var hubTokenUrl = Url.Content("~/Notifications/HubAccessToken");
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var currentArea = ViewContext.RouteData.Values["area"]?.ToString() ?? string.Empty;
+    // Queue page has its own admin-queue.js connection and must not open a second hub connection.
+    var pageRealtimeEnabled = realtimeEnabled &&
+        !(string.Equals(currentArea, "Admin", StringComparison.OrdinalIgnoreCase) &&
+          string.Equals(currentController, "Queue", StringComparison.OrdinalIgnoreCase));
+    var displayName = User.Identity?.Name ?? "Doktor";
+    var initials = string.Concat(displayName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(x => char.ToUpperInvariant(x[0])));
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102b46" />
+    <title>@ViewData["Title"] - Doccure Doktor</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/doccure-portal-design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/doctor-dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/doctor-patients.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Doccure.WebUI.styles.css" asp-append-version="true" />
+</head>
+<body class="doctor-portal-body">
+    <div class="doctor-app-shell">
+        <aside class="doctor-sidebar" id="doctorSidebar" aria-label="Doktor navigasyonu">
+            <a asp-area="" asp-controller="Dashboard" asp-action="Index" class="doctor-brand">
+                <span class="doctor-brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5v23M4.5 16h23" /><circle cx="16" cy="16" r="13" /></svg></span>
+                <span><strong>doccure</strong><small>HEKİM PORTALI</small></span>
+            </a>
+
+            <div class="doctor-sidebar-profile">
+                <span class="doctor-sidebar-avatar">@initials</span>
+                <span class="doctor-sidebar-profile-copy"><strong>@displayName</strong><small>Doktor hesabı</small></span>
+                <span class="doctor-online-dot" title="Oturum açık"></span>
+            </div>
+
+            <div class="doctor-nav-label">ÇALIŞMA ALANI</div>
+            <nav class="doctor-side-nav">
+                <a asp-area="" asp-controller="Dashboard" asp-action="Index" class="@(currentController == "Dashboard" ? "active" : "")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+                    <span>Genel bakış</span>
+                </a>
+                <a asp-area="" asp-controller="Appointment" asp-action="Index" class="@(currentController == "Appointment" ? "active" : "")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 13h3M8 16h6" /></svg>
+                    <span>Randevularım</span>
+                    @if (currentController == "Appointment")
+                    {
+                        <i class="doctor-nav-current"></i>
+                    }
+                </a>
+                <a asp-area="" asp-controller="DoctorPatients" asp-action="Index" class="@(currentController == "DoctorPatients" ? "active" : "")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20a6 6 0 0 1 12 0M17 8h4M19 6v4M17 15a4 4 0 0 1 4 4" /></svg>
+                    <span>Hastalarım</span>
+                </a>
+                <a asp-area="" asp-controller="Prescription" asp-action="Index" class="@(currentController == "Prescription" ? "active" : "")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a4.5 4.5 0 0 1 0 9H8a4.5 4.5 0 0 1 0-9Z" /><path d="m9 12 6-8M8 20.5h8a4.5 4.5 0 0 0 0-9H8a4.5 4.5 0 0 0 0 9Z" /><path d="m9 13 6 7" /></svg>
+                    <span>Reçetelerim</span>
+                </a>
+                <a asp-area="Admin" asp-controller="Queue" asp-action="Index" class="@(currentArea == "Admin" && currentController == "Queue" ? "active" : "")">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 6.5a2.5 2.5 0 0 1 0 5M17 14a4 4 0 0 1 3.5 4" /></svg>
+                    <span>Hasta sırası</span>
+                </a>
+            </nav>
+
+            <div class="doctor-nav-label doctor-nav-label-secondary">DOC CURE</div>
+            <nav class="doctor-side-nav">
+                <a asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" /></svg>
+                    <span>Hasta portalına / Ana sayfaya git</span>
+                </a>
+            </nav>
+
+            <div class="doctor-sidebar-bottom">
+                <div class="doctor-sidebar-help">
+                    <span class="doctor-help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Z" /><path d="M9.5 9a2.6 2.6 0 1 1 4.2 2c-1.1.8-1.7 1.2-1.7 2.5M12 17h.01" /></svg></span>
+                    <strong>İyi çalışmalar</strong>
+                    <p>Randevularınızı ve hasta akışını buradan takip edebilirsiniz.</p>
+                </div>
+                <form asp-area="" asp-controller="Login" asp-action="SignOut" method="post" class="doctor-signout-form">
+                    <button type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M15 8l4 4-4 4M19 12H9" /></svg> Güvenli çıkış</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="doctor-sidebar-scrim" data-doctor-sidebar-close></div>
+
+        <div class="doctor-main-column">
+            <header class="doctor-topbar">
+                <div class="doctor-topbar-left">
+                    <button class="doctor-mobile-menu" type="button" data-doctor-sidebar-toggle aria-label="Menüyü aç/kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
+                    <div class="doctor-breadcrumb"><span>Doccure</span><b>/</b><strong>@(ViewData["Title"] ?? "Doktor Paneli")</strong></div>
+                </div>
+                <div class="doctor-topbar-right">
+                    <span class="doctor-topbar-date">@DateTime.Now.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</span>
+                    <span class="doctor-topbar-avatar">@initials</span>
+                    <span class="doctor-topbar-name">@displayName</span>
+                </div>
+            </header>
+
+            <main class="doctor-main-content" role="main">
+                <partial name="_FlashMessages" />
+                @RenderBody()
+            </main>
+            <footer class="doctor-main-footer"><span>© @DateTime.Now.Year Doccure</span><span>Güvenli doktor çalışma alanı</span></footer>
+        </div>
+    </div>
+
+    @if (pageRealtimeEnabled)
+    {
+        <div id="doccureRealtimeRoot" data-hub-url="@queueHubUrl" data-token-url="@hubTokenUrl"></div>
+        <div class="position-fixed bottom-0 end-0 p-3" style="z-index:1080">
+            <div id="doccureRealtimeToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+                <div class="d-flex"><div class="toast-body" id="doccureRealtimeToastText">Canlı bildirim</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button></div>
+            </div>
+        </div>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/form-loading.js" asp-append-version="true"></script>
+    @if (pageRealtimeEnabled)
+    {
+        <script src="https://unpkg.com/%40microsoft/signalr@11.0.0/dist/browser/signalr.min.js"></script>
+        <script src="~/js/realtime-notification.js" asp-append-version="true"></script>
+    }
+    <script>
+        (() => {
+            const sidebar = document.getElementById('doctorSidebar');
+            const scrim = document.querySelector('.doctor-sidebar-scrim');
+            const openButton = document.querySelector('[data-doctor-sidebar-toggle]');
+            const closeButtons = document.querySelectorAll('[data-doctor-sidebar-close]');
+            const setOpen = (open = false) => {
+                sidebar?.classList.toggle('is-open', open);
+                scrim?.classList.toggle('is-visible', open);
+                document.body.classList.toggle('doctor-sidebar-open', open);
+                openButton?.setAttribute('aria-expanded', String(open));
+            };
+            openButton?.addEventListener('click', () => setOpen(!sidebar?.classList.contains('is-open')));
+            closeButtons.forEach(button => button.addEventListener('click', () => setOpen(false)));
+            document.addEventListener('keydown', event => { if (event.key === 'Escape') setOpen(false); });
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

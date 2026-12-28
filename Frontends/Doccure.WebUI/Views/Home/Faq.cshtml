@@ -1,0 +1,48 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Sıkça Sorulan Sorular";
+}
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb" class="page-breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li><li class="breadcrumb-item active" aria-current="page">Yardım</li></ol></nav>
+        <h2 class="breadcrumb-title">Sıkça Sorulan Sorular</h2>
+    </div>
+</div>
+<div class="content">
+    <div class="container">
+        <div class="section-header text-center">
+            <h2>Size nasıl yardımcı olabiliriz?</h2>
+            <p class="sub-title">Doccure'ın herkese açık alanları ve hesap özellikleri hakkında sık sorulan sorular.</p>
+        </div>
+        <div class="accordion" id="doccureFaq">
+            <div class="card">
+                <div class="card-header" id="faqHeadingOne"><h3 class="mb-0"><button class="btn btn-link text-left" type="button" data-toggle="collapse" data-target="#faqOne" aria-expanded="true" aria-controls="faqOne">Doktorları üye olmadan inceleyebilir miyim?</button></h3></div>
+                <div id="faqOne" class="collapse show" aria-labelledby="faqHeadingOne" data-parent="#doccureFaq"><div class="card-body">Evet. Misafir ziyaretçiler doktor arama ekranını kullanabilir, uzmanlık ve şehir bilgilerine göre filtreleme yapabilir ve mevcut doktor profillerini inceleyebilir.</div></div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="faqHeadingTwo"><h3 class="mb-0"><button class="btn btn-link text-left collapsed" type="button" data-toggle="collapse" data-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">Randevu oluşturmak için hesap gerekli mi?</button></h3></div>
+                <div id="faqTwo" class="collapse" aria-labelledby="faqHeadingTwo" data-parent="#doccureFaq"><div class="card-body">Randevu oluşturma akışına devam etmek için Patient rolüne sahip bir hesapla giriş yapmanız gerekir. Misafir kullanıcı önce hesap oluşturabilir veya giriş yapabilir.</div></div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="faqHeadingThree"><h3 class="mb-0"><button class="btn btn-link text-left collapsed" type="button" data-toggle="collapse" data-target="#faqThree" aria-expanded="false" aria-controls="faqThree">Doktor arama sonuçları neye göre gösterilir?</button></h3></div>
+                <div id="faqThree" class="collapse" aria-labelledby="faqHeadingThree" data-parent="#doccureFaq"><div class="card-body">Sonuçlar sistemdeki doktor arama kayıtlarından gelir. İsim, uzmanlık alanı, şehir, puan ve deneyim gibi desteklenen ölçütlerle arama sonuçlarını daraltabilirsiniz.</div></div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="faqHeadingFour"><h3 class="mb-0"><button class="btn btn-link text-left collapsed" type="button" data-toggle="collapse" data-target="#faqFour" aria-expanded="false" aria-controls="faqFour">Ürünleri hesap oluşturmadan inceleyebilir miyim?</button></h3></div>
+                <div id="faqFour" class="collapse" aria-labelledby="faqHeadingFour" data-parent="#doccureFaq"><div class="card-body">Evet. Ürün kataloğunu ve ürün detaylarını misafir olarak görüntüleyebilirsiniz. Sepet ve sipariş işlemleri için Patient hesabıyla giriş yapmalısınız.</div></div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="faqHeadingFive"><h3 class="mb-0"><button class="btn btn-link text-left collapsed" type="button" data-toggle="collapse" data-target="#faqFive" aria-expanded="false" aria-controls="faqFive">Profil bilgilerimi nereden görüntülerim?</button></h3></div>
+                <div id="faqFive" class="collapse" aria-labelledby="faqHeadingFive" data-parent="#doccureFaq"><div class="card-body">Giriş yaptıktan sonra rolünüze uygun panele yönlendirilirsiniz. Hasta kullanıcıları kendi randevu, reçete ve sipariş ekranlarına hasta panelinden ulaşabilir.</div></div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="faqHeadingSix"><h3 class="mb-0"><button class="btn btn-link text-left collapsed" type="button" data-toggle="collapse" data-target="#faqSix" aria-expanded="false" aria-controls="faqSix">Doccure acil sağlık hizmeti sunar mı?</button></h3></div>
+                <div id="faqSix" class="collapse" aria-labelledby="faqHeadingSix" data-parent="#doccureFaq"><div class="card-body">Hayır. Doccure acil sağlık müdahalesi veya teşhis hizmeti değildir. Acil bir durumda bulunduğunuz yerdeki acil yardım hizmetlerine başvurun.</div></div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-primary">Doktor Bul</a>
+            <a asp-controller="Register" asp-action="SignUp" class="btn btn-outline-primary ml-2">Hesap Oluştur</a>
+        </div>
+    </div>
+</div>

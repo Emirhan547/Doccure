@@ -13,8 +13,7 @@ public sealed class CreateAppointmentCommandValidatorTests
         var command = new CreateAppointmentCommand(
             DoctorId: "doctor-42",
             PatientId: "patient-18",
-            AppointmentDate: DateTime.UtcNow.AddDays(2),
-            Price: 250m);
+            AppointmentDate: DateTime.UtcNow.AddDays(2));
 
         // Act
         var result = await _validator.ValidateAsync(command);
@@ -25,14 +24,13 @@ public sealed class CreateAppointmentCommandValidatorTests
     }
 
     [Fact]
-    public async Task ValidateAsync_WhenRequiredFieldsAreMissingOrPriceIsNegative_ShouldFail()
+    public async Task ValidateAsync_WhenRequiredFieldsAreMissing_ShouldFail()
     {
         // Arrange
         var command = new CreateAppointmentCommand(
             DoctorId: string.Empty,
             PatientId: string.Empty,
-            AppointmentDate: default,
-            Price: -1m);
+            AppointmentDate: default);
 
         // Act
         var result = await _validator.ValidateAsync(command);
@@ -48,6 +46,5 @@ public sealed class CreateAppointmentCommandValidatorTests
         Assert.Contains(nameof(CreateAppointmentCommand.DoctorId), invalidProperties);
         Assert.Contains(nameof(CreateAppointmentCommand.PatientId), invalidProperties);
         Assert.Contains(nameof(CreateAppointmentCommand.AppointmentDate), invalidProperties);
-        Assert.Contains(nameof(CreateAppointmentCommand.Price), invalidProperties);
     }
 }

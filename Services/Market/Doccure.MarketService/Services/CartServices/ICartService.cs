@@ -8,5 +8,7 @@ namespace Doccure.MarketService.Services.CartServices
         Task<List<CartItemDto>> GetCartAsync(int patientId);
         Task RemoveItemAsync(int patientId, int productId);
         Task ClearCartAsync(int patientId);
+        Task<long> GetCartVersionAsync(int patientId);
+        Task<bool> ClearCartIfVersionMatchesAsync(int patientId, long expectedVersion);
     }
 }

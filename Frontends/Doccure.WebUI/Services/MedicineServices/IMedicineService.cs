@@ -1,13 +1,12 @@
 ﻿using Doccure.WebUI.Dtos.PharmacyDtos;
 
-namespace Doccure.WebUI.Services.MedicineServices
+namespace Doccure.WebUI.Services.MedicineServices;
+
+public interface IMedicineService
 {
-    public interface IMedicineService
-    {
-        Task<List<ResultMedicineDto>> GetAllMedicinesAsync();
-        Task<GetByIdMedicineDto> GetMedicineByIdAsync(string id);
-        Task CreateMedicineAsync(CreateMedicineDto createMedicineDto);
-        Task UpdateMedicineAsync(UpdateMedicineDto updateMedicineDto);
-        Task DeleteMedicineAsync(string id);
-    }
+    Task<List<ResultMedicineDto>> GetAllMedicinesAsync();
+    Task<GetByIdMedicineDto> GetMedicineByIdAsync(int id);
+    Task CreateMedicineAsync(CreateMedicineDto createMedicineDto);
+    Task UpdateMedicineAsync(UpdateMedicineDto updateMedicineDto);
+    Task DeleteMedicineAsync(int id);
 }

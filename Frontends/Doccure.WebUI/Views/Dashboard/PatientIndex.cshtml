@@ -1,0 +1,184 @@
+﻿@model Doccure.WebUI.ViewModels.Dashboard.DashboardViewModel
+@{
+    ViewData["Title"] = "Genel Bakış";
+    var greetingName = User.Identity?.Name ?? "Hasta";
+}
+
+<div class="patient-dashboard">
+    <section class="patient-welcome-card mb-4">
+        <div class="patient-welcome-content">
+            <div class="patient-welcome-eyebrow">Doccure · Hasta Paneli</div>
+            <h1>Merhaba, @greetingName</h1>
+            <p>Randevularını, reçetelerini ve siparişlerini tek yerden takip edebilirsin.</p>
+            <div class="patient-welcome-actions">
+                <a asp-controller="Appointment" asp-action="Create" class="btn btn-primary"><i class="far fa-calendar-plus me-2"></i>Randevu Al</a>
+                <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-outline-light"><i class="fas fa-search me-2"></i>Doktor Bul</a>
+            </div>
+        </div>
+    </section>
+
+    @if (Model.HasDataWarnings)
+    {
+        <div class="alert alert-warning" role="status"><i class="fas fa-exclamation-triangle me-2"></i>@Model.DataWarningMessage</div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <div class="patient-stat-card">
+                <div class="patient-stat-top"><div class="patient-stat-icon blue"><i class="far fa-calendar-check"></i></div></div>
+                <div class="patient-stat-label">Yaklaşan Randevu</div>
+                <div class="patient-stat-value">@Model.UpcomingAppointmentCount</div>
+                <div class="patient-stat-note">İptal edilmemiş gelecek randevular</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="patient-stat-card">
+                <div class="patient-stat-top"><div class="patient-stat-icon green"><i class="fas fa-prescription"></i></div></div>
+                <div class="patient-stat-label">Reçetelerim</div>
+                <div class="patient-stat-value">@Model.PrescriptionCount</div>
+                <div class="patient-stat-note">Kayıtlı reçete</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="patient-stat-card">
+                <div class="patient-stat-top"><div class="patient-stat-icon orange"><i class="fas fa-shopping-bag"></i></div></div>
+                <div class="patient-stat-label">Siparişlerim</div>
+                <div class="patient-stat-value">@Model.OrderCount</div>
+                <div class="patient-stat-note">Toplam @Model.OrderTotal.ToString("N2") ₺</div>
+            </div>
+        </div>
+        <div class="col-6 col-xl-3">
+            <div class="patient-stat-card">
+                <div class="patient-stat-top"><div class="patient-stat-icon purple"><i class="fas fa-shopping-cart"></i></div></div>
+                <div class="patient-stat-label">Sepetim</div>
+                <div class="patient-stat-value">@Model.CartItemCount</div>
+                <div class="patient-stat-note">@Model.CartTotal.ToString("N2") ₺ sepet toplamı</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-xl-7">
+            <section class="patient-panel-card">
+                <div class="patient-panel-card-header">
+                    <h2><i class="far fa-calendar-alt text-primary me-2"></i>Randevularım</h2>
+                    <a asp-controller="Appointment" asp-action="Index">Tümünü Gör <i class="fas fa-angle-right ms-1"></i></a>
+                </div>
+                <div class="patient-panel-card-body">
+                    @if (Model.Appointments.Count == 0)
+                    {
+                        <div class="patient-empty-state">
+                            <i class="far fa-calendar"></i>
+                            <h3>Henüz randevun bulunmuyor</h3>
+                            <p>İhtiyacına uygun bir doktor bulup ilk randevunu oluşturabilirsin.</p>
+                            <a asp-controller="Appointment" asp-action="Create" class="btn btn-primary btn-sm">Randevu Al</a>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.Appointments)
+                        {
+                            var status = item.Status ?? string.Empty;
+                            var statusLabel = status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "Onaylandı"
+                                : status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "Bekliyor"
+                                : status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "İptal Edildi" : status;
+                            var statusClass = status.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "approved"
+                                : status.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "pending"
+                                : status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "cancelled" : "other";
+                            <div class="patient-appointment-row">
+                                <div class="patient-date-tile">
+                                    <strong>@item.AppointmentDate.ToString("dd")</strong>
+                                    <span>@item.AppointmentDate.ToString("MMM", System.Globalization.CultureInfo.GetCultureInfo("tr-TR"))</span>
+                                </div>
+                                <div class="patient-appointment-info">
+                                    <strong>@item.DoctorName</strong>
+                                    <span>Randevu #@item.AppointmentId · @item.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</span>
+                                    <span>@item.Price.ToString("N2") ₺</span>
+                                </div>
+                                <div class="patient-appointment-actions">
+                                    <span class="patient-status @statusClass">@statusLabel</span>
+                                    <a asp-controller="Appointment" asp-action="Details" asp-route-id="@item.AppointmentId" class="btn btn-sm btn-outline-primary">Detay</a>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </section>
+        </div>
+
+        <div class="col-xl-5">
+            <section class="patient-panel-card">
+                <div class="patient-panel-card-header">
+                    <h2><i class="fas fa-prescription text-success me-2"></i>Son Reçetelerim</h2>
+                    <a asp-controller="Prescription" asp-action="Index">Tümünü Gör <i class="fas fa-angle-right ms-1"></i></a>
+                </div>
+                <div class="patient-panel-card-body">
+                    @if (Model.Prescriptions.Count == 0)
+                    {
+                        <div class="patient-empty-state">
+                            <i class="fas fa-prescription"></i>
+                            <h3>Henüz reçeten bulunmuyor</h3>
+                            <p>Doktorun reçete oluşturduğunda burada görüntüleyebilirsin.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.Prescriptions)
+                        {
+                            <a asp-controller="Prescription" asp-action="ByAppointment" asp-route-appointmentId="@item.AppointmentId" class="patient-list-row text-decoration-none">
+                                <span class="patient-list-icon"><i class="fas fa-file-medical"></i></span>
+                                <span class="patient-list-main"><strong>Reçete #@item.PrescriptionId</strong><span>Randevu #@item.AppointmentId · @item.CreatedDate.ToString("dd.MM.yyyy")</span></span>
+                                <span class="badge bg-light text-dark">@item.MedicineCount ilaç</span>
+                            </a>
+                        }
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-xl-7">
+            <section class="patient-panel-card">
+                <div class="patient-panel-card-header">
+                    <h2><i class="fas fa-box-open text-warning me-2"></i>Son Siparişlerim</h2>
+                    <a asp-controller="Order" asp-action="MyOrders">Siparişlerime Git <i class="fas fa-angle-right ms-1"></i></a>
+                </div>
+                <div class="patient-panel-card-body">
+                    @if (Model.Orders.Count == 0)
+                    {
+                        <div class="patient-empty-state">
+                            <i class="fas fa-receipt"></i>
+                            <h3>Henüz siparişin bulunmuyor</h3>
+                            <p>Sağlık ürünlerini inceleyerek alışverişe başlayabilirsin.</p>
+                            <a asp-controller="Product" asp-action="ProductList" class="btn btn-outline-primary btn-sm">Ürünleri Keşfet</a>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.Orders)
+                        {
+                            <a asp-controller="Order" asp-action="OrderDetail" asp-route-id="@item.OrderId" class="patient-list-row text-decoration-none">
+                                <span class="patient-list-icon"><i class="fas fa-box"></i></span>
+                                <span class="patient-list-main"><strong>Sipariş #@item.OrderId</strong><span>@item.OrderDate.ToString("dd.MM.yyyy HH:mm") · @item.Status</span></span>
+                                <strong class="text-dark text-nowrap">@item.TotalPrice.ToString("N2") ₺</strong>
+                            </a>
+                        }
+                    }
+                </div>
+            </section>
+        </div>
+        <div class="col-xl-5">
+            <section class="patient-panel-card h-100">
+                <div class="patient-panel-card-header"><h2><i class="fas fa-bolt text-primary me-2"></i>Hızlı İşlemler</h2></div>
+                <div class="p-3">
+                    <div class="row g-2">
+                        <div class="col-12"><a asp-controller="Appointment" asp-action="Create" class="patient-quick-action"><i class="far fa-calendar-plus"></i><span><strong>Randevu Al</strong><span>Uygun doktor ve tarih seç</span></span></a></div>
+                        <div class="col-12"><a asp-controller="AdvancedSearch" asp-action="Index" class="patient-quick-action"><i class="fas fa-user-md"></i><span><strong>Doktor Bul</strong><span>Uzmanlık alanlarına göre ara</span></span></a></div>
+                        <div class="col-12"><a asp-controller="Cart" asp-action="Index" class="patient-quick-action"><i class="fas fa-shopping-cart"></i><span><strong>Sepetim</strong><span>Sepetindeki ürünleri görüntüle</span></span></a></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

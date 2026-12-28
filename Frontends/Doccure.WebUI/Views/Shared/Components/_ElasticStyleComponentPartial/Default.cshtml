@@ -1,7 +1,7 @@
 ﻿<style>
     /* ============================================================
-                   DESIGN TOKENS
-                   ============================================================ */
+                       DESIGN TOKENS
+                       ============================================================ */
     :root {
         --blue: #14BEF0;
         --blue-dark: #0da3d1;
@@ -72,8 +72,8 @@
         }
 
     /* ============================================================
-                   BREADCRUMB
-                   ============================================================ */
+                       BREADCRUMB
+                       ============================================================ */
     .page-breadcrumb {
         background: #fff;
         border-bottom: 1px solid var(--line);
@@ -101,8 +101,8 @@
             }
 
     /* ============================================================
-                   SEARCH HERO
-                   ============================================================ */
+                       SEARCH HERO
+                       ============================================================ */
     .search-hero {
         background: linear-gradient(180deg,#e9f6fd 0%,#f5f8fb 100%);
         border-bottom: 1px solid var(--line);
@@ -231,8 +231,8 @@
         }
 
     /* ============================================================
-                   CATEGORY TABS
-                   ============================================================ */
+                       CATEGORY TABS
+                       ============================================================ */
     .cat-tabs-wrap {
         background: #fff;
         border-bottom: 1px solid var(--line);
@@ -283,8 +283,8 @@
         }
 
     /* ============================================================
-                   QUICK DISCOVERY
-                   ============================================================ */
+                       QUICK DISCOVERY
+                       ============================================================ */
     .discovery {
         padding: 22px 0 6px;
     }
@@ -329,8 +329,8 @@
         }
 
     /* ============================================================
-                   INSIGHT STRIP
-                   ============================================================ */
+                       INSIGHT STRIP
+                       ============================================================ */
     .insight-strip {
         background: #fff;
         border: 1px solid var(--line);
@@ -368,8 +368,8 @@
             }
 
     /* ============================================================
-                   FILTER PANEL
-                   ============================================================ */
+                       FILTER PANEL
+                       ============================================================ */
     .main-wrap {
         padding: 6px 0 56px;
     }
@@ -524,8 +524,8 @@
     }
 
     /* ============================================================
-                   RESULTS TOOLBAR
-                   ============================================================ */
+                       RESULTS TOOLBAR
+                       ============================================================ */
     .results-toolbar {
         background: #fff;
         border: 1px solid var(--line);
@@ -620,8 +620,8 @@
         }
 
     /* ============================================================
-                   DOCTOR CARD
-                   ============================================================ */
+                       DOCTOR CARD
+                       ============================================================ */
     .doctor-card {
         background: #fff;
         border: 1px solid var(--line);
@@ -875,8 +875,8 @@
         }
 
     /* ============================================================
-                   SKELETON / EMPTY / ERROR (reusable, hidden by default)
-                   ============================================================ */
+                       SKELETON / EMPTY / ERROR (reusable, hidden by default)
+                       ============================================================ */
     .skl-card {
         background: #fff;
         border: 1px solid var(--line);
@@ -958,8 +958,8 @@
         }
 
     /* ============================================================
-                   PAGINATION
-                   ============================================================ */
+                       PAGINATION
+                       ============================================================ */
     .pager {
         display: flex;
         justify-content: center;
@@ -1011,8 +1011,8 @@
         }
 
     /* ============================================================
-                   DISCOVERY CARDS (specialties / locations / branches)
-                   ============================================================ */
+                       DISCOVERY CARDS (specialties / locations / branches)
+                       ============================================================ */
     .discovery-section {
         margin-top: 34px;
     }
@@ -1100,8 +1100,8 @@
     }
 
     /* ============================================================
-                   RESPONSIVE
-                   ============================================================ */
+                       RESPONSIVE
+                       ============================================================ */
     .filter-toggle-mobile {
         display: none;
     }
@@ -1190,4 +1190,128 @@
             font-size: 22px;
         }
     }
+
+
+    /* Shared Doccure public navigation on discovery pages */
+    .header {
+        position: relative;
+        z-index: 1050;
+        background: #fff;
+    }
+
+    .header .header-nav {
+            min-height: 85px;
+        }
+
+    .header .logo img, .header .menu-logo img {
+            max-height: 48px;
+            width: auto;
+        }
+
+    .header .main-nav > li > a {
+            color: #2d3b48;
+        }
+
+    .header .main-nav > li.active > a, .header .main-nav > li > a:hover {
+                color: #09dca4;
+            }
+
+    .doccure-public-account {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .doccure-public-account > li {
+            padding-right: 0 !important;
+        }
+
+    .doccure-public-user {
+        color: #2d3b48;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .doccure-public-signout {
+        margin: 0;
+    }
+
+    .doccure-header-button {
+        background: #fff;
+        cursor: pointer;
+        font: inherit;
+    }
+
+    .doccure-header-register {
+        display: inline-block;
+        border: 2px solid #15558d;
+        border-radius: 4px;
+        padding: 8px 14px;
+        text-align: center;
+        font-size: 15px;
+        color: #15558d;
+        font-weight: 500;
+    }
+
+    .doccure-header-register:hover {
+            color: #fff;
+            background: #15558d;
+        }
+
+    .doccure-public-footer {
+        background: #15558d;
+        color: #fff;
+        margin-top: 24px;
+    }
+
+    .doccure-public-footer .footer-top {
+            padding: 38px 0;
+        }
+
+    .doccure-public-footer .footer-title {
+            color: #fff;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+    .doccure-public-footer .footer-about-content p, .doccure-public-footer .footer-contact-info {
+            color: #fff;
+            line-height: 1.7;
+        }
+
+    .doccure-public-footer .footer-menu ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+    .doccure-public-footer .footer-menu ul li {
+                margin-bottom: 10px;
+            }
+
+    .doccure-public-footer .footer-menu ul li a {
+                    color: #fff;
+                }
+
+    .doccure-public-footer .copyright {
+            border-top: 1px solid rgba(255,255,255,.15);
+            padding: 20px 0;
+        }
+
+    .doccure-public-footer .copyright-text p {
+            color: #fff;
+            margin: 0;
+        }
+
+    .main-wrap {
+        justify-content: flex-start;
+        align-items: stretch;
+    }
+    @@media (max-width: 991px) {
+        .doccure-public-account {
+            margin-left: auto;
+        }
+    }
+
 </style>

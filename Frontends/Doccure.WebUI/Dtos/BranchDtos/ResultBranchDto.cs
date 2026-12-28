@@ -1,4 +1,5 @@
 ﻿namespace Doccure.WebUI.Dtos.BranchDtos;
+
 public sealed record ResultBranchDto(string BranchId,
                                  string BranchName,
                                  string Description,

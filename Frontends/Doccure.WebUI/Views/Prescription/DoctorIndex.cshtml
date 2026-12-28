@@ -1,0 +1,46 @@
+﻿@model Doccure.WebUI.ViewModels.Prescription.DoctorPrescriptionIndexViewModel
+@{
+    ViewData["Title"] = "Reçetelerim";
+    var culture = System.Globalization.CultureInfo.GetCultureInfo("tr-TR");
+}
+
+<div class="doctor-patient-page">
+    <header class="doctor-content-heading">
+        <div><span class="doctor-content-eyebrow">HEKİM ÇALIŞMA ALANI</span><h1>Reçetelerim</h1><p>Oluşturduğunuz reçeteleri ve ilişkili hasta kayıtlarını takip edin.</p></div>
+        <div class="doctor-heading-count"><span>Toplam reçete</span><strong>@Model.Prescriptions.Count</strong></div>
+    </header>
+
+    @if (Model.Prescriptions.Count == 0)
+    {
+        <section class="doctor-patient-empty">
+            <span class="doctor-patient-empty-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8a4.5 4.5 0 0 1 0 9H8a4.5 4.5 0 0 1 0-9Z" /><path d="m9 12 6-8M8 20.5h8a4.5 4.5 0 0 0 0-9H8a4.5 4.5 0 0 0 0 9Z" /></svg></span>
+            <h2>Henüz reçete oluşturmadınız</h2>
+            <p>Hasta dosyasından bir randevu seçerek reçete oluşturabilirsiniz.</p>
+            <a asp-controller="DoctorPatients" asp-action="Index" class="doctor-button-primary">Hastalarıma git</a>
+        </section>
+    }
+    else
+    {
+        <section class="doctor-patient-content-card doctor-prescription-table-card">
+            <div class="doctor-patient-content-heading"><div><span class="doctor-content-eyebrow">TEDAVİ KAYITLARI</span><h2>Reçete listesi</h2><p>Yalnızca oturum açmış doktorun reçeteleri gösterilir.</p></div></div>
+            <div class="doctor-patient-table-wrap">
+                <table class="doctor-patient-table">
+                    <thead><tr><th>REÇETE</th><th>HASTA</th><th>OLUŞTURULMA</th><th>İLAÇ</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var prescription in Model.Prescriptions.OrderByDescending(x => x.CreatedDate))
+                        {
+                            var patientName = Model.PatientNames.TryGetValue(prescription.PatientId, out var name) ? name : "Hasta";
+                            <tr>
+                                <td><strong>#@prescription.PrescriptionId</strong><small>Randevu #@prescription.AppointmentId</small></td>
+                                <td><a asp-controller="DoctorPatients" asp-action="Details" asp-route-appUserId="@prescription.PatientId" class="doctor-patient-table-patient">@patientName</a></td>
+                                <td>@prescription.CreatedDate.ToString("dd.MM.yyyy HH:mm", culture)</td>
+                                <td>@(prescription.PrescriptionItems?.Count ?? 0) ilaç</td>
+                                <td class="text-end"><a asp-controller="Prescription" asp-action="ByAppointment" asp-route-appointmentId="@prescription.AppointmentId" class="doctor-button-secondary doctor-button-small">Detay</a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    }
+</div>

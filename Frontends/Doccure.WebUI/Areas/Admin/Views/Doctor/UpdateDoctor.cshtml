@@ -1,6 +1,40 @@
-﻿@{
-    ViewData["Title"] = "UpdateDoctor";
-    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+﻿@model Doccure.WebUI.Dtos.DoctorDtos.UpdateDoctorDto
+@using Doccure.WebUI.Dtos.BranchDtos
+@{
+    ViewData["Title"] = "Doktoru Düzenle";
+    var branches = ViewBag.Branches as IEnumerable<ResultBranchDto> ?? Enumerable.Empty<ResultBranchDto>();
 }
-
-<h1>UpdateDoctor</h1>
+<div class="container-fluid py-3">
+    <div class="d-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Doktoru Düzenle</h1><p class="text-muted mb-0">Doktor bilgilerini güncelleyin.</p></div><a asp-action="DoctorList" class="btn btn-outline-secondary">Listeye dön</a></div>
+    <form asp-action="UpdateDoctor" method="post" class="card admin-form-card">
+        
+        <input type="hidden" asp-for="DoctorId" />
+        <div class="card-body p-4">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Ad</label><input asp-for="Name" class="form-control" required maxlength="80" /></div>
+                <div class="col-md-6"><label class="form-label">Soyad</label><input asp-for="Surname" class="form-control" required maxlength="80" /></div>
+                <div class="col-md-6">
+                    <label class="form-label">Branş</label><select asp-for="BranchId" class="form-select" required>
+                    <option value="">Branş seçin</option>@foreach (var branch in branches) {
+                    <option value="@branch.BranchId">@branch.BranchName</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6"><label class="form-label">E-posta</label><input asp-for="Email" type="email" class="form-control" required /></div>
+        <div class="col-md-6"><label class="form-label">Telefon</label><input asp-for="Phone" class="form-control" /></div>
+        <div class="col-md-6"><label class="form-label">Profil görseli URL</label><input asp-for="ImageUrl" type="text" class="form-control" placeholder="/doctor_images/woman1.jpg veya https://..." /></div>
+        <div class="col-md-3"><label class="form-label">Deneyim (yıl)</label><input asp-for="ExperienceYear" type="number" min="0" class="form-control" /></div>
+        <div class="col-md-3"><label class="form-label">Saatlik ücret (₺)</label><input asp-for="PricePerHour" type="number" min="0" step="0.01" class="form-control" /></div>
+        <div class="col-12"><label class="form-label">Hakkında</label><textarea asp-for="About" class="form-control" rows="4"></textarea></div>
+        <div class="col-md-6"><label class="form-label">Uzmanlık alanları (virgülle ayırın)</label><input name="Specializations[0]" class="form-control" value="@string.Join(", ", Model.Specializations)" /></div>
+        <div class="col-md-6"><label class="form-label">Hizmetler (virgülle ayırın)</label><input name="Services[0]" class="form-control" value="@string.Join(", ", Model.Services)" /></div>
+    </div>
+    <div class="form-text mt-3">Eğitim, deneyim, ödül ve klinik konum koleksiyonları mevcut değerleriyle korunur.</div>
+</div>
+<div class="card-footer bg-white d-flex justify-content-end gap-2 p-3"><a asp-action="DoctorList" class="btn btn-light">Vazgeç</a><button type="submit" class="btn btn-primary">Değişiklikleri kaydet</button></div>
+</form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

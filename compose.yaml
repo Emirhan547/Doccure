@@ -3,8 +3,11 @@ name: doccure
 x-api-environment: &api_environment
   ASPNETCORE_ENVIRONMENT: Production
   ASPNETCORE_URLS: http://+:8080
+  HttpsRedirection__Enabled: "false"
   Jwt__Key: ${JWT_SIGNING_KEY:?Set JWT_SIGNING_KEY in .env}
   Serilog__SeqUrl: http://seq:5341
+  # All relational services apply their checked-in EF Core migrations on startup.
+  DatabaseInitialization__Mode: Migrate
 
 services:
   sqlserver:
@@ -37,26 +40,9 @@ services:
     volumes:
       - ./Database/Docker/create-databases.sql:/init/create-databases.sql:ro
     entrypoint: ["/bin/bash", "-c"]
-    command: >-
-      /opt/mssql-tools18/bin/sqlcmd -S sqlserver -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /init/create-databases.sql
+    command:
+      - 'exec /opt/mssql-tools18/bin/sqlcmd -S tcp:sqlserver,1433 -U sa -P "$$MSSQL_SA_PASSWORD" -C -b -i /init/create-databases.sql'
     restart: "no"
-
-  mysql:
-    image: mysql:8.4
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
-      MYSQL_DATABASE: DoccureOrderDb
-    ports:
-      - "3307:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
-      interval: 10s
-      timeout: 5s
-      retries: 20
-      start_period: 30s
-    restart: unless-stopped
 
   mongodb:
     image: mongodb/mongodb-community-server:8.0-ubi9-slim
@@ -65,7 +51,7 @@ services:
     volumes:
       - mongodb_data:/data/db
     healthcheck:
-      test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ ping: 1 }).ok' | grep -q 1"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ ping: 1 })"]
       interval: 10s
       timeout: 5s
       retries: 20
@@ -154,10 +140,13 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://+:8080
+      HttpsRedirection__Enabled: "false"
       Ocelot__ConfigFile: ocelot.Docker.json
       Serilog__SeqUrl: http://seq:5341
     ports:
       - "5100:8080"
+    volumes:
+      - gateway_data_protection:/var/doccure/data-protection
     depends_on:
       seq:
         condition: service_healthy
@@ -208,14 +197,21 @@ services:
       RabbitMq__Password: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS in .env}
       ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureAppointmentDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
       ServiceUrls__Doctor: http://doctor-service:8080/
+      ServiceUrls__Patient: http://patient-service:8080/
     ports:
       - "5256:8080"
+    volumes:
+      - appointment_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
       rabbitmq:
         condition: service_healthy
+      redis:
+        condition: service_healthy
       doctor-service:
+        condition: service_healthy
+      patient-service:
         condition: service_healthy
       seq:
         condition: service_healthy
@@ -239,6 +235,8 @@ services:
       CacheSettings__DefaultTtlMinutes: "5"
     ports:
       - "7101:8080"
+    volumes:
+      - branch_data_protection:/var/doccure/data-protection
     depends_on:
       mongodb:
         condition: service_healthy
@@ -267,6 +265,8 @@ services:
       ServiceUrls__Branch: http://branch-service:8080/
     ports:
       - "5253:8080"
+    volumes:
+      - doctor_data_protection:/var/doccure/data-protection
     depends_on:
       mongodb:
         condition: service_healthy
@@ -290,9 +290,20 @@ services:
     environment:
       <<: *api_environment
       ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureIdentityDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
-      Identity__SeedRoles: ${IDENTITY_SEED_ROLES:-false}
+      Identity__SeedRoles: ${IDENTITY_SEED_ROLES:-true}
+      BootstrapAdmin__Email: ${BOOTSTRAP_ADMIN_EMAIL:?Set BOOTSTRAP_ADMIN_EMAIL in .env}
+      BootstrapAdmin__Password: ${BOOTSTRAP_ADMIN_PASSWORD:?Set BOOTSTRAP_ADMIN_PASSWORD in .env}
+      BootstrapAdmin__Name: ${BOOTSTRAP_ADMIN_NAME:-Doccure}
+      BootstrapAdmin__Surname: ${BOOTSTRAP_ADMIN_SURNAME:-Administrator}
+      BootstrapDoctor__Email: ${BOOTSTRAP_DOCTOR_EMAIL:-}
+      BootstrapDoctor__Password: ${BOOTSTRAP_DOCTOR_PASSWORD:-}
+      BootstrapDoctor__Name: ${BOOTSTRAP_DOCTOR_NAME:-Mert}
+      BootstrapDoctor__Surname: ${BOOTSTRAP_DOCTOR_SURNAME:-Özcan}
+      InternalService__ApiKey: ${INTERNAL_SERVICE_API_KEY:?Set INTERNAL_SERVICE_API_KEY in .env}
     ports:
       - "5135:8080"
+    volumes:
+      - identity_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
@@ -316,14 +327,25 @@ services:
       CacheSettings__DefaultTtlMinutes: "5"
       CacheSettings__ProductTtlMinutes: "5"
       ServiceUrls__Order: http://order-service:8080/
+      ServiceUrls__Patient: http://patient-service:8080/
+      InternalService__ApiKey: ${INTERNAL_SERVICE_API_KEY:?Set INTERNAL_SERVICE_API_KEY in .env}
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: ${RABBITMQ_DEFAULT_USER:-doccure}
+      RabbitMq__Password: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS in .env}
     ports:
       - "5245:8080"
+    volumes:
+      - market_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
       order-service:
+        condition: service_healthy
+      patient-service:
         condition: service_healthy
       seq:
         condition: service_healthy
@@ -340,11 +362,22 @@ services:
     command: ["Doccure.OrderService.dll"]
     environment:
       <<: *api_environment
-      ConnectionStrings__DefaultConnection: "Server=mysql;Port=3306;Database=DoccureOrderDb;User=root;Password=${MYSQL_ROOT_PASSWORD};"
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=DoccureOrderDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      InternalService__ApiKey: ${INTERNAL_SERVICE_API_KEY:?Set INTERNAL_SERVICE_API_KEY in .env}
+      ServiceUrls__Patient: http://patient-service:8080/
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: ${RABBITMQ_DEFAULT_USER:-doccure}
+      RabbitMq__Password: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS in .env}
     ports:
       - "5026:8080"
+    volumes:
+      - order_data_protection:/var/doccure/data-protection
     depends_on:
-      mysql:
+      sqlserver-init:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      patient-service:
         condition: service_healthy
       seq:
         condition: service_healthy
@@ -365,14 +398,15 @@ services:
       ServiceUrls__Identity: http://identity-service:8080/
       ServiceUrls__Appointment: http://appointment-service:8080/
       ServiceUrls__Doctor: http://doctor-service:8080/
+      InternalService__ApiKey: ${INTERNAL_SERVICE_API_KEY:?Set INTERNAL_SERVICE_API_KEY in .env}
     ports:
       - "5178:8080"
+    volumes:
+      - patient_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
       identity-service:
-        condition: service_healthy
-      appointment-service:
         condition: service_healthy
       doctor-service:
         condition: service_healthy
@@ -394,6 +428,8 @@ services:
       ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=PharmacyDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
     ports:
       - "5035:8080"
+    volumes:
+      - pharmacy_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
@@ -413,8 +449,12 @@ services:
     environment:
       <<: *api_environment
       ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccurePrescriptionDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
+      ServiceUrls__Appointment: http://appointment-service:8080/
+      ServiceUrls__Doctor: http://doctor-service:8080/
     ports:
       - "5095:8080"
+    volumes:
+      - prescription_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
@@ -435,13 +475,22 @@ services:
       <<: *api_environment
       ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=DoccureQueueDb;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;Encrypt=False"
       ServiceUrls__Doctor: http://doctor-service:8080/
+      RabbitMq__Host: rabbitmq
+      RabbitMq__Username: ${RABBITMQ_DEFAULT_USER:-doccure}
+      RabbitMq__Password: ${RABBITMQ_DEFAULT_PASS:?Set RABBITMQ_DEFAULT_PASS in .env}
+      RedisSettings__ConnectionString: redis:6379,abortConnect=false
       Cors__AllowedOrigins__0: ${WEBUI_ORIGIN:-https://localhost:7078}
+      Cors__AllowedOrigins__1: http://localhost:5064
     ports:
       - "5098:8080"
+    volumes:
+      - queue_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
       rabbitmq:
+        condition: service_healthy
+      redis:
         condition: service_healthy
       doctor-service:
         condition: service_healthy
@@ -465,6 +514,8 @@ services:
       DatabaseSettingsKey__ReviewCollectionName: Reviews
     ports:
       - "5278:8080"
+    volumes:
+      - review_data_protection:/var/doccure/data-protection
     depends_on:
       mongodb:
         condition: service_healthy
@@ -487,6 +538,8 @@ services:
       Elasticsearch__Url: http://elasticsearch:9200
     ports:
       - "5175:8080"
+    volumes:
+      - search_data_protection:/var/doccure/data-protection
     depends_on:
       sqlserver-init:
         condition: service_completed_successfully
@@ -499,7 +552,6 @@ services:
 
 volumes:
   sqlserver_data:
-  mysql_data:
   mongodb_data:
   elasticsearch_data:
   seq_data:
@@ -507,3 +559,17 @@ volumes:
     name: doccure-redis-data
   rabbitmq_data:
     name: doccure-rabbitmq-data
+
+  gateway_data_protection:
+  appointment_data_protection:
+  branch_data_protection:
+  doctor_data_protection:
+  identity_data_protection:
+  market_data_protection:
+  order_data_protection:
+  patient_data_protection:
+  pharmacy_data_protection:
+  prescription_data_protection:
+  queue_data_protection:
+  review_data_protection:
+  search_data_protection:

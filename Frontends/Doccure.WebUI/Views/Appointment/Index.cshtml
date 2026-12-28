@@ -1,0 +1,129 @@
+﻿@model Doccure.WebUI.ViewModels.Appointments.AppointmentIndexViewModel
+@{
+    ViewData["Title"] = Model.Heading;
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <div class="text-primary small fw-semibold text-uppercase mb-1">Doccure · Klinik</div>
+            <h1 class="h3 mb-1">@Model.Heading</h1>
+            <p class="text-muted mb-0">@(User.IsInRole("Patient") ? "Randevularını görüntüle ve yaklaşan ziyaretlerini takip et." : "Randevu kayıtlarını görüntüle ve yetkine uygun işlemleri yönet.")</p>
+        </div>
+        @if (Model.CanCreate)
+        {
+            <a asp-controller="Appointment" asp-action="Create" class="btn btn-primary">
+                <i class="bi bi-calendar-plus me-1"></i> Yeni Randevu
+            </a>
+        }
+    </div>
+
+    @if (TempData["Success"] is string successMessage)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @successMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (TempData["Error"] is string errorMessage)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @errorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Kapat"></button>
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.DataWarningMessage))
+    {
+        <div class="alert alert-warning" role="status">@Model.DataWarningMessage</div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Toplam Randevu</div>
+                    <div class="display-6 fw-semibold">@Model.Appointments.Count</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Bekleyen</div>
+                    <div class="display-6 fw-semibold">@Model.Appointments.Count(x => string.Equals(x.Status, "Pending", StringComparison.OrdinalIgnoreCase))</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small">Onaylanan</div>
+                    <div class="display-6 fw-semibold">@Model.Appointments.Count(x => string.Equals(x.Status, "Approved", StringComparison.OrdinalIgnoreCase))</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
+            <h2 class="h6 mb-0">Randevu Listesi</h2>
+            <span class="badge text-bg-light">@Model.Appointments.Count kayıt</span>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Randevu No</th>
+                        <th>Doktor</th>
+                        <th>Tarih</th>
+                        <th>Durum</th>
+                        <th class="text-end">Ücret</th>
+                        <th class="text-end">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Appointments.Count == 0)
+                    {
+                        <tr><td colspan="6" class="text-center text-muted py-5">Henüz randevu kaydı bulunmuyor.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model.Appointments)
+                        {
+                            var itemStatus = item.Status ?? string.Empty;
+                            var statusClass = itemStatus.Equals("Approved", StringComparison.OrdinalIgnoreCase)
+                                ? "text-bg-success"
+                                : itemStatus.Equals("Cancelled", StringComparison.OrdinalIgnoreCase)
+                                    ? "text-bg-danger"
+                                    : "text-bg-warning";
+                            var statusLabel = itemStatus.Equals("Approved", StringComparison.OrdinalIgnoreCase) ? "Onaylandı"
+                                : itemStatus.Equals("Pending", StringComparison.OrdinalIgnoreCase) ? "Bekliyor"
+                                : itemStatus.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) ? "İptal Edildi" : itemStatus;
+                            var doctorName = !string.IsNullOrWhiteSpace(item.DoctorId) && Model.DoctorNames.TryGetValue(item.DoctorId, out var resolvedName)
+                                ? resolvedName
+                                : "Doktor bilgisi";
+                            <tr>
+                                <td class="fw-semibold">#@item.AppointmentId</td>
+                                <td>@doctorName</td>
+                                <td>@item.AppointmentDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td><span class="badge @statusClass">@statusLabel</span></td>
+                                <td class="text-end">@item.Price.ToString("N2") ₺</td>
+                                <td class="text-end">
+                                    <a asp-action="Details" asp-route-id="@item.AppointmentId" class="btn btn-sm btn-outline-primary">Detay</a>
+                                    @if (Model.CanManage && !itemStatus.Equals("Cancelled", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <form asp-action="Cancel" asp-route-id="@item.AppointmentId" method="post" class="d-inline" onsubmit="return confirm('Bu randevuyu iptal etmek istiyor musun?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">İptal</button>
+                                        </form>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="small text-muted mt-3">Not: Randevu yetki ve sahiplik kontrollerinin son kararı backend AppointmentService tarafından verilir.</div>
+</div>

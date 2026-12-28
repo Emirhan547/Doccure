@@ -5,6 +5,7 @@ public sealed class ScheduledAppointmentProjection
 {
     public int AppointmentId { get; set; }
 
+    /// <summary>The most recent integration event applied to this projection.</summary>
     public Guid EventId { get; set; }
 
     public string DoctorId { get; set; } = string.Empty;
@@ -17,7 +18,17 @@ public sealed class ScheduledAppointmentProjection
 
     public decimal Price { get; set; }
 
+    public string Status { get; set; } = "Pending";
+
     public DateTime ReceivedAtUtc { get; set; }
 
+    public DateTime LastEventOccurredOnUtc { get; set; }
+
     public DateTime? NotificationSentAtUtc { get; set; }
+
+    public Guid? LastNotifiedEventId { get; set; }
+
+    public Guid? NotificationLockToken { get; set; }
+
+    public DateTime? NotificationLockedUntilUtc { get; set; }
 }

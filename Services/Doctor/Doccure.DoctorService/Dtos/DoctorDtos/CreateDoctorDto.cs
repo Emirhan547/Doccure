@@ -1,5 +1,4 @@
-﻿
-namespace Doccure.DoctorService.Dtos.DoctorDtos;
+﻿namespace Doccure.DoctorService.Dtos.DoctorDtos;
 
 public sealed record CreateDoctorDto(
     string Name,

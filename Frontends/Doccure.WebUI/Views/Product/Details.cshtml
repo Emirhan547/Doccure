@@ -1,0 +1,63 @@
+﻿@model Doccure.WebUI.Dtos.ProductDtos.GetByIdProductDto
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = Model.ProductName;
+    var image = ResolvePublicImageUrl(Model.ImageUrl);
+    string? ResolvePublicImageUrl(string? imageUrl)
+    {
+        if (string.IsNullOrWhiteSpace(imageUrl)) return null;
+        if (imageUrl.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
+            imageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase)) return imageUrl;
+        var contentPath = imageUrl.StartsWith("~/", StringComparison.Ordinal)
+            ? imageUrl
+            : imageUrl.StartsWith("/", StringComparison.Ordinal) ? "~" + imageUrl : "~/" + imageUrl.TrimStart('/');
+        return Url.Content(contentPath);
+    }
+    var returnUrl = Url.Action("Details", "Product", new { id = Model.ProductId });
+}
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <nav aria-label="breadcrumb" class="page-breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li><li class="breadcrumb-item"><a asp-action="ProductList">Ürünler</a></li><li class="breadcrumb-item active" aria-current="page">Ürün Detayı</li></ol></nav>
+        <h2 class="breadcrumb-title">Ürün Detayı</h2>
+    </div>
+</div>
+<div class="content">
+    <div class="container">
+        <div class="card">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-5 mb-4 mb-md-0">
+                        @if (image is not null)
+                        {
+                            <img src="@image" class="img-fluid rounded" alt="@Model.ProductName" style="width:100%;height:360px;object-fit:contain;background:#f7fbfd;padding:20px" />
+                        }
+                        else
+                        {
+                            <div class="text-center p-5 border rounded"><i class="fas fa-box-open fa-4x text-muted" aria-hidden="true"></i></div>
+                        }
+                    </div>
+                    <div class="col-md-7">
+                        <small class="text-muted">@Model.Category</small>
+                        <h2 class="mt-2">@Model.ProductName</h2>
+                        <h3 class="text-primary mb-3">@Model.Price.ToString("N2") ₺</h3>
+                        <p>Ürün kataloğunda yer alan ad, kategori, fiyat ve görsel bilgileri burada görüntülenir. Sepet ve sipariş işlemleri için Patient hesabıyla giriş yapmanız gerekir.</p>
+                        @if (User.IsInRole("Patient"))
+                        {
+                            <form asp-controller="Cart" asp-action="Add" method="post">
+                                <input type="hidden" name="productId" value="@Model.ProductId" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-primary"><i class="fas fa-cart-plus mr-2"></i>Sepete Ekle</button>
+                            </form>
+                        }
+                        else if (User.Identity?.IsAuthenticated != true)
+                        {
+                            <a asp-controller="Login" asp-action="SignIn" asp-route-returnUrl="@returnUrl" class="btn btn-primary">Satın Alma İçin Giriş Yap</a>
+                            <a asp-controller="Register" asp-action="SignUp" class="btn btn-outline-primary ml-2">Hesap Oluştur</a>
+                        }
+                        <a asp-action="ProductList" class="btn btn-link d-block mt-3 px-0"><i class="fas fa-arrow-left mr-1"></i> Ürün Kataloğuna Dön</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

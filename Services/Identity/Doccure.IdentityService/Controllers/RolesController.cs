@@ -16,10 +16,7 @@ public class RolesController(IRoleService service) : ControllerBase
         var result = await service.CreateRoleAsync(dto);
         if (!result)
         {
-            return Problem(
-                title: "Role creation failed",
-                detail: "The role already exists or could not be created.",
-                statusCode: StatusCodes.Status400BadRequest);
+            return Problem(title: "Role creation failed",detail: "The role already exists or could not be created.",statusCode: StatusCodes.Status400BadRequest);
         }
 
         return StatusCode(StatusCodes.Status201Created);
@@ -31,10 +28,7 @@ public class RolesController(IRoleService service) : ControllerBase
         var result = await service.AssignRoleToUserAsync(dto);
         if (!result)
         {
-            return Problem(
-                title: "Role assignment failed",
-                detail: "The user or role could not be found, or the role could not be assigned.",
-                statusCode: StatusCodes.Status400BadRequest);
+            return Problem(title: "Role assignment failed",detail: "The user or role could not be found, or the role could not be assigned.",statusCode: StatusCodes.Status400BadRequest);
         }
 
         return NoContent();

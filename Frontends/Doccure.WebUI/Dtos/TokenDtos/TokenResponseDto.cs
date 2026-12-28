@@ -1,7 +1,10 @@
-﻿namespace Doccure.WebUI.Dtos.TokenDtos
+﻿namespace Doccure.WebUI.Dtos.TokenDtos;
+
+public sealed class TokenResponseDto
 {
-    public class TokenResponseDto
-    {
-        public string Token { get; set; }
-    }
+    public string AccessToken { get; set; } = string.Empty;
+    public string RefreshToken { get; set; } = string.Empty;
+    public string TokenType { get; set; } = "Bearer";
+    public DateTime AccessTokenExpiresAtUtc { get; set; }
+    public DateTime RefreshTokenExpiresAtUtc { get; set; }
 }

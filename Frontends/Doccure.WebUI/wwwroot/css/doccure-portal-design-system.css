@@ -1,0 +1,195 @@
+﻿/* Doccure shared workspace design system: admin, doctor and patient portals. */
+:root {
+    --portal-ink: #172b40;
+    --portal-muted: #7b8998;
+    --portal-line: #e5ebf1;
+    --portal-canvas: #f3f6fa;
+    --portal-surface: #ffffff;
+    --portal-navy: #102b46;
+    --portal-navy-deep: #0c2238;
+    --portal-teal: #19b99a;
+    --portal-teal-dark: #11977e;
+    --portal-blue: #2878c8;
+    --portal-success: #169b72;
+    --portal-warning: #d99a28;
+    --portal-danger: #dc5a65;
+    --portal-radius: 16px;
+    --portal-radius-sm: 11px;
+    --portal-shadow: 0 8px 28px rgba(24, 48, 78, .055);
+    --portal-shadow-hover: 0 14px 34px rgba(24, 48, 78, .09);
+    --portal-font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body.doctor-portal-body,
+body.doccure-patient-body,
+body.doccure-admin-body {
+    font-family: var(--portal-font);
+    color: var(--portal-ink);
+    background: var(--portal-canvas);
+    -webkit-font-smoothing: antialiased;
+}
+
+    body.doctor-portal-body *,
+    body.doccure-patient-body *,
+    body.doccure-admin-body * {
+        box-sizing: border-box;
+    }
+
+    body.doctor-portal-body .btn,
+    body.doccure-patient-body .btn,
+    body.doccure-admin-body .btn {
+        border-radius: 9px;
+        font-weight: 650;
+        transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+    }
+
+    body.doctor-portal-body .btn-primary,
+    body.doccure-patient-body .btn-primary,
+    body.doccure-admin-body .btn-primary {
+        background: var(--portal-teal);
+        border-color: var(--portal-teal);
+        color: #073e3b;
+    }
+
+        body.doctor-portal-body .btn-primary:hover,
+        body.doccure-patient-body .btn-primary:hover,
+        body.doccure-admin-body .btn-primary:hover {
+            background: var(--portal-teal-dark);
+            border-color: var(--portal-teal-dark);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 7px 18px rgba(25,185,154,.18);
+        }
+
+    body.doctor-portal-body .btn-outline-primary,
+    body.doccure-patient-body .btn-outline-primary,
+    body.doccure-admin-body .btn-outline-primary {
+        color: var(--portal-teal-dark);
+        border-color: #9adccc;
+    }
+
+        body.doctor-portal-body .btn-outline-primary:hover,
+        body.doccure-patient-body .btn-outline-primary:hover,
+        body.doccure-admin-body .btn-outline-primary:hover {
+            color: #07564d;
+            background: #e6faf4;
+            border-color: #9adccc;
+        }
+
+    body.doctor-portal-body .card,
+    body.doccure-patient-body .card,
+    body.doccure-admin-body .card {
+        border: 1px solid var(--portal-line) !important;
+        border-radius: var(--portal-radius) !important;
+        box-shadow: var(--portal-shadow) !important;
+        overflow: hidden;
+    }
+
+    body.doctor-portal-body .card-header,
+    body.doccure-patient-body .card-header,
+    body.doccure-admin-body .card-header {
+        background: #fff;
+        border-bottom: 1px solid var(--portal-line);
+        color: var(--portal-ink);
+        font-weight: 700;
+    }
+
+    body.doctor-portal-body .table,
+    body.doccure-patient-body .table,
+    body.doccure-admin-body .table {
+        color: var(--portal-ink);
+        margin-bottom: 0;
+    }
+
+        body.doctor-portal-body .table > :not(caption) > * > *,
+        body.doccure-patient-body .table > :not(caption) > * > *,
+        body.doccure-admin-body .table > :not(caption) > * > * {
+            padding: .9rem .95rem;
+            border-bottom-color: #edf1f5;
+            vertical-align: middle;
+        }
+
+        body.doctor-portal-body .table thead th,
+        body.doccure-patient-body .table thead th,
+        body.doccure-admin-body .table thead th {
+            background: #f8fafc;
+            color: #8190a0;
+            font-size: .7rem;
+            font-weight: 800;
+            letter-spacing: .055em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+    body.doctor-portal-body .form-control,
+    body.doctor-portal-body .form-select,
+    body.doccure-patient-body .form-control,
+    body.doccure-patient-body .form-select,
+    body.doccure-admin-body .form-control,
+    body.doccure-admin-body .form-select {
+        min-height: 42px;
+        border-color: #dfe7ee;
+        border-radius: 9px;
+        color: var(--portal-ink);
+        font-size: .9rem;
+        box-shadow: none;
+    }
+
+        body.doctor-portal-body .form-control:focus,
+        body.doctor-portal-body .form-select:focus,
+        body.doccure-patient-body .form-control:focus,
+        body.doccure-patient-body .form-select:focus,
+        body.doccure-admin-body .form-control:focus,
+        body.doccure-admin-body .form-select:focus {
+            border-color: #7bd8c3;
+            box-shadow: 0 0 0 .2rem rgba(25,185,154,.12);
+        }
+
+    body.doctor-portal-body .alert,
+    body.doccure-patient-body .alert,
+    body.doccure-admin-body .alert {
+        border-radius: 12px;
+        border-width: 1px;
+    }
+
+    body.doctor-portal-body .text-primary,
+    body.doccure-patient-body .text-primary,
+    body.doccure-admin-body .text-primary {
+        color: var(--portal-teal-dark) !important;
+    }
+
+.portal-page-heading {
+    margin-bottom: 22px;
+}
+
+    .portal-page-heading .portal-eyebrow {
+        display: inline-block;
+        margin-bottom: 7px;
+        color: var(--portal-teal-dark);
+        font-size: .68rem;
+        font-weight: 850;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+    }
+
+    .portal-page-heading h1 {
+        margin: 0 0 6px;
+        color: var(--portal-ink);
+        font-size: clamp(1.45rem, 2vw, 1.9rem);
+        font-weight: 780;
+        letter-spacing: -.035em;
+    }
+
+    .portal-page-heading p {
+        margin: 0;
+        color: var(--portal-muted);
+        font-size: .9rem;
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    body.doctor-portal-body *, body.doccure-patient-body *, body.doccure-admin-body * {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

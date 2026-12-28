@@ -6,29 +6,26 @@ using Doccure.IdentityService.Services.AuthServices;
 using Doccure.IdentityService.Services.RoleServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Doccure.Observability;
+using Doccure.IdentityService.Services.RoleServices;
 
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Host.UseDoccureSerilog("Doccure.IdentityService");
+builder.Services.AddDoccureHealthChecks();
 builder.Services.AddDoccureApiDefaults();
-
-// Add services to the container.
-
 builder.Services.AddControllers();
-
-
 builder.Services.AddIdentityServiceExt(builder.Configuration);
+
 var app = builder.Build();
 
+await app.InitializeDatabaseAsync<Doccure.IdentityService.Context.DoccureContext>();
 await app.Services.SeedIdentityRolesAsync(app.Configuration);
-
-// Configure the HTTP request pipeline.
-
 app.UseDoccureExceptionHandling();
-app.UseHttpsRedirection();
-
+app.UseDoccureRequestLogging();
+app.UseDoccureHttpsRedirection(builder.Configuration);
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
+app.MapDoccureHealthChecks();
 
 app.Run();

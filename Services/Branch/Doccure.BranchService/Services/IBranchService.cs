@@ -1,13 +1,12 @@
 ﻿using Doccure.BranchService.Dtos;
 
-namespace Doccure.BranchService.Services
+namespace Doccure.BranchService.Services;
+
+public interface IBranchService
 {
-    public interface IBranchService
-    {
-        Task<List<ResultBranchDto>> GetAllAsync();
-        Task <GetBranchByIdDto> GetByIdAsync(string id);
-        Task CreateAsync(CreateBranchDto dto);
-        Task UpdateAsync(UpdateBranchDto dto);
-        Task DeleteAsync(string id);
-    }
+    Task<List<ResultBranchDto>> GetAllAsync();
+    Task <GetBranchByIdDto> GetByIdAsync(string id);
+    Task CreateAsync(CreateBranchDto dto);
+    Task UpdateAsync(UpdateBranchDto dto);
+    Task DeleteAsync(string id);
 }

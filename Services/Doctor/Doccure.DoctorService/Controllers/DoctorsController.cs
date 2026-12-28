@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 using Doccure.DoctorService.Dtos.DoctorDtos;
 using Doccure.DoctorService.Services.DoctorServices;
 
@@ -8,13 +9,8 @@ namespace Doccure.DoctorService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DoctorsController : ControllerBase
+    public class DoctorsController(IDoctorService _doctorService) : ControllerBase
     {
-        private readonly IDoctorService _doctorService;
-        public DoctorsController(IDoctorService doctorService)
-        {
-            _doctorService = doctorService;
-        }
 
         [AllowAnonymous]
         [HttpGet]
@@ -34,7 +30,6 @@ namespace Doccure.DoctorService.Controllers
             return Ok(value);
         }
 
-
         [AllowAnonymous]
         [HttpGet("{id}/summary")]
         public async Task<IActionResult> GetDoctorSummary(string id)
@@ -46,6 +41,33 @@ namespace Doccure.DoctorService.Controllers
             }
 
             return Ok(value);
+        }
+
+        [AllowAnonymous]
+        [HttpGet("{id}/branch")]
+        public async Task<IActionResult> GetDoctorBranch(string id)
+        {
+            var appointmentDetails = await _doctorService.GetAppointmentDetailsAsync(id);
+            if (appointmentDetails is null)
+            {
+                return NotFound(new { message = "Active doctor or branch assignment was not found." });
+            }
+
+            return Ok(appointmentDetails);
+        }
+
+        [Authorize(Roles = "Doctor")]
+        [HttpGet("me/signalr-membership")]
+        public async Task<IActionResult> GetMySignalRMembership()
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email)?? User.FindFirstValue("email");
+
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return Forbid();
+            }
+            var membership = await _doctorService.GetSignalRMembershipByEmailAsync(email);
+            return membership is null ? NotFound() : Ok(membership);
         }
 
         [Authorize(Policy = "AdminOnly")]

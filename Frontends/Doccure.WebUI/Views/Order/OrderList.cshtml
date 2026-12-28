@@ -1,75 +1,60 @@
 ﻿@using Doccure.WebUI.Dtos.OrderDtos
 @model List<ResultOrderDto>
-
 @{
-    ViewData["Title"] = "Siparişler";
-    Layout = null;
+    ViewData["Title"] = ViewBag.OrderTitle ?? "Siparişler";
 }
-
-<div class="container mt-4">
-
-    <h3 class="mb-4">Siparişler</h3>
-
-    <div class="row">
-
-        @foreach (var item in Model)
-        {
-            <div class="col-md-6 mb-4">
-
-                <div class="card shadow-sm">
-
-                    <div class="card-body">
-
-                        <div class="d-flex justify-content-between">
-
-                            <h5>
-                                Sipariş #@item.OrderId
-                            </h5>
-
-                            <span class="badge bg-warning text-dark">
-                                @item.Status
-                            </span>
-
-                        </div>
-
-                        <hr />
-
-                        <p>
-                            <strong>Hasta:</strong>
-                            @item.PatientName
-                        </p>
-
-                        <p>
-                            <strong>Konum:</strong>
-                            @item.BlockNo Blok /
-                            @item.FloorNo. Kat /
-                            Oda @item.RoomNo
-                        </p>
-
-                        <p>
-                            <strong>Sipariş Tarihi:</strong>
-                            @item.OrderDate.ToString("dd.MM.yyyy HH:mm")
-                        </p>
-
-                        <p>
-                            <strong>Toplam:</strong>
-                            @item.TotalPrice.ToString("N2") ₺
-                        </p>
-
-                        <a href="/Order/OrderDetail/@item.OrderId"
-                           class="btn btn-primary">
-
-                            Sipariş Detayı
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-        }
-
+<div class="container-fluid py-4">
+    <div class="mb-4"><h1 class="h3 mb-1">@ViewData["Title"]</h1><p class="text-muted mb-0">Sipariş kayıtları ve sipariş durumları.</p></div>
+    @if (TempData["SuccessMessage"] is string success)
+    {
+        <div class="alert alert-success">@success</div>
+    }
+    @if (TempData["ErrorMessage"] is string error)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+    @if (ViewBag.ApiError is string apiError)
+    {
+        <div class="alert alert-warning">@apiError</div>
+    }
+    @if (Model is { Count: > 0 })
+    {
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sipariş</th>@if (User.IsInRole("Admin")) {
+                            <th>Hasta</th>
+                        }
+                        <th>Teslimat</th>
+                        <th>Tarih</th>
+                        <th>Toplam</th>
+                        <th>Durum</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-semibold">#@item.OrderId</td>@if (User.IsInRole("Admin")) {
+                            <td>@item.PatientName</td>
+                        }
+                        <td>@item.BlockNo Blok / @item.FloorNo. Kat / Oda @item.RoomNo</td>
+                        <td>@item.OrderDate.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@item.TotalPrice.ToString("N2") ₺</td>
+                        <td><span class="badge text-bg-secondary">@item.Status</span></td>
+                        <td class="text-end"><a asp-action="OrderDetail" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-primary">Detay</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
     </div>
-
+</div>
+    }
+    else
+{
+    <div class="card border-0 shadow-sm"><div class="card-body text-center py-5"><i class="bi bi-receipt display-5 text-muted"></i><h2 class="h5 mt-3">Henüz sipariş bulunmuyor</h2><p class="text-muted mb-0">Siparişleriniz burada görüntülenecek.</p></div></div>
+}
 </div>

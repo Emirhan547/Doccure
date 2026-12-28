@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mapster" Version="10.0.14" />
+    <PackageReference Include="MongoDB.Bson" Version="3.14.1" />
+    <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\Doccure.Observability\Doccure.Observability.csproj" />
+    <ProjectReference Include="..\..\..\Shared\Doccure.Shared\Doccure.Shared.csproj" />
+    <ProjectReference Include="..\..\Shared\Doccure.Caching\Doccure.Caching.csproj" />
+  </ItemGroup>
+
+</Project>

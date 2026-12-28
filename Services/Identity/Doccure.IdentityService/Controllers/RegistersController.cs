@@ -8,13 +8,9 @@ namespace Doccure.IdentityService.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class RegistersController : ControllerBase
+    public class RegistersController(IAuthService _authService) : ControllerBase
     {
-        private readonly IAuthService _authService;
-        public RegistersController(IAuthService authService)
-        {
-            _authService = authService;
-        }
+        
 
         [AllowAnonymous]
         [HttpPost]

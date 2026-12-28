@@ -1,19 +1,28 @@
-﻿using Doccure.WebUI.Services.PatientServices;
+﻿using Doccure.WebUI.Dtos.PatientServices;
+using Doccure.WebUI.Services.PatientServices;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Doccure.WebUI.Areas.Admin.Controllers
+namespace Doccure.WebUI.Areas.Admin.Controllers;
+
+[Area("Admin")]
+[Authorize(Roles = "Admin")]
+public sealed class PatientController(IPatientService patientService, ILogger<PatientController> logger) : Controller
 {
-    public class PatientController : Controller
+    [HttpGet]
+    public async Task<IActionResult> PatientList(CancellationToken cancellationToken)
     {
-        private readonly IPatientService _patientService;
-        public PatientController(IPatientService patientService)
+        try
         {
-            _patientService = patientService;
+            return View(await patientService.GetAllPatientsAsync(cancellationToken));
         }
-        public async Task<IActionResult> PatientList()
+        catch (Exception exception)
         {
-            var values = await _patientService.GetAllPatientsAsync();
-            return View(values);
+            logger.LogError(exception, "Admin patient list could not be loaded.");
+            ViewBag.ApiError = exception is UnauthorizedAccessException && exception.Message == "403"
+                ? "Hasta listesi yalnızca yönetici tarafından görüntülenebilir."
+                : "Hasta servisine şu anda ulaşılamıyor.";
+            return View(new List<ResultPatientDto>());
         }
     }
 }

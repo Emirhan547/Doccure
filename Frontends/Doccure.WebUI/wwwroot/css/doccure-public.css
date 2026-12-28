@@ -1,0 +1,1509 @@
+﻿/* Public Doccure storefront and discovery shell */
+.doccure-public-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .doccure-public-account > li {
+        padding-right: 0 !important;
+    }
+
+.doccure-public-user {
+    color: #2d3b48;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.doccure-public-signout {
+    margin: 0;
+}
+
+.doccure-header-button {
+    background: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.doccure-header-register {
+    display: inline-block;
+    border: 2px solid #15558d;
+    border-radius: 4px;
+    padding: 8px 14px;
+    text-align: center;
+    font-size: 15px;
+    color: #15558d;
+    font-weight: 500;
+    transition: all .3s ease;
+}
+
+    .doccure-header-register:hover {
+        color: #fff;
+        background: #15558d;
+    }
+
+.doccure-home-hero .banner-header h1 {
+    color: #272b41;
+}
+
+.doccure-home-hero .banner-header p {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.doccure-home-hero .search-box form {
+    align-items: flex-start;
+    gap: 0;
+}
+
+.doccure-home-hero .search-location {
+    flex: 0 0 34%;
+    width: 34%;
+}
+
+.doccure-home-hero .search-info {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+.doccure-home-hero .search-btn {
+    flex: 0 0 54px;
+    width: 54px;
+}
+
+.doccure-home-hero .form-control {
+    min-height: 46px;
+}
+
+.doccure-public-section {
+    padding: 72px 0;
+}
+
+    .doccure-public-section .section-header {
+        margin-bottom: 38px;
+    }
+
+        .doccure-public-section .section-header h2 {
+            color: #272b41;
+        }
+
+.doccure-home-benefit {
+    height: 100%;
+    background: #fff;
+    border: 1px solid #eef0f3;
+    border-radius: 8px;
+    padding: 30px 24px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.04);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+    .doccure-home-benefit:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(21,85,141,.10);
+    }
+
+    .doccure-home-benefit .benefit-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        background: #e9f8f5;
+        color: #09dca4;
+        font-size: 24px;
+    }
+
+    .doccure-home-benefit h3 {
+        font-size: 19px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #272b41;
+    }
+
+    .doccure-home-benefit p {
+        color: #757575;
+        font-size: 14px;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+.doccure-how-section {
+    background: #f8f9fa;
+}
+
+.doccure-how-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    height: 100%;
+}
+
+    .doccure-how-step .step-number {
+        flex: 0 0 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        color: #fff;
+        background: #15558d;
+        font-weight: 700;
+    }
+
+    .doccure-how-step h3 {
+        font-size: 17px;
+        margin: 0 0 7px;
+        color: #272b41;
+    }
+
+    .doccure-how-step p {
+        color: #757575;
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+.doccure-cta-band {
+    background: #15558d;
+    color: #fff;
+    padding: 42px 0;
+}
+
+    .doccure-cta-band h2 {
+        color: #fff;
+        font-size: 26px;
+        margin: 0 0 8px;
+    }
+
+    .doccure-cta-band p {
+        color: rgba(255,255,255,.82);
+        margin: 0;
+    }
+
+    .doccure-cta-band .btn {
+        background: #09dca4;
+        border-color: #09dca4;
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 22px;
+    }
+
+.doccure-public-footer .footer-logo img {
+    max-width: 160px;
+}
+
+.doccure-public-footer .footer-contact-info p {
+    line-height: 1.7;
+}
+
+.doccure-public-footer .copyright-text.text-md-right {
+    text-align: right;
+}
+
+.doccure-public-content {
+    min-height: 480px;
+}
+
+.doccure-profile-content {
+    padding: 48px 0 72px;
+    background: #f8f9fa;
+}
+
+.doccure-profile-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.045);
+    overflow: hidden;
+}
+
+.doccure-profile-photo {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.doccure-profile-placeholder {
+    width: 190px;
+    height: 190px;
+    border-radius: 8px;
+    background: #eaf2f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #15558d;
+    font-size: 64px;
+    margin: 0 auto;
+}
+
+.doccure-profile-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+    .doccure-profile-meta i {
+        color: #09dca4;
+        margin-right: 6px;
+    }
+
+.doccure-profile-speciality {
+    color: #09b98c;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.doccure-profile-note {
+    color: #7a7f85;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.doccure-public-products {
+    padding: 50px 0 72px;
+    background: #f8f9fa;
+}
+
+.doccure-public-product-card {
+    height: 100%;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+    .doccure-public-product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(21,85,141,.09);
+    }
+
+.doccure-public-product-image {
+    height: 210px;
+    width: 100%;
+    object-fit: cover;
+    background: #eef3f7;
+}
+
+.doccure-public-product-placeholder {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef3f7;
+    color: #8aa1b4;
+    font-size: 42px;
+}
+
+.doccure-product-category {
+    color: #09b98c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.doccure-public-footer .footer-bottom .copyright {
+    padding: 22px 0;
+}
+
+@media (max-width: 991px) {
+    .doccure-public-account {
+        margin-left: auto;
+    }
+
+    .doccure-home-hero .search-box form {
+        display: block;
+    }
+
+    .doccure-home-hero .search-location, .doccure-home-hero .search-info {
+        width: 100%;
+        margin: 0 0 12px;
+    }
+
+    .doccure-home-hero .search-btn {
+        width: 100%;
+        flex: auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .doccure-public-section {
+        padding: 48px 0;
+    }
+
+    .doccure-public-footer .copyright-text.text-md-right {
+        text-align: left;
+        margin-top: 8px;
+    }
+
+    .doccure-profile-photo, .doccure-profile-placeholder {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+/* Public discovery expansion */
+.doccure-discovery-section, .doccure-featured-section, .doccure-city-section, .doccure-public-links-section, .doccure-directory-section, .doccure-product-detail-section, .doccure-info-page {
+    padding: 76px 0;
+    background: #fff
+}
+
+.doccure-featured-section, .doccure-city-section {
+    background: #f8fafc
+}
+
+.doccure-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px
+}
+
+    .doccure-section-heading h2 {
+        margin: 6px 0 8px;
+        color: #272b41;
+        font-size: 30px;
+        font-weight: 700
+    }
+
+    .doccure-section-heading p {
+        margin: 0;
+        color: #7b8794
+    }
+
+.doccure-eyebrow {
+    display: block;
+    color: #09b98c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .12em
+}
+
+.doccure-text-link {
+    font-weight: 700;
+    color: #15558d;
+    white-space: nowrap
+}
+
+    .doccure-text-link i {
+        margin-left: 6px
+    }
+
+.doccure-discovery-tile {
+    height: 100%;
+    min-height: 98px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e9eef3;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(20,50,80,.035);
+    color: #272b41;
+    transition: .2s ease
+}
+
+    .doccure-discovery-tile:hover {
+        transform: translateY(-3px);
+        border-color: #b8eadd;
+        box-shadow: 0 12px 28px rgba(21,85,141,.09);
+        color: #15558d
+    }
+
+.doccure-tile-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    border-radius: 50%;
+    background: #e9f8f5;
+    color: #09b98c;
+    font-size: 20px
+}
+
+.doccure-tile-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0
+}
+
+    .doccure-tile-copy strong {
+        font-size: 15px;
+        line-height: 1.4
+    }
+
+    .doccure-tile-copy small {
+        color: #87919c;
+        margin-top: 3px
+    }
+
+.doccure-tile-arrow {
+    margin-left: auto;
+    color: #9aa7b3
+}
+
+.doccure-featured-doctor {
+    height: 100%;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(20,50,80,.04)
+}
+
+.doccure-featured-doctor-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0
+}
+
+    .doccure-featured-doctor-main img, .doccure-featured-avatar {
+        width: 76px;
+        height: 76px;
+        flex: 0 0 76px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #e9f2f8
+    }
+
+.doccure-featured-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #15558d;
+    font-size: 28px
+}
+
+.doccure-featured-doctor-main h3 {
+    font-size: 18px;
+    color: #272b41;
+    margin: 5px 0 3px
+}
+
+.doccure-featured-doctor-main p {
+    font-size: 13px;
+    color: #7a8792;
+    margin: 0
+}
+
+.doccure-featured-speciality {
+    color: #09b98c;
+    font-size: 12px;
+    font-weight: 700
+}
+
+.doccure-featured-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin: 20px 0;
+    color: #687684;
+    font-size: 13px
+}
+
+    .doccure-featured-meta i {
+        color: #09b98c;
+        margin-right: 6px
+    }
+
+.doccure-city-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px
+}
+
+    .doccure-city-chips a {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 15px;
+        border-radius: 30px;
+        background: #fff;
+        border: 1px solid #e2eaf0;
+        color: #34495e;
+        font-weight: 600
+    }
+
+        .doccure-city-chips a:hover {
+            border-color: #09dca4;
+            color: #15558d
+        }
+
+    .doccure-city-chips small {
+        color: #8492a0;
+        font-weight: 400
+    }
+
+.doccure-public-stats {
+    padding: 48px 0 28px;
+    background: #15558d;
+    color: #fff;
+    text-align: center
+}
+
+    .doccure-public-stats .row > div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        border-right: 1px solid rgba(255,255,255,.2)
+    }
+
+        .doccure-public-stats .row > div:last-child {
+            border: 0
+        }
+
+    .doccure-public-stats strong {
+        font-size: 34px;
+        font-weight: 800
+    }
+
+    .doccure-public-stats span {
+        font-size: 14px;
+        color: rgba(255,255,255,.82)
+    }
+
+.doccure-stats-note {
+    font-size: 11px;
+    color: rgba(255,255,255,.66);
+    margin: 25px 0 0
+}
+
+.doccure-public-link-card {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid #e7edf2;
+    border-radius: 10px;
+    color: #272b41;
+    background: #fff
+}
+
+    .doccure-public-link-card > i:first-child {
+        font-size: 25px;
+        color: #09b98c
+    }
+
+    .doccure-public-link-card span {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1
+    }
+
+    .doccure-public-link-card small {
+        color: #83909c;
+        line-height: 1.5
+    }
+
+    .doccure-public-link-card:hover {
+        color: #15558d;
+        border-color: #b8eadd
+    }
+
+.doccure-directory-section {
+    background: #f8fafc;
+    min-height: 420px
+}
+
+.doccure-directory-card {
+    height: 100%;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 12px;
+    color: #272b41;
+    box-shadow: 0 4px 20px rgba(20,50,80,.035);
+    transition: .2s
+}
+
+    .doccure-directory-card:hover {
+        transform: translateY(-3px);
+        border-color: #b8eadd;
+        color: #15558d
+    }
+
+.doccure-directory-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #e9f8f5;
+    color: #09b98c;
+    font-size: 21px;
+    margin-bottom: 18px
+}
+
+.doccure-directory-card strong {
+    font-size: 18px
+}
+
+.doccure-directory-card small {
+    color: #8a96a1;
+    margin-top: 4px
+}
+
+.doccure-directory-action {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #15558d
+}
+
+    .doccure-directory-action i {
+        margin-left: 5px
+    }
+
+.doccure-branch-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid #e7edf2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(20,50,80,.035)
+}
+
+    .doccure-branch-card > img, .doccure-branch-placeholder {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        background: #eaf1f6
+    }
+
+.doccure-branch-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8da3b5;
+    font-size: 48px
+}
+
+.doccure-branch-card h2, .doccure-branch-detail h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #272b41;
+    margin: 8px 0 10px
+}
+
+.doccure-branch-card p {
+    min-height: 48px;
+    color: #758290;
+    font-size: 14px;
+    line-height: 1.6
+}
+
+.doccure-branch-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: #708090;
+    font-size: 13px
+}
+
+    .doccure-branch-meta i {
+        color: #09b98c;
+        margin-right: 6px
+    }
+
+.doccure-branch-detail {
+    background: #fff;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    overflow: hidden
+}
+
+    .doccure-branch-detail > img {
+        width: 100%;
+        max-height: 320px;
+        object-fit: cover
+    }
+
+.doccure-empty-state {
+    text-align: center;
+    padding: 70px 20px;
+    background: #fff;
+    border: 1px dashed #d9e2ea;
+    border-radius: 12px;
+    color: #80909e
+}
+
+    .doccure-empty-state > i {
+        font-size: 42px;
+        color: #09b98c;
+        margin-bottom: 16px
+    }
+
+    .doccure-empty-state h2 {
+        font-size: 22px;
+        color: #34495e
+    }
+
+.doccure-city-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 12px
+}
+
+    .doccure-city-directory a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border: 1px solid #e7edf2;
+        border-radius: 9px;
+        padding: 15px;
+        color: #34495e
+    }
+
+        .doccure-city-directory a > i:first-child {
+            color: #09b98c
+        }
+
+        .doccure-city-directory a > i:last-child {
+            margin-left: auto;
+            color: #94a3af
+        }
+
+        .doccure-city-directory a span {
+            display: flex;
+            flex-direction: column
+        }
+
+    .doccure-city-directory small {
+        color: #8b98a5
+    }
+
+.doccure-product-detail {
+    display: grid;
+    grid-template-columns: minmax(280px, .9fr) minmax(0,1.1fr);
+    gap: 48px;
+    align-items: center;
+    padding: 32px;
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(20,50,80,.05)
+}
+
+.doccure-product-detail-image {
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f2f6f9;
+    border-radius: 12px;
+    color: #9aabba;
+    font-size: 70px
+}
+
+    .doccure-product-detail-image img {
+        width: 100%;
+        height: 360px;
+        object-fit: contain
+    }
+
+.doccure-product-detail-copy h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #272b41;
+    margin: 10px 0 14px
+}
+
+.doccure-product-detail-price {
+    display: block;
+    font-size: 28px;
+    color: #15558d;
+    margin-bottom: 20px
+}
+
+.doccure-product-detail-copy p {
+    color: #778491;
+    line-height: 1.8;
+    margin-bottom: 25px
+}
+
+.doccure-info-page {
+    background: #f8fafc
+}
+
+.doccure-info-hero {
+    padding: 50px;
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 14px
+}
+
+    .doccure-info-hero h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #272b41;
+        margin: 10px 0
+    }
+
+    .doccure-info-hero p {
+        max-width: 780px;
+        color: #74818d;
+        line-height: 1.8
+    }
+
+.doccure-info-card {
+    height: 100%;
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #e7edf2;
+    border-radius: 12px
+}
+
+    .doccure-info-card > i {
+        font-size: 27px;
+        color: #09b98c;
+        margin-bottom: 18px
+    }
+
+    .doccure-info-card h3 {
+        font-size: 18px;
+        color: #272b41
+    }
+
+    .doccure-info-card p {
+        color: #778491;
+        line-height: 1.7;
+        margin: 0
+    }
+
+.doccure-steps-list {
+    max-width: 900px;
+    margin: 0 auto
+}
+
+    .doccure-steps-list article {
+        display: flex;
+        gap: 24px;
+        padding: 28px 0;
+        border-bottom: 1px solid #e2eaf0
+    }
+
+        .doccure-steps-list article > span {
+            width: 54px;
+            height: 54px;
+            flex: 0 0 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #15558d;
+            color: #fff;
+            font-weight: 800
+        }
+
+    .doccure-steps-list h2 {
+        font-size: 22px;
+        color: #272b41
+    }
+
+    .doccure-steps-list p {
+        color: #778491;
+        line-height: 1.7
+    }
+
+    .doccure-steps-list a {
+        font-weight: 700;
+        color: #15558d
+    }
+
+.doccure-faq-list {
+    max-width: 900px;
+    margin: 0 auto
+}
+
+    .doccure-faq-list details {
+        padding: 22px 24px;
+        margin-bottom: 12px;
+        background: #fff;
+        border: 1px solid #e6edf2;
+        border-radius: 10px
+    }
+
+    .doccure-faq-list summary {
+        cursor: pointer;
+        color: #272b41;
+        font-size: 17px;
+        font-weight: 700
+    }
+
+    .doccure-faq-list p {
+        color: #758391;
+        line-height: 1.75;
+        margin: 14px 0 0
+    }
+
+.doccure-faq-cta {
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: 30px;
+    background: #eaf5fb;
+    border-radius: 12px
+}
+
+    .doccure-faq-cta h2 {
+        font-size: 23px;
+        color: #272b41
+    }
+
+@media(max-width:767px) {
+    .doccure-section-heading {
+        display: block
+    }
+
+        .doccure-section-heading .doccure-text-link {
+            display: inline-block;
+            margin-top: 14px
+        }
+
+    .doccure-public-stats .row > div {
+        border: 0;
+        margin-bottom: 22px
+    }
+
+    .doccure-product-detail {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 25px
+    }
+
+    .doccure-product-detail-image {
+        min-height: 240px
+    }
+
+        .doccure-product-detail-image img {
+            height: 250px
+        }
+
+    .doccure-info-hero {
+        padding: 28px 22px
+    }
+
+        .doccure-info-hero h2 {
+            font-size: 26px
+        }
+
+    .doccure-steps-list article {
+        gap: 15px
+    }
+
+        .doccure-steps-list article > span {
+            width: 42px;
+            height: 42px;
+            flex-basis: 42px
+        }
+}
+
+/* About and How-it-works editorial pages */
+.doccure-info-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 0 76px;
+    background: linear-gradient(120deg,#f4f9fd 0%,#fff 58%,#eef9f7 100%)
+}
+
+.doccure-info-breadcrumb .breadcrumb {
+    background: transparent;
+    padding: 0;
+    font-size: 13px
+}
+
+    .doccure-info-breadcrumb .breadcrumb a {
+        color: #6b7b8c
+    }
+
+.doccure-info-breadcrumb .breadcrumb-item.active {
+    color: #15558d
+}
+
+.doccure-info-eyebrow, .doccure-info-kicker {
+    display: inline-block;
+    color: #09b98c;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px
+}
+
+.doccure-info-hero h1 {
+    max-width: 680px;
+    margin: 18px 0 16px;
+    color: #272b41;
+    font-size: 46px;
+    line-height: 1.18;
+    font-weight: 750;
+    letter-spacing: -1.3px
+}
+
+    .doccure-info-hero h1 span {
+        color: #15558d
+    }
+
+.doccure-info-lead {
+    max-width: 610px;
+    color: #718096;
+    font-size: 16px;
+    line-height: 1.85;
+    margin-bottom: 25px
+}
+
+.doccure-info-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px
+}
+
+    .doccure-info-actions .btn, .doccure-how-hero .btn {
+        padding: 13px 22px;
+        border-radius: 6px;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(21,85,141,.13)
+    }
+
+.doccure-info-text-link {
+    color: #15558d;
+    font-weight: 600;
+    font-size: 14px
+}
+
+.doccure-about-visual {
+    position: relative;
+    padding: 18px 20px 24px 12px
+}
+
+    .doccure-about-visual:before {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 38px;
+        border: 2px solid #cceee6;
+        border-radius: 18px;
+        transform: rotate(3deg)
+    }
+
+    .doccure-about-visual img {
+        position: relative;
+        width: 100%;
+        height: 310px;
+        object-fit: cover;
+        border-radius: 14px;
+        box-shadow: 0 18px 45px rgba(39,65,91,.15)
+    }
+
+.doccure-about-visual-note {
+    position: absolute;
+    left: -8px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(39,65,91,.13)
+}
+
+    .doccure-about-visual-note .note-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        background: #e9f8f5;
+        color: #09b98c;
+        font-size: 18px
+    }
+
+    .doccure-about-visual-note strong, .doccure-about-visual-note small {
+        display: block
+    }
+
+    .doccure-about-visual-note strong {
+        font-size: 13px;
+        color: #272b41
+    }
+
+    .doccure-about-visual-note small {
+        font-size: 11px;
+        color: #8995a3;
+        margin-top: 3px
+    }
+
+.doccure-about-visual-dot {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #09dca4;
+    box-shadow: 0 0 0 7px rgba(9,220,164,.13)
+}
+
+.dot-one {
+    right: 5px;
+    top: 4px
+}
+
+.dot-two {
+    left: 0;
+    top: 48px;
+    background: #15558d;
+    box-shadow: 0 0 0 7px rgba(21,85,141,.1)
+}
+
+.doccure-info-section {
+    padding: 76px 0
+}
+
+.doccure-about-intro {
+    background: #fff
+}
+
+.doccure-info-heading {
+    color: #272b41;
+    font-size: 30px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin: 12px 0
+}
+
+.doccure-info-body {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 14px
+}
+
+.doccure-info-soft {
+    background: #f7f9fc
+}
+
+.doccure-info-section-heading {
+    max-width: 650px;
+    margin: 0 auto 42px
+}
+
+    .doccure-info-section-heading p, .doccure-how-help p {
+        color: #83909e;
+        font-size: 14px;
+        margin: 8px 0 0
+    }
+
+.doccure-info-card {
+    padding: 30px 27px;
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 10px;
+    box-shadow: 0 5px 22px rgba(31,55,79,.035);
+    transition: transform .25s ease,box-shadow .25s ease
+}
+
+    .doccure-info-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 30px rgba(21,85,141,.09)
+    }
+
+.doccure-info-card-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: #eaf3fb;
+    color: #15558d;
+    font-size: 21px;
+    margin-bottom: 22px
+}
+
+    .doccure-info-card-icon.green {
+        background: #e8f8f3;
+        color: #09b98c
+    }
+
+    .doccure-info-card-icon.purple {
+        background: #f1efff;
+        color: #7968c8
+    }
+
+.doccure-info-card h3 {
+    font-size: 17px;
+    color: #272b41;
+    font-weight: 700;
+    margin-bottom: 10px
+}
+
+.doccure-info-card p {
+    font-size: 13px;
+    color: #83909e;
+    line-height: 1.8;
+    margin: 0
+}
+
+.doccure-about-disclaimer {
+    padding-top: 0;
+    background: #f7f9fc
+}
+
+.doccure-info-notice {
+    display: flex;
+    gap: 16px;
+    padding: 22px 25px;
+    border: 1px solid #dcebf5;
+    border-radius: 9px;
+    background: #f0f7fc
+}
+
+    .doccure-info-notice > span {
+        font-size: 22px;
+        color: #15558d;
+        padding-top: 2px
+    }
+
+    .doccure-info-notice h3 {
+        font-size: 15px;
+        color: #272b41;
+        font-weight: 700;
+        margin: 0 0 6px
+    }
+
+    .doccure-info-notice p {
+        font-size: 13px;
+        color: #718096;
+        line-height: 1.75;
+        margin: 0
+    }
+
+.doccure-info-cta {
+    padding: 42px 0;
+    background: linear-gradient(110deg,#15558d,#1d709d);
+    color: #fff
+}
+
+    .doccure-info-cta h2 {
+        font-size: 25px;
+        color: #fff;
+        font-weight: 700;
+        margin: 0 0 7px
+    }
+
+    .doccure-info-cta p {
+        color: rgba(255,255,255,.78);
+        font-size: 14px;
+        margin: 0
+    }
+
+    .doccure-info-cta .btn {
+        background: #09dca4;
+        border: 1px solid #09dca4;
+        color: #16485e;
+        padding: 12px 22px;
+        font-weight: 700;
+        border-radius: 6px
+    }
+
+.doccure-how-hero {
+    padding-bottom: 66px
+}
+
+.doccure-how-hero-content {
+    max-width: 760px;
+    margin: 12px auto 0
+}
+
+.doccure-how-hero h1 {
+    max-width: 740px;
+    margin: 18px auto 15px
+}
+
+.doccure-how-hero .doccure-info-lead {
+    margin: 0 auto 25px;
+    max-width: 650px
+}
+
+.doccure-how-steps-section {
+    background: #fff
+}
+
+.doccure-how-timeline {
+    max-width: 850px;
+    margin: 0 auto;
+    position: relative
+}
+
+    .doccure-how-timeline:before {
+        content: "";
+        position: absolute;
+        left: 29px;
+        top: 42px;
+        bottom: 42px;
+        width: 2px;
+        background: #e4edf4
+    }
+
+.doccure-how-card {
+    position: relative;
+    display: flex;
+    gap: 22px;
+    padding: 25px 28px;
+    margin-bottom: 17px;
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 11px;
+    box-shadow: 0 5px 20px rgba(31,55,79,.035)
+}
+
+.doccure-how-number {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #15558d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 0 0 6px #fff
+}
+
+.doccure-how-icon {
+    flex: 0 0 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #eaf3fb;
+    color: #15558d;
+    font-size: 20px
+}
+
+    .doccure-how-icon.green {
+        background: #e8f8f3;
+        color: #09b98c
+    }
+
+    .doccure-how-icon.purple {
+        background: #f1efff;
+        color: #7968c8
+    }
+
+    .doccure-how-icon.orange {
+        background: #fff4e7;
+        color: #dc922e
+    }
+
+.doccure-how-copy {
+    flex: 1;
+    min-width: 0
+}
+
+.doccure-how-label {
+    color: #09b98c;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px
+}
+
+.doccure-how-copy h3 {
+    font-size: 18px;
+    color: #272b41;
+    font-weight: 700;
+    margin: 5px 0 8px
+}
+
+.doccure-how-copy p {
+    font-size: 13px;
+    color: #83909e;
+    line-height: 1.8;
+    margin: 0 0 10px
+}
+
+.doccure-how-copy a {
+    font-size: 12px;
+    font-weight: 700;
+    color: #15558d
+}
+
+.doccure-how-help {
+    padding: 55px 0
+}
+
+@media(max-width:767.98px) {
+    .doccure-info-hero {
+        padding: 25px 0 48px
+    }
+
+        .doccure-info-hero h1 {
+            font-size: 34px;
+            letter-spacing: -.7px
+        }
+
+    .doccure-info-lead {
+        font-size: 14px
+    }
+
+    .doccure-info-section {
+        padding: 52px 0
+    }
+
+    .doccure-info-heading {
+        font-size: 25px
+    }
+
+    .doccure-how-card {
+        gap: 13px;
+        padding: 19px 15px
+    }
+
+    .doccure-how-icon {
+        display: none
+    }
+
+    .doccure-how-timeline:before {
+        left: 20px
+    }
+
+    .doccure-how-number {
+        flex-basis: 40px;
+        height: 40px
+    }
+
+    .doccure-info-notice {
+        padding: 18px
+    }
+
+    .doccure-info-cta {
+        text-align: center
+    }
+
+        .doccure-info-cta h2 {
+            font-size: 22px
+        }
+}

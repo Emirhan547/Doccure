@@ -28,7 +28,7 @@ namespace Doccure.MarketService.Controllers
         public async Task<IActionResult> GetProduct(int id)
         {
             var value = await _productService.GetByIdProductAsync(id);
-            return Ok(value);
+            return value is null ? NotFound() : Ok(value);
         }
 
         [Authorize(Policy = "AdminOnly")]

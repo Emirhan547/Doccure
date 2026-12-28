@@ -1,0 +1,80 @@
+﻿@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Hakkımızda";
+    var themeRoot = Url.Content("~/doccure-doctor-appointment-booking-bootstrap-template-admin-dashboard/assets/img/");
+}
+
+<section class="doccure-info-hero doccure-about-hero">
+    <div class="container">
+        <nav aria-label="breadcrumb" class="doccure-info-breadcrumb">
+            <ol class="breadcrumb mb-3">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Hakkımızda</li>
+            </ol>
+        </nav>
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="doccure-info-eyebrow"><i class="fas fa-heartbeat mr-2"></i> DOC CURE HAKKINDA</span>
+                <h1>Sağlığınız için doğru adrese, <span>güvenle ulaşın.</span></h1>
+                <p class="doccure-info-lead">Sağlık hizmetlerine ulaşmayı daha anlaşılır ve kolay hale getirmek için doktor keşfinden randevu takibine uzanan dijital bir deneyim sunuyoruz.</p>
+                <div class="doccure-info-actions">
+                    <a asp-controller="AdvancedSearch" asp-action="Index" class="btn btn-primary">Doktorları Keşfet <i class="fas fa-arrow-right ml-2"></i></a>
+                    <a asp-controller="Home" asp-action="HowItWorks" class="doccure-info-text-link">Nasıl çalışır? <i class="fas fa-chevron-right ml-1"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="doccure-about-visual">
+                    <img src="@(themeRoot + "img-01.jpg")" alt="Sağlık ekibi dayanışması" />
+                    <div class="doccure-about-visual-note"><span class="note-icon"><i class="fas fa-user-md"></i></span><span><strong>Sağlık yolculuğunuz</strong><small>Tek bir yerden, kolayca</small></span></div>
+                    <span class="doccure-about-visual-dot dot-one"></span><span class="doccure-about-visual-dot dot-two"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="doccure-info-section doccure-about-intro">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-5 mb-4 mb-lg-0">
+                <span class="doccure-info-kicker">BİZ KİMİZ?</span>
+                <h2 class="doccure-info-heading">Sağlık hizmetlerine ulaşmanın daha kolay bir yolu.</h2>
+            </div>
+            <div class="col-lg-7">
+                <p class="doccure-info-body">Doccure; doktor profillerini keşfetmenize, uzmanlık alanı ve konuma göre arama yapmanıza, sağlık süreçlerinizi hesabınız üzerinden takip etmenize yardımcı olan bir platformdur.</p>
+                <p class="doccure-info-body">Amacımız, ihtiyaç duyduğunuz bilgilere daha düzenli ulaşabileceğiniz ve sağlık hizmeti arayışınızı daha kolay yönetebileceğiniz anlaşılır bir dijital deneyim sunmaktır.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="doccure-info-section doccure-info-soft">
+    <div class="container">
+        <div class="text-center doccure-info-section-heading">
+            <span class="doccure-info-kicker">YAKLAŞIMIMIZ</span>
+            <h2 class="doccure-info-heading">Deneyimin merkezinde siz varsınız.</h2>
+            <p>Doccure'u kullanırken ihtiyaç duyacağınız temel adımları sade ve erişilebilir tutuyoruz.</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <article class="doccure-info-card h-100"><span class="doccure-info-card-icon"><i class="fas fa-search"></i></span><h3>Kolay keşif</h3><p>Doktorları mevcut profil, uzmanlık alanı ve konum bilgilerine göre inceleyebilirsiniz.</p></article>
+            </div>
+            <div class="col-md-4 mb-4">
+                <article class="doccure-info-card h-100"><span class="doccure-info-card-icon green"><i class="fas fa-calendar-check"></i></span><h3>Düzenli takip</h3><p>Hesabınız üzerinden randevu ve kullanılabilir diğer sağlık süreçlerinizi takip edebilirsiniz.</p></article>
+            </div>
+            <div class="col-md-4 mb-4">
+                <article class="doccure-info-card h-100"><span class="doccure-info-card-icon purple"><i class="fas fa-user-shield"></i></span><h3>Hesap odaklı deneyim</h3><p>Kişisel işlemler, kullanıcı rolünüze ve hesabınıza tanımlı yetkilere göre sunulur.</p></article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="doccure-info-section doccure-about-disclaimer">
+    <div class="container">
+        <div class="doccure-info-notice"><span><i class="fas fa-info-circle"></i></span><div><h3>Önemli bilgilendirme</h3><p>Doccure, bilgilendirme ve süreç yönetimi amacıyla tasarlanmıştır; tek başına teşhis, tedavi veya acil sağlık hizmeti sunmaz. Sağlık kararlarınızda yetkili sağlık profesyonellerinin değerlendirmesini esas alın.</p></div></div>
+    </div>
+</section>
+
+<section class="doccure-info-cta">
+    <div class="container"><div class="row align-items-center"><div class="col-lg-8"><h2>Size uygun doktoru keşfetmeye hazır mısınız?</h2><p>Aramanıza hemen başlayın, doktor profillerini inceleyin.</p></div><div class="col-lg-4 text-lg-right mt-3 mt-lg-0"><a asp-controller="AdvancedSearch" asp-action="Index" class="btn">Doktor Bul <i class="fas fa-arrow-right ml-2"></i></a></div></div></div>
+</section>

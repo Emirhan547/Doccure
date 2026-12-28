@@ -1,0 +1,97 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v11.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v11.0": {
+      "Doccure.Contracts/1.0.0": {
+        "dependencies": {
+          "MassTransit": "8.5.13"
+        },
+        "runtime": {
+          "Doccure.Contracts.dll": {}
+        }
+      },
+      "MassTransit/8.5.13": {
+        "dependencies": {
+          "MassTransit.Abstractions": "8.5.13",
+          "Microsoft.Extensions.Diagnostics.HealthChecks": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/MassTransit.dll": {
+            "assemblyVersion": "8.5.13.0",
+            "fileVersion": "8.5.13.0",
+            "localPath": "MassTransit.dll"
+          }
+        }
+      },
+      "MassTransit.Abstractions/8.5.13": {
+        "runtime": {
+          "lib/net10.0/MassTransit.Abstractions.dll": {
+            "assemblyVersion": "8.5.13.0",
+            "fileVersion": "8.5.13.0",
+            "localPath": "MassTransit.Abstractions.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.HealthChecks/10.0.16": {
+        "dependencies": {
+          "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions": "10.0.16"
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.HealthChecks.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010",
+            "localPath": "Microsoft.Extensions.Diagnostics.HealthChecks.dll"
+          }
+        }
+      },
+      "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/10.0.16": {
+        "runtime": {
+          "lib/net10.0/Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1626.57010",
+            "localPath": "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions.dll"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Doccure.Contracts/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "MassTransit/8.5.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-cKF2HQG3ehu/rQtNk2jAkwZW26dhI7zR/TDAPJ6EAtH7Blg3ft588WmZ1xuKncLRtRVTOHgP1ySe68YKfn8FCA==",
+      "path": "masstransit/8.5.13",
+      "hashPath": "masstransit.8.5.13.nupkg.sha512"
+    },
+    "MassTransit.Abstractions/8.5.13": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-M0jVKg2Udst9SvyngGcGNqLL9Jchi4WaNzyWIZg1WTaUBowOldQKA/PpET5LceUmPMUNtKWIyqplvq3n4skscg==",
+      "path": "masstransit.abstractions/8.5.13",
+      "hashPath": "masstransit.abstractions.8.5.13.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Diagnostics.HealthChecks/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-gaCTgRsUgbhv6pyeKUMUj0Xh2fblIlb1ClJa9ZGX6/R1R5/uouS+6TK5LGilyCpwKfHsQKNE//kS3FcFQOhY+g==",
+      "path": "microsoft.extensions.diagnostics.healthchecks/10.0.16",
+      "hashPath": "microsoft.extensions.diagnostics.healthchecks.10.0.16.nupkg.sha512"
+    },
+    "Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions/10.0.16": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-d+aFcFS/QAa+FQO/5VX/uTl31qmYvR1kV7M+5+30pnB3jen+YgY2C3gEDWJiv8Yh9duEkPeAiP4Adq2mGU3UyQ==",
+      "path": "microsoft.extensions.diagnostics.healthchecks.abstractions/10.0.16",
+      "hashPath": "microsoft.extensions.diagnostics.healthchecks.abstractions.10.0.16.nupkg.sha512"
+    }
+  }
+}
